@@ -25,10 +25,11 @@ function groupQuestions(questions) {
 
 const label = (q) => q.marks ? `${q.marks} marks` : "";
 const sectionNames = (c, q) => {
-  const numbers = (q.section_ids || []).map((id) =>
-    c.sections.find((s) => s.id === id)?.number).filter(Boolean);
-  if (!numbers.length) return "";
-  return `${q.kind === "contextual" ? "Greek evidence in " : ""}${numbers.length === 1 ? "Section" : "Sections"} ${numbers.join(", ")}`;
+  const sections = (q.section_ids || []).map((id) =>
+    c.sections.find((s) => s.id === id)).filter(Boolean);
+  if (!sections.length) return "";
+  const noun = sections[0].alignment === "subsection" ? "Chapter" : "Section";
+  return `${q.kind === "contextual" ? "Greek evidence in " : ""}${noun}${sections.length === 1 ? "" : "s"} ${sections.map((s) => s.number).join(", ")}`;
 };
 
 export function renderQuestionIndex(c, text, firstSection) {
@@ -55,8 +56,9 @@ function paragraph(title, text) {
 
 function quotation(e) {
   const ref = `${e.evidence_role === "context" ? "Compare " : ""}${esc(e.reference)}`;
+  const note = e.reading_note ? `<p class="caveat">${esc(e.reading_note)}</p>` : "";
   return `<div class="evidence-row">${href(ref, `read/${e.section_id}/learn?line=${e.unit_id}`, "verse-link")}
-    <span class="greek" lang="grc">${esc(e.quote)}</span></div>`;
+    <span class="greek" lang="grc">${esc(e.quote)}</span></div>${note}`;
 }
 
 const qualification = (e) =>
@@ -93,26 +95,47 @@ export function renderStyle(c, s) {
 }
 
 export function questionVerses(c, q) {
-  if (!q?.line_start || !q.line_end || !q.section_ids?.length) return [];
-  return c.sections.filter((s) => s.text_id === q.text_id && q.section_ids.includes(s.id))
-    .flatMap((s) => s.units)
+  if (!q?.section_ids?.length) return [];
+  const sections = c.sections.filter((s) => s.text_id === q.text_id && q.section_ids.includes(s.id));
+  if (q.excerpt_units) {
+    return q.excerpt_units.map((ref) => {
+      const section = sections.find((s) => s.id === ref.section_id);
+      const unit = section.units.find((u) => u.id === ref.unit_id);
+      return { reference: unit.reference, greek: ref.through || unit.greek };
+    });
+  }
+  if (!q.line_start || !q.line_end) return [];
+  return sections
+    .flatMap((s) => s.lines?.length ? s.lines.map((line) => ({
+      line_start: line.number, line_end: line.number, greek: line.text, speaker: line.speaker,
+    })) : s.units)
     .filter((u) => u.line_start >= q.line_start && u.line_end <= q.line_end)
     .sort((a, b) => a.line_start - b.line_start);
 }
 
+function passageRows(c, q) {
+  let speaker = "";
+  return questionVerses(c, q).map((u) => {
+    const change = u.speaker && u.speaker !== speaker;
+    speaker = u.speaker || speaker;
+    return { label: u.line_start ?? u.reference, greek: u.greek, speaker: change ? speaker : "" };
+  });
+}
+
 export function reviewSource(c, q, section) {
-  const verses = questionVerses(c, q);
+  const verses = passageRows(c, q);
   if (verses.length)
-    return `${q.reference}\n\nGreek:\n${verses.map((v) => `${v.line_start}  ${v.greek}`).join("\n")}`;
+    return `${q.reference}\n\nGreek:\n${verses.map((v) => `${v.speaker ? v.speaker + "\n" : ""}${v.label}  ${v.greek}`).join("\n")}`;
   if (q?.kind === "contextual") return q.scope || q.reference;
   return `${section.reference}\n\nGreek:\n${section.greek}`;
 }
 
 function extract(c, q) {
-  const verses = questionVerses(c, q);
+  const verses = passageRows(c, q);
   if (!verses.length) return "";
   return disclosure(`Greek passage · ${esc(q.reference)}`, verses.map((u) =>
-    `<div class="evidence-row"><span class="small muted">${u.line_start}</span>
+    `${u.speaker ? `<div class="speaker" lang="grc">${esc(u.speaker)}</div>` : ""}
+    <div class="evidence-row${q.excerpt_units ? " prose-passage" : ""}"><span class="small muted">${esc(u.label)}</span>
       <span class="greek" lang="grc">${esc(u.greek)}</span></div>`).join(""));
 }
 

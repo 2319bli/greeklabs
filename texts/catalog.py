@@ -146,7 +146,7 @@ def validate(c):
                     positive(item,'marks',path)
                     string(item,'assessment_note',path)
                     string(item,'english_source',path)
-                    if item.get('kind') in ('passage','short'):
+                    if item.get('kind') in ('passage','short') and 'excerpt_units' not in item:
                         for k in ('line_start','line_end'): positive(item,k,path,True)
     # Reference checks run after every index has been built.
     for group in COLLECTIONS:
@@ -165,7 +165,10 @@ def validate(c):
             for ref in refs if isinstance(refs,list) else []:
                 sec=maps['sections'].get(ref) if isinstance(ref,str) else None
                 if not sec or sec.get('text_id')!=item.get('text_id'): err(path,'invalid section reference or wrong set text')
-                elif group=='annotations' and item.get('unit_id') and item['unit_id'] not in [u.get('id') for u in sec.get('units',[]) if isinstance(u,dict)]: err(path+'.unit_id','unknown reading unit')
+                elif group=='annotations' and item.get('unit_id'):
+                    ids = [u.get('id') for key in ('units','lines')
+                           if isinstance(sec.get(key), list) for u in sec[key] if isinstance(u,dict)]
+                    if item['unit_id'] not in ids: err(path+'.unit_id','unknown reading unit')
             if group=='sections':
                 for u in item.get('units',[]) if isinstance(item.get('units'),list) else []:
                     if not isinstance(u,dict): continue
@@ -180,6 +183,7 @@ def validate_commentary(maps, err):
     """Check richer question/annotation links after basic types and IDs are valid."""
     sections = maps['sections']
     units = {(s['id'], u['id']): u for s in sections.values() for u in s.get('units', [])}
+    lines = {(s['id'], line['id']): line for s in sections.values() for line in s.get('lines', [])}
 
     def records(item, field, path, required):
         values = item.get(field, [])
@@ -200,11 +204,38 @@ def validate_commentary(maps, err):
             err(path, f'unknown reference in {field}')
 
     def check_quote(e, parent, path):
-        unit = units.get((e['section_id'], e['unit_id']))
-        if not unit or sections[e['section_id']]['text_id'] != parent['text_id']:
+        key = e['section_id'], e['unit_id']
+        line = lines.get(key)
+        greek = line['text'] if line else units.get(key, {}).get('greek', '')
+        if (key not in units and key not in lines) or sections[e['section_id']]['text_id'] != parent['text_id']:
             err(path, 'invalid Greek evidence location')
-        elif e['quote'] not in unit.get('greek', ''):
+        elif e['quote'] not in greek:
             err(path, 'quotation missing from referenced Greek unit')
+        for k in ('source_quote', 'reading_note'):
+            if k in e and not isinstance(e[k], str):
+                err(path, f'{k} must be a string')
+        if e.get('source_quote') and not e.get('reading_note'):
+            err(path, 'source quotation difference requires a reading note')
+
+    def check_prose(q, path):
+        if q.get('kind') not in ('passage', 'short') or 'line_start' in q or 'line_end' in q:
+            err(path, 'use either a verse range or a prose excerpt')
+        refs = list(records(q, 'excerpt_units', path, ('section_id', 'unit_id')))
+        sequence = [(s['id'], u['id']) for s in sorted(
+            (s for s in sections.values() if s['text_id'] == q['text_id']), key=lambda s: s['number']
+        ) for u in s['units']]
+        keys = [(r['section_id'], r['unit_id']) for r in refs]
+        first = sequence.index(keys[0]) if keys and keys[0] in sequence else -1
+        if (first < 0 or list(dict.fromkeys(sid for sid, uid in keys)) != q.get('section_ids')
+                or sequence[first:first+len(keys)] != keys):
+            err(path, 'excerpt must match consecutive units in the linked sections')
+            return
+        for index, ref in enumerate(refs):
+            if 'through' in ref:
+                prefix = ref['through']
+                if (index != len(keys)-1 or not isinstance(prefix, str) or not prefix.strip()
+                        or not units[keys[index]].get('greek', '').startswith(prefix)):
+                    err(path, 'invalid final Greek excerpt prefix')
 
     location = ('section_id', 'unit_id', 'quote', 'reference')
     for ident, note in maps['annotations'].items():
@@ -224,11 +255,20 @@ def validate_commentary(maps, err):
     for ident, q in maps['questions'].items():
         path = 'questions.' + ident
         linked = set(q.get('section_ids', []))
-        if q.get('kind') in ('passage', 'short'):
+        if 'excerpt_units' in q:
+            check_prose(q, path)
+        elif q.get('kind') in ('passage', 'short'):
             start, end = q['line_start'], q['line_end']
-            matches = [(s['id'], u['line_start']) for s in sections.values()
-                       if s['text_id'] == q['text_id'] for u in s.get('units', [])
-                       if u.get('line_start') == u.get('line_end') and start <= u.get('line_start', 0) <= end]
+            matches = []
+            for s in sections.values():
+                if s['text_id'] != q['text_id']:
+                    continue
+                if s.get('lines'):
+                    numbers = [line['number'] for line in s['lines']]
+                else:
+                    numbers = [u['line_start'] for u in s['units']
+                               if 'line_start' in u and u['line_start'] == u['line_end']]
+                matches.extend((s['id'], n) for n in numbers if start <= n <= end)
             if (end < start or {s for s, n in matches} != linked or len(matches) != end-start+1
                     or len({n for s, n in matches}) != len(matches)):
                 err(path, 'question range does not match its sections and verses')

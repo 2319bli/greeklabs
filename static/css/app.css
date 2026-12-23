@@ -928,6 +928,11 @@ main:focus {
 .unit {
   border-bottom: 1px solid var(--line);
 }
+.reading-target {
+  scroll-margin-top: 75px;
+  background: var(--gold-soft);
+  box-shadow: inset 3px 0 var(--gold);
+}
 .unit:last-child {
   border-bottom: 0;
 }
@@ -1174,6 +1179,11 @@ details p:last-child {
 .evidence-row .greek {
   line-height: 1.7;
 }
+.prose-passage + .prose-passage {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
 .study-prose, .essay-prompt p, .study-link {
   line-height: 1.75;
 }
@@ -1184,7 +1194,7 @@ details p:last-child {
 .study-prose li + li {
   margin-top: 10px;
 }
-.study-prose .caveat {
+.study-prose .caveat, .annotation > .caveat {
   margin-top: 6px;
   padding-left: 12px;
   border-left: 2px solid var(--gold);
@@ -1223,6 +1233,10 @@ details p:last-child {
   }
   .evidence-row {
     grid-template-columns: 3.4rem minmax(0, 1fr);
+  }
+  .prose-passage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
   .evidence-row .greek {
     font-size: 19px;

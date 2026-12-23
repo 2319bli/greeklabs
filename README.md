@@ -64,10 +64,13 @@ python manage.py import_content path/to/bundle.json --apply   # save with backup
 
 Use `--replace-existing` only for intentional updates to existing IDs. Imports never delete omitted records. Keep stable text, section, reading-unit and grammar-exercise IDs to preserve associated progress. New records appear on browser reload without changing frontend code.
 
-## Intentionally awaiting content
+## Content coverage
 
 - Herodotus 8 has a prepared collection page awaiting import.
-- Odyssey 22 includes 86 style points, nine passage essays, four contextual essays and 20 short questions. These are AI-reviewed drafts awaiting human review. Other texts retain their personal essay workspaces.
+- [Electra](https://2319bli.github.io/greeklabs/#/literature/electra) includes 103 style points, nine passage essays and 30 short questions across 15 sections.
+- [Herodotus 7](https://2319bli.github.io/greeklabs/#/literature/herodotus) includes 97 style points, nine passage essays and 40 short questions across chapters 207–226.
+- Odyssey 22 includes 86 style points, nine passage essays, four contextual essays and 20 short questions.
+- Analysis and practice questions are AI-reviewed drafts awaiting human review. Essays spanning multiple sections share a single saved draft. Choose “Personal plan and draft” to reopen earlier section notes.
 - Language currently has two labelled demonstration topics and one demonstration vocabulary card.
 - Unseen and composition each contain two labelled interface demonstrations with empty source/model fields. No hundreds of fake passages were generated. Demo activity is excluded from study totals.
 - Original English is retained as supplied, not certified as a literal or accurate translation. Electra's translation is aligned by section because its line breaks do not match Greek verses; verified finer alignment can be imported. Herodotus uses its existing numbered subsections.

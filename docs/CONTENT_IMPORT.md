@@ -74,12 +74,13 @@ Electra retains section alignment because the supplied English is not line-for-l
 
 Odyssey 22 uses the eight sections from the supplied Greek and Literal Translation TSV. The ranges are 1–33, 34–67, 68–98, 99–125, 126–159, 160–193, 194–210 and 211–238. Each verse is one reading unit with identical `line_start` and `line_end`, for example `gl-lit-ody22-034-067:l34`. The reader and recall mode share that bookmark. For future commentary, match by verse number and check quotations against the installed Greek. Earlier drafts use a different section plan. Keep the installed translation and identifiers when adding notes.
 
-### Verse commentary and question banks
+### Literature commentary and question banks
 
 The basic records in the table above still work. The Odyssey 22 material uses these extensions. Set `status` to `draft` and `review_status` to `ai-reviewed` for provisional material like this. It remains visible with a review label. Structural checks do not establish academic accuracy.
 
 - A style point may include `operation`, `exam_relevance`, `confidence`, `qualification`, `themes` (strings) and an `evidence` array. Each evidence record has a `section_id`, `unit_id`, `reference` and exact Greek `quote`. The top-level quote and unit identify a primary fragment. Use `evidence_role` of `context` for a comparison from a different section.
-- A question may include `kind` (`passage`, `short` or `contextual`), `marks`, `assessment_note`, `scope` and `style_point_ids`. For passage and short questions, supply inclusive integer `line_start` and `line_end` and every overlapping section in `section_ids`. This requires individually numbered verses. Keep a single stable question ID so all sections share a plan, answer and completion record.
+- A question may include `kind` (`passage`, `short` or `contextual`), `marks`, `assessment_note`, `scope` and `style_point_ids`. For verse passage and short questions, supply inclusive integer `line_start` and `line_end` and every overlapping section in `section_ids`. This requires individually numbered verses. Keep a single stable question ID so all sections share a plan, answer and completion record.
+- For prose questions, use `excerpt_units` in place of line numbers. Each entry contains a `section_id` and `unit_id` in continuous reading order. The last may include `through`, the exact Greek prefix to display and copy when the extract ends within that unit. The ordered list of distinct sections must match `section_ids`.
 - Contextual questions use `greek_evidence` with the same locations and quotes as style points, plus a unique `id` and `analysis`. Link only sections cited in that evidence. Record wider reading separately in `english_evidence` with `id`, `reference`, `event_summary`, `analysis` and optional `used_reference` and `scope_note`. Use `english_source` for attribution. Both sets may include confidence and qualification.
 - A `suggested_plan` holds `thesis`, `paragraphs`, `counter_reading` and `conclusion`. Each paragraph has a `focus` and `argument`, with optional arrays of `style_point_ids`, `greek_evidence_ids` and `english_evidence_ids`. The evidence IDs resolve within the same question. Short questions use `points` for their suggested answers.
 
@@ -91,6 +92,19 @@ python manage.py import_content odyssey-notes.json --replace-existing
 ```
 
 Check the patch before adding `--apply`. Existing IDs preserve learners' drafts. A question covering 22.60–88, for example, links to both sections 2 and 3. The source includes a short question on 22.116–125 but no separate passage essay for that extract.
+
+### Electra and Herodotus 7
+
+Electra evidence links to Greek `lines` by ID such as `l274`. The English remains aligned by section. Herodotus evidence links to numbered `units` such as `herodotus-220` and `p3`. Match `quote` to the reader exactly. A separate `source_quote` requires a `reading_note` explaining the difference. Herodotus 7.224.2 practice ends at Δαρείου δύο παῖδες while Learn retains the full subsection.
+
+To rebuild just these two banks, use the separately supplied Stage 2 folder containing `greeklab-stage2-reviewed.json` and `research/legacy-source-audit.json`. Existing section IDs and source references must agree. For Herodotus short questions without explicit ranges, the adapter selects the continuous span of cited subsections. For an Electra short question without line numbers it uses the parent section.
+
+```sh
+python scripts/prepare_legacy_commentary.py path/to/stage2 > legacy-notes.json
+python manage.py import_content legacy-notes.json --replace-existing
+```
+
+The second command checks the patch. Review it before adding `--apply`. The adapter leaves the section records and other books untouched.
 
 ### Grammar and assistance fields
 

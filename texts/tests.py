@@ -121,6 +121,51 @@ class CatalogueTests(SimpleTestCase):
                         'unknown reference in greek_evidence_ids', 'english_evidence must be an array'):
             self.assertIn(message, errors)
 
+    def test_original_sections_have_matched_style_points_and_questions(self):
+        for book, counts, citations in [
+            ('electra', [6, 7, 7, 7, 8, 7, 8, 6, 8, 6, 6, 7, 6, 7, 7], 322),
+            ('herodotus', [4, 5, 7, 4, 6, 5, 4, 5, 4, 3, 4, 7, 4, 7, 4, 4, 6, 4, 6, 4], 259),
+        ]:
+            sections = sorted((s for s in self.catalog['sections'] if s['text_id'] == book),
+                              key=lambda s: s['number'])
+            notes = {a['id']: a for a in self.catalog['annotations'] if a['text_id'] == book}
+            questions = [q for q in self.catalog['questions'] if q['text_id'] == book]
+            self.assertEqual(len(sections), len(counts))
+            self.assertEqual(sum(len(a['evidence']) for a in notes.values()), citations)
+            self.assertEqual(sum(q.get('marks') == 15 for q in questions), 9)
+            for s, count in zip(sections, counts):
+                linked = [q for q in questions if s['id'] in q['section_ids']]
+                self.assertEqual(sorted(q['kind'] for q in linked), ['passage', 'short', 'short'])
+                for q in linked:
+                    self.assertEqual({notes[key]['section_id'] for key in q['style_point_ids']},
+                                     set(q['section_ids']))
+                local = [a for a in notes.values() if a['section_id'] == s['id']]
+                self.assertEqual(len(local), count)
+                if book == 'electra':
+                    locations = {l['id']: (f"Electra {l['number']}", l['text']) for l in s['lines']}
+                else:
+                    locations = {u['id']: (u['reference'], u['greek']) for u in s['units']}
+                for a in local:
+                    for e in a['evidence']:
+                        ref, greek = locations[e['unit_id']]
+                        self.assertEqual(e['section_id'], s['id'])
+                        self.assertEqual(e['reference'], ref)
+                        self.assertIn(e['quote'], greek)
+
+    def test_reject_bad_prose_ranges_and_wrong_verse(self):
+        c = copy.deepcopy(self.catalog)
+        notes = [a for a in c['annotations'] if a['section_id'] == 'electra-1']
+        notes[0]['evidence'][0]['unit_id'] = 'l14'
+        excerpts = [q['excerpt_units'] for q in c['questions']
+                    if q.get('excerpt_units') and q['kind'] == 'passage']
+        excerpts[0].pop(1)
+        excerpts[1][-1]['through'] = 'wrong endpoint'
+        excerpts[2][0]['unit_id'] = 'p100'
+        errors = '\n'.join(validate(c))
+        self.assertIn('quotation missing', errors)
+        self.assertIn('invalid final Greek excerpt prefix', errors)
+        self.assertEqual(errors.count('excerpt must match consecutive units'), 2)
+
     def test_missing_and_duplicate_identifiers(self):
         c=copy.deepcopy(self.catalog);c['unseen'].append(copy.deepcopy(c['unseen'][0]))
         self.assertIn('duplicate identifier','\n'.join(validate(c)))

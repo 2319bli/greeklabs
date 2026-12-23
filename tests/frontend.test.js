@@ -188,7 +188,7 @@ test("all supplied and empty views render without fabricated content", () => {
   );
   assert.match(renderReader(ctx, "electra-1", "learn"), /O child of Agamemnon/);
   assert.match(
-    renderReader(ctx, "electra-1", "style"),
+    renderReader(context({ ...catalog, annotations: [] }), "electra-1", "style"),
     /have not been supplied/,
   );
 });
@@ -218,19 +218,22 @@ test("Odyssey pairs individual verses in Learn, bookmarks and whole-text recall"
   ctx.reader.revealed = true;
   assert.ok(recall().includes(esc(first.translation)) && !recall().includes(esc(second.translation)));
 });
-test("Odyssey style and question links resolve across all eight sections", () => {
+function checkLiteratureLinks(textId) {
   globalThis.localStorage = storage();
-  const book = renderText(catalog, "odyssey-22");
-  const questions = catalog.questions.filter((q) => q.text_id === "odyssey-22");
-  for (const section of catalog.sections.filter((s) => s.text_id === "odyssey-22")) {
+  const book = renderText(catalog, textId);
+  const questions = catalog.questions.filter((q) => q.text_id === textId);
+  for (const section of catalog.sections.filter((s) => s.text_id === textId)) {
     assert.ok(book.includes(`#/read/${section.id}/style`));
     const style = renderReader(context(), section.id, "style");
+    const learn = renderReader(context(), section.id, "learn");
     for (const note of catalog.annotations.filter((a) => a.section_id === section.id)) {
       assert.ok(style.includes(`id="note-${note.id}"`));
       assert.ok(style.includes(esc(note.effect)));
       for (const e of note.evidence) {
         assert.ok(style.includes(`#/read/${e.section_id}/learn?line=${e.unit_id}`));
         assert.ok(style.includes(esc(e.quote)));
+        if (section.id === e.section_id) assert.ok(learn.includes(`id="line-${e.unit_id}"`));
+        if (e.reading_note) assert.ok(style.includes(esc(e.reading_note)));
       }
     }
     const ctx = context();
@@ -244,6 +247,10 @@ test("Odyssey style and question links resolve across all eight sections", () =>
       assert.ok(page.includes(esc(q.question)));
       assert.ok(page.includes(`data-draft-kind="questions" data-draft-id="${q.id}"`));
       assert.ok(!page.includes("[object Object]"));
+      for (const id of q.style_point_ids || []) {
+        const note = catalog.annotations.find((a) => a.id === id);
+        assert.ok(page.includes(`#/read/${note.section_id}/style?note=${id}`));
+      }
       if (q.kind === "short") {
         assert.match(page, /<details><summary>Suggested answers/);
         assert.ok(page.includes(esc(q.points[0])));
@@ -257,14 +264,40 @@ test("Odyssey style and question links resolve across all eight sections", () =>
         assert.equal(reviewSource(catalog, q, section), q.scope);
       } else {
         const verses = questionVerses(catalog, q);
-        assert.equal(verses.length, q.line_end - q.line_start + 1);
+        assert.equal(verses.length, q.excerpt_units?.length ?? q.line_end - q.line_start + 1);
         const source = reviewSource(catalog, q, section);
         for (const [i, u] of verses.entries()) {
-          assert.equal(u.line_start, q.line_start + i);
+          if (q.excerpt_units) {
+            const ref = q.excerpt_units[i];
+            const unit = catalog.sections.find((s) => s.id === ref.section_id)
+              .units.find((v) => v.id === ref.unit_id);
+            assert.equal(u.reference, unit.reference);
+            assert.equal(u.greek, ref.through || unit.greek);
+          } else {
+            assert.equal(u.line_start, q.line_start + i);
+          }
           assert.ok(page.includes(esc(u.greek)) && source.includes(u.greek));
         }
       }
     }
+  }
+}
+
+for (const id of ["odyssey-22", "electra", "herodotus"]) {
+  test(`${id} style and question links resolve across all sections`, () => checkLiteratureLinks(id));
+}
+
+test("Herodotus 7.224.2 practice stops at the prescribed words while Learn keeps the full chapter", () => {
+  const section = catalog.sections.find((s) => s.id === "herodotus-224");
+  assert.match(renderReader(context(), section.id, "learn"), /Ἀβροκόμης/);
+  const relevant = catalog.questions.filter((q) =>
+    q.excerpt_units?.some((r) => r.section_id === section.id && r.unit_id === "p2"));
+  assert.equal(relevant.length, 2);
+  for (const q of relevant) {
+    const source = reviewSource(catalog, q, section);
+    assert.ok(source.endsWith("Δαρείου δύο παῖδες"));
+    assert.ok(!source.includes("Ἀβροκόμης"));
+    assert.ok(!questionVerses(catalog, q).some((u) => u.greek.includes("Ἀβροκόμης")));
   }
 });
 
@@ -332,6 +365,7 @@ test("imported annotation, question, grammar exercises and models render escaped
     style = renderReader(ctx, "electra-1", "style");
   assert.ok(!style.includes("<img"));
   assert.match(style, /&lt;img/);
+  ctx.reader.questionId = "fixture-question";
   assert.match(renderReader(ctx, "electra-1", "essay"), /Fixture guidance/);
   assert.match(
     renderGrammar(ctx, "demo-participles"),

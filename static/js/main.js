@@ -169,10 +169,13 @@ function route() {
     note.scrollIntoView({ block: "start" });
   }
   const line = ctx.params.get("line");
-  if (line && /^l\d+$/.test(line))
-    document
-      .getElementById("line-" + line)
-      ?.scrollIntoView({ block: "center" });
+  if (line && /^[a-z0-9_-]+$/.test(line)) {
+    const target = document.getElementById("line-" + line);
+    if (target) {
+      target.classList.add("reading-target");
+      target.scrollIntoView({ block: target.offsetHeight > window.innerHeight * 0.8 ? "start" : "center" });
+    }
+  }
 }
 function toast(message) {
   clearTimeout(toastTimer);
