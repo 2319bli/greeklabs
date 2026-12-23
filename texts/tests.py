@@ -272,17 +272,22 @@ class CatalogueTests(SimpleTestCase):
             html = (target / 'index.html').read_text()
             self.assertIn('content="./data/catalog.json"', html)
             self.assertNotIn('/api/catalog/', html)
+            version = re.search(r'src="static/([0-9a-f]{16})/js/main.js"', html).group(1)
             for url in re.findall(r'(?:href|src)="([^"]+)"', html):
                 if url.startswith('#'):
                     continue
+                self.assertTrue(url.startswith(f'static/{version}/'), url)
                 resolved = urljoin('https://example.github.io/greeklabs/', url)
                 self.assertTrue(resolved.startswith('https://example.github.io/greeklabs/'), resolved)
                 self.assertTrue((target / url).is_file(), url)
             for file in (settings.BASE_DIR / 'static').rglob('*'):
                 if file.is_file():
-                    self.assertEqual((target / 'static' / file.relative_to(settings.BASE_DIR / 'static')).read_bytes(), file.read_bytes())
+                    relative = file.relative_to(settings.BASE_DIR / 'static')
+                    for assets in (target / 'static', target / 'static' / version):
+                        self.assertEqual((assets / relative).read_bytes(), file.read_bytes())
             self.assertEqual({p.name for p in target.iterdir()}, {'index.html','static','data','.nojekyll','.greeklabs-export'})
             call_command('export_pages', output=target, stdout=io.StringIO())
+            self.assertEqual((target / 'index.html').read_text(), html)
             # The export's storage settings must not change the local Django shell.
             self.assertContains(self.client.get('/revision/'), 'href="/static/css/app.css"')
             self.assertContains(self.client.get('/revision/'), 'content="/api/catalog/"')

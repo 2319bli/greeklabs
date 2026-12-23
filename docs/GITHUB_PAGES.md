@@ -10,6 +10,8 @@ GitHub Pages serves static files. The workflow runs `python manage.py export_pag
 
 Only the generated `_site/` directory is deployed. The source repository excludes `.env`, SQLite, `.venv`, private backups, local browser test artifacts and generated archives. The website contains the supplied catalogue, including explicitly labelled drafts and samples. Django administration, database access and content import commands run locally, not on Pages.
 
+The export gives the scripts and styles a shared version directory under `static/`. Changing a file there changes the URL of the whole set, including JavaScript modules imported by the reader. The original paths also work for older cached copies of the page. The catalogue keeps its stable URL and the app requests fresh data on each load.
+
 ## Publish an update
 
 Make changes in this checkout. For new educational content, follow [CONTENT_IMPORT.md](CONTENT_IMPORT.md), validate a bundle, then apply it locally:
