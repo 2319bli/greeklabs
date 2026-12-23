@@ -88,7 +88,7 @@ function greekLines(section) {
   return section.lines
     .map((line) => {
       const speaker =
-        line.speaker !== previous
+        line.speaker && line.speaker !== previous
           ? `<div class="speaker">${esc(line.speaker)}</div>`
           : "";
       previous = line.speaker;
@@ -126,12 +126,31 @@ export function renderReader(ctx, id, mode = "learn") {
  <div class="reader-footer">${index ? href(`${icon("back", 14)} Previous`, `read/${sections[index - 1].id}/${mode}`, "button") : button(`${icon("back", 14)} Previous`, "noop", "disabled")}<span class="muted small">${index + 1} of ${sections.length}</span>${index < sections.length - 1 ? href(`Next section ${icon("arrow", 14)}`, `read/${sections[index + 1].id}/${mode}`, "button") : button(`Next section ${icon("arrow", 14)}`, "noop", "disabled")}</div></div></div>`
   );
 }
+function parallelVerses(s, ui, englishLabel) {
+  if (ui.hideGreek && ui.hideEnglish)
+    return '<div class="reading-card hidden-text">Greek and English are hidden</div>';
+  const columns = ui.hideGreek || ui.hideEnglish ? " single" : "";
+  const headings = `${ui.hideGreek ? "" : "<span>Original Greek</span>"}${ui.hideEnglish ? "" : `<span>${englishLabel}</span>`}`;
+  const rows = s.units.map((u) => {
+    const n = u.line_start;
+    return `<section id="line-l${n}" class="verse-pair${columns}" aria-label="Line ${n}">
+      <span class="verse-number">${n}</span>
+      ${ui.hideGreek ? "" : `<div class="greek" lang="grc">${esc(u.greek) || "Greek awaiting import."}</div>`}
+      ${ui.hideEnglish ? "" : `<div class="english">${esc(u.translation) || "Translation awaiting import."}</div>`}
+      ${bookmark("units", `${s.id}:${u.id}`, `Bookmark line ${n}`)}
+    </section>`;
+  });
+  return `<div class="reading-card"><div class="reading-labels verse-headings${columns}">${headings}</div>${rows.join("")}</div>`;
+}
 function renderLearn(ctx, s) {
   const ui = ctx.reader;
+  const englishLabel = s.translation_type === "literal" ? "Literal English" : "Supplied English translation";
+  const verses = s.alignment === "line" && s.units.length &&
+    s.units.every((u) => u.line_start && u.line_start === u.line_end);
   return `<div class="reader-toolbar"><div class="control-group">${button(`${icon("eye", 14)} ${ui.hideGreek ? "Show" : "Hide"} Greek`, "hide-greek", `aria-pressed="${Boolean(ui.hideGreek)}"`)}${button(`${icon("eye", 14)} ${ui.hideEnglish ? "Show" : "Hide"} English`, "hide-english", `aria-pressed="${Boolean(ui.hideEnglish)}"`)}</div><div class="control-group"><label for="greek-size">Greek size <input type="range" id="greek-size" min="18" max="34" step="1" value="${ctx.greekSize}" aria-label="Greek text size"></label></div></div>
  ${s.alignment_note ? `<div class="notice">${esc(s.alignment_note)}</div>` : ""}${s.source_note ? `<div class="notice">${esc(s.source_note)}</div>` : ""}
- <div class="reading-card"><div class="reading-labels"><span>Original Greek</span><span>${s.translation_type === "literal" ? "Literal English" : "Supplied English translation"}</span></div>${s.units.length ? s.units.map((u) => `<section class="unit"><div class="unit-meta"><span>${esc(u.reference)}</span>${bookmark("units", `${s.id}:${u.id}`, "Bookmark reading unit")}</div><div class="parallel"><div class="greek" lang="grc">${ui.hideGreek ? '<div class="hidden-text">Greek is hidden</div>' : s.lines && s.alignment === "section" ? greekLines(s) : esc(u.greek) || '<span class="muted">Greek awaiting import.</span>'}</div><div class="english">${ui.hideEnglish ? '<div class="hidden-text">English is hidden</div>' : esc(u.translation) || '<span class="muted">Translation awaiting import.</span>'}</div></div></section>`).join("") : empty("Reading units awaiting import", "This section has no aligned reading units yet.")}</div>
- ${glosses(s.units)}<div class="reader-toolbar">${confidence("sections", s.id)}${button(`${icon("copy", 14)} Copy section`, "copy-section", `data-id="${s.id}"`)}</div><p class="small muted">Original translations are preserved as supplied. New imports can specify verified literal translations and finer alignment.</p>`;
+ ${verses ? parallelVerses(s, ui, englishLabel) : `<div class="reading-card"><div class="reading-labels"><span>Original Greek</span><span>${englishLabel}</span></div>${s.units.length ? s.units.map((u) => `<section class="unit"><div class="unit-meta"><span>${esc(u.reference)}</span>${bookmark("units", `${s.id}:${u.id}`, "Bookmark reading unit")}</div><div class="parallel"><div class="greek" lang="grc">${ui.hideGreek ? '<div class="hidden-text">Greek is hidden</div>' : s.lines && s.alignment === "section" ? greekLines(s) : esc(u.greek) || '<span class="muted">Greek awaiting import.</span>'}</div><div class="english">${ui.hideEnglish ? '<div class="hidden-text">English is hidden</div>' : esc(u.translation) || '<span class="muted">Translation awaiting import.</span>'}</div></div></section>`).join("") : empty("Reading units awaiting import", "This section has no aligned reading units yet.")}</div>`}
+ ${glosses(s.units)}<div class="reader-toolbar">${confidence("sections", s.id)}${button(`${icon("copy", 14)} Copy section`, "copy-section", `data-id="${s.id}"`)}</div>`;
 }
 export function recallPrompts(ctx, s) {
   const scope = ctx.reader.scope || "section";

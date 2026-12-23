@@ -20,12 +20,13 @@ class CatalogueTests(SimpleTestCase):
 
     def test_catalogue_and_all_35_original_sections(self):
         self.assertEqual(validate(self.catalog),[])
-        self.assertEqual(len(self.catalog['sections']),35)
         self.assertEqual(len(self.catalog['texts']),4)
         for text_id,gfile,efile in [('electra','electragr.txt','electratrans.txt'),('herodotus','herodgr.txt','herodtrans.txt')]:
             greek=split_sections((settings.BASE_DIR/gfile).read_text())
             english=split_sections((settings.BASE_DIR/efile).read_text())
-            for section in [s for s in self.catalog['sections'] if s['text_id']==text_id]:
+            sections = [s for s in self.catalog['sections'] if s['text_id']==text_id]
+            self.assertEqual({str(s['number']) for s in sections}, set(greek))
+            for section in sections:
                 number=str(section['number'])
                 self.assertEqual(section['greek'],greek[number]['body'])
                 self.assertEqual(section['translation'],english[number]['body'])
@@ -41,12 +42,33 @@ class CatalogueTests(SimpleTestCase):
             if s['text_id']=='electra':
                 self.assertEqual(s['alignment'],'section')
                 self.assertEqual([l['number'] for l in s['lines']],list(range(s['line_start'],s['line_end']+1)))
-            else:
+            elif s['text_id']=='herodotus':
                 self.assertEqual(s['alignment'],'subsection')
                 self.assertTrue(all(u['greek'] and u['translation'] for u in s['units']))
         s=next(s for s in self.catalog['sections'] if s['id']=='herodotus-209')
         self.assertEqual(len(s['units']),5)
         self.assertIn('While you have heard',s['units'][1]['translation'])
+
+    def test_odyssey_literal_verse_pairs(self):
+        book = self.client.get('/api/texts/odyssey-22/').json()
+        self.assertEqual(book['status'], 'published')
+        sections = sorted(book['sections'], key=lambda s: s['number'])
+        self.assertEqual([s['number'] for s in sections], list(range(1, 9)))
+        self.assertEqual([s['line_start'] for s in sections], [1, 34, 68, 99, 126, 160, 194, 211])
+        verses = []
+        for section in sections:
+            self.assertEqual(section['alignment'], 'line')
+            self.assertEqual(section['translation_type'], 'literal')
+            units = section['units']
+            self.assertEqual(section['greek'], '\n'.join(u['greek'] for u in units))
+            self.assertEqual(section['translation'], '\n'.join(u['translation'] for u in units))
+            self.assertEqual([u['line_start'] for u in units],
+                             list(range(section['line_start'], section['line_end'] + 1)))
+            verses.extend(units)
+        self.assertEqual([u['line_end'] for u in verses], list(range(1, 239)))
+        self.assertEqual([u['id'] for u in verses], [f'l{n}' for n in range(1, 239)])
+        self.assertTrue(verses[4]['greek'].startswith('"οὗτος'))
+        self.assertEqual(verses[-1]['translation'], 'both of Odysseus and of his glorious son.')
 
     def test_missing_and_duplicate_identifiers(self):
         c=copy.deepcopy(self.catalog);c['unseen'].append(copy.deepcopy(c['unseen'][0]))
@@ -132,7 +154,7 @@ class CatalogueTests(SimpleTestCase):
         self.assertContains(self.client.get('/revision/'),'GreekLabs')
         self.assertEqual(self.client.get('/api/catalog/').status_code,200)
         self.assertEqual(len(self.client.get('/api/texts/').json()),4)
-        self.assertEqual(self.client.get('/api/texts/odyssey-22/').json()['sections'],[])
+        self.assertEqual(self.client.get('/api/texts/herodotus-8/').json()['sections'],[])
         self.assertEqual(self.client.get('/api/texts/missing/').status_code,404)
         for path in ['/api/mark-translation','/api/mark-essay']:
             self.assertEqual(self.client.post(path,data='{}',content_type='application/json').status_code,404)

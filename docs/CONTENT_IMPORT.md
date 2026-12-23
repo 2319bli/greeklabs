@@ -72,6 +72,8 @@ Numeric unit ranges are optional, but if present must increase without overlap a
 
 Electra retains section alignment because the supplied English is not line-for-line. Its Greek verse bookmarks use stable IDs such as `electra-1:l1`. Herodotus 7 retains numbered subsection units such as `herodotus-209:p2`. Preserve these identifiers where the same material remains, to retain bookmarks and recall drafts.
 
+Odyssey 22 uses the eight sections from the supplied Greek and Literal Translation TSV. The ranges are 1–33, 34–67, 68–98, 99–125, 126–159, 160–193, 194–210 and 211–238. Each verse is one reading unit with identical `line_start` and `line_end`, for example `gl-lit-ody22-034-067:l34`. The reader and recall mode share that bookmark. For future commentary, match by verse number and check quotations against the installed Greek. Earlier drafts use a different section plan. Keep the installed translation and identifiers when adding notes.
+
 ### Grammar and assistance fields
 
 - `examples`: objects with `greek` and `english` strings.

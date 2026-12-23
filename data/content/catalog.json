@@ -26,7 +26,7 @@
       "genre": "Epic",
       "scope": "Lines 1–238",
       "description": "",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "herodotus-8",
@@ -2665,6 +2665,2046 @@
         }
       ],
       "alignment": "subsection"
+    },
+    {
+      "id": "gl-lit-ody22-001-033",
+      "text_id": "odyssey-22",
+      "number": 1,
+      "title": "Section 1",
+      "reference": "Lines 1–33",
+      "status": "published",
+      "line_start": 1,
+      "line_end": 33,
+      "greek": "αὐτὰρ ὁ γυμνώθη ῥακέων πολύμητις Ὀδυσσεύς,\nἆλτο δ᾽ ἐπὶ μέγαν οὐδόν, ἔχων βιὸν ἠδὲ φαρέτρην\nἰῶν ἐμπλείην, ταχέας δ᾽ ἐκχεύατ᾽ ὀϊστοὺς\nαὐτοῦ πρόσθε ποδῶν, μετὰ δὲ μνηστῆρσιν ἔειπεν·\n\"οὗτος μὲν δὴ ἄεθλος ἀάατος ἐκτετέλεσται·\nνῦν αὖτε σκοπὸν ἄλλον, ὃν οὔ πώ τις βάλεν ἀνήρ,\nεἴσομαι, αἴ κε τύχωμι, πόρῃ δέ μοι εὖχος Ἀπόλλων.\"\nἦ καὶ ἐπ᾽ Ἀντινόῳ ἰθύνετο πικρὸν ὀϊστόν.\nἦ τοι ὁ καλὸν ἄλεισον ἀναιρήσεσθαι ἔμελλε,\nχρύσεον ἄμφωτον, καὶ δὴ μετὰ χερσὶν ἐνώμα,\nὄφρα πίοι οἴνοιο· φόνος δέ οἱ οὐκ ἐνὶ θυμῷ\nμέμβλετο· τίς κ᾽ οἴοιτο μετ᾽ ἀνδράσι δαιτυμόνεσσι\nμοῦνον ἐνὶ πλεόνεσσι, καὶ εἰ μάλα καρτερὸς εἴη,\nοἷ τεύξειν θάνατόν τε κακὸν καὶ κῆρα μέλαιναν;\nτὸν δ᾽ Ὀδυσεὺς κατὰ λαιμὸν ἐπισχόμενος βάλεν ἰῷ,\nἀντικρὺ δ᾽ ἁπαλοῖο δι᾽ αὐχένος ἤλυθ᾽ ἀκωκή.\nἐκλίνθη δ᾽ ἑτέρωσε, δέπας δέ οἱ ἔκπεσε χειρὸς\nβλημένου, αὐτίκα δ᾽ αὐλὸς ἀνὰ ῥῖνας παχὺς ἦλθεν\nαἵματος ἀνδρομέοιο· θοῶς δ᾽ ἀπὸ εἷο τράπεζαν\nὦσε ποδὶ πλήξας, ἀπὸ δ᾽ εἴδατα χεῦεν ἔραζε·\nσῖτός τε κρέα τ᾽ ὀπτὰ φορύνετο. τοὶ δ᾽ ὁμάδησαν\nμνηστῆρες κατὰ δώμαθ᾽, ὅπως ἴδον ἄνδρα πεσόντα,\nἐκ δὲ θρόνων ἀνόρουσαν ὀρινθέντες κατὰ δῶμα,\nπάντοσε παπταίνοντες ἐϋδμήτους ποτὶ τοίχους·\nοὐδέ πη ἀσπὶς ἔην οὐδ᾽ ἄλκιμον ἔγχος ἑλέσθαι.\nνείκειον δ᾽ Ὀδυσῆα χολωτοῖσιν ἐπέεσσι·\n\"ξεῖνε, κακῶς ἀνδρῶν τοξάζεαι· οὐκέτ᾽ ἀέθλων\nἄλλων ἀντιάσεις· νῦν τοι σῶς αἰπὺς ὄλεθρος.\nκαὶ γὰρ δὴ νῦν φῶτα κατέκτανες ὃς μέγ᾽ ἄριστος\nκούρων εἰν Ἰθάκῃ· τῷ σ᾽ ἐνθάδε γῦπες ἔδονται.\"\nἴσκεν ἕκαστος ἀνήρ, ἐπεὶ ἦ φάσαν οὐκ ἐθέλοντα\nἄνδρα κατακτεῖναι· τὸ δὲ νήπιοι οὐκ ἐνόησαν,\nὡς δή σφιν καὶ πᾶσιν ὀλέθρου πείρατ᾽ ἐφῆπτο.",
+      "translation": "And then Odysseus of many wiles stripped himself of rags,\nand jumped onto the great threshold, holding a bow and a quiver\nfull of arrows, and poured out the swift arrows\nthere in front of his feet, and spoke among the suitors:\n“This decisive contest has indeed come to an end;\nnow in turn I will try another target, which no man has yet hit,\nif I should hit it and Apollo should grant me glory.”\nThus he spoke and aimed a bitter arrow at Antinous.\nIndeed he was about to take up a fine cup,\ngolden and two-handled, and was already handling it in his hands,\nin order to drink wine; and slaughter had not been a concern\nin his mind. Who would think that among the men at the feast\none man alone among many, even if he were very strong,\nwould bring about an evil death and black fate for him?\nAnd Odysseus, having taken aim, struck him in the throat with an arrow,\nand the point came straight through the soft neck.\nHe slumped to one side, and the cup fell from his hand\nwhen he was struck, and at once a thick jet came up through his nostrils\nof human blood; and quickly away from himself the table\nhe thrust, having struck it with his foot, and spilt the food onto the ground;\nboth the bread and the roasted meat were spoiled. And they made a din,\nthe suitors throughout the house, when they saw the man fall,\nand they leapt up out of their chairs, stirred up throughout the house,\nlooking around in all directions towards the well-built walls;\nnowhere was there a shield or a sturdy spear to take up.\nAnd they reviled Odysseus with angry words:\n“O stranger, you shoot badly at men; no longer will you take part\nin other contests; now utter destruction is certain for you.\nFor indeed now you have killed a man who was by far the best\nof the young men in Ithaca; therefore vultures will eat you here.”\nThus each man spoke, since indeed they thought that without intending to\nhe had killed the man; but being foolish they did not understand\nthat indeed for all of them the bonds of destruction had been fastened.",
+      "translation_type": "literal",
+      "source": "Odyssey 22 - Greek and Literal Translation.tsv",
+      "alignment": "line",
+      "units": [
+        {
+          "id": "l1",
+          "reference": "Line 1",
+          "line_start": 1,
+          "line_end": 1,
+          "greek": "αὐτὰρ ὁ γυμνώθη ῥακέων πολύμητις Ὀδυσσεύς,",
+          "translation": "And then Odysseus of many wiles stripped himself of rags,"
+        },
+        {
+          "id": "l2",
+          "reference": "Line 2",
+          "line_start": 2,
+          "line_end": 2,
+          "greek": "ἆλτο δ᾽ ἐπὶ μέγαν οὐδόν, ἔχων βιὸν ἠδὲ φαρέτρην",
+          "translation": "and jumped onto the great threshold, holding a bow and a quiver"
+        },
+        {
+          "id": "l3",
+          "reference": "Line 3",
+          "line_start": 3,
+          "line_end": 3,
+          "greek": "ἰῶν ἐμπλείην, ταχέας δ᾽ ἐκχεύατ᾽ ὀϊστοὺς",
+          "translation": "full of arrows, and poured out the swift arrows"
+        },
+        {
+          "id": "l4",
+          "reference": "Line 4",
+          "line_start": 4,
+          "line_end": 4,
+          "greek": "αὐτοῦ πρόσθε ποδῶν, μετὰ δὲ μνηστῆρσιν ἔειπεν·",
+          "translation": "there in front of his feet, and spoke among the suitors:"
+        },
+        {
+          "id": "l5",
+          "reference": "Line 5",
+          "line_start": 5,
+          "line_end": 5,
+          "greek": "\"οὗτος μὲν δὴ ἄεθλος ἀάατος ἐκτετέλεσται·",
+          "translation": "“This decisive contest has indeed come to an end;"
+        },
+        {
+          "id": "l6",
+          "reference": "Line 6",
+          "line_start": 6,
+          "line_end": 6,
+          "greek": "νῦν αὖτε σκοπὸν ἄλλον, ὃν οὔ πώ τις βάλεν ἀνήρ,",
+          "translation": "now in turn I will try another target, which no man has yet hit,"
+        },
+        {
+          "id": "l7",
+          "reference": "Line 7",
+          "line_start": 7,
+          "line_end": 7,
+          "greek": "εἴσομαι, αἴ κε τύχωμι, πόρῃ δέ μοι εὖχος Ἀπόλλων.\"",
+          "translation": "if I should hit it and Apollo should grant me glory.”"
+        },
+        {
+          "id": "l8",
+          "reference": "Line 8",
+          "line_start": 8,
+          "line_end": 8,
+          "greek": "ἦ καὶ ἐπ᾽ Ἀντινόῳ ἰθύνετο πικρὸν ὀϊστόν.",
+          "translation": "Thus he spoke and aimed a bitter arrow at Antinous."
+        },
+        {
+          "id": "l9",
+          "reference": "Line 9",
+          "line_start": 9,
+          "line_end": 9,
+          "greek": "ἦ τοι ὁ καλὸν ἄλεισον ἀναιρήσεσθαι ἔμελλε,",
+          "translation": "Indeed he was about to take up a fine cup,"
+        },
+        {
+          "id": "l10",
+          "reference": "Line 10",
+          "line_start": 10,
+          "line_end": 10,
+          "greek": "χρύσεον ἄμφωτον, καὶ δὴ μετὰ χερσὶν ἐνώμα,",
+          "translation": "golden and two-handled, and was already handling it in his hands,"
+        },
+        {
+          "id": "l11",
+          "reference": "Line 11",
+          "line_start": 11,
+          "line_end": 11,
+          "greek": "ὄφρα πίοι οἴνοιο· φόνος δέ οἱ οὐκ ἐνὶ θυμῷ",
+          "translation": "in order to drink wine; and slaughter had not been a concern"
+        },
+        {
+          "id": "l12",
+          "reference": "Line 12",
+          "line_start": 12,
+          "line_end": 12,
+          "greek": "μέμβλετο· τίς κ᾽ οἴοιτο μετ᾽ ἀνδράσι δαιτυμόνεσσι",
+          "translation": "in his mind. Who would think that among the men at the feast"
+        },
+        {
+          "id": "l13",
+          "reference": "Line 13",
+          "line_start": 13,
+          "line_end": 13,
+          "greek": "μοῦνον ἐνὶ πλεόνεσσι, καὶ εἰ μάλα καρτερὸς εἴη,",
+          "translation": "one man alone among many, even if he were very strong,"
+        },
+        {
+          "id": "l14",
+          "reference": "Line 14",
+          "line_start": 14,
+          "line_end": 14,
+          "greek": "οἷ τεύξειν θάνατόν τε κακὸν καὶ κῆρα μέλαιναν;",
+          "translation": "would bring about an evil death and black fate for him?"
+        },
+        {
+          "id": "l15",
+          "reference": "Line 15",
+          "line_start": 15,
+          "line_end": 15,
+          "greek": "τὸν δ᾽ Ὀδυσεὺς κατὰ λαιμὸν ἐπισχόμενος βάλεν ἰῷ,",
+          "translation": "And Odysseus, having taken aim, struck him in the throat with an arrow,"
+        },
+        {
+          "id": "l16",
+          "reference": "Line 16",
+          "line_start": 16,
+          "line_end": 16,
+          "greek": "ἀντικρὺ δ᾽ ἁπαλοῖο δι᾽ αὐχένος ἤλυθ᾽ ἀκωκή.",
+          "translation": "and the point came straight through the soft neck."
+        },
+        {
+          "id": "l17",
+          "reference": "Line 17",
+          "line_start": 17,
+          "line_end": 17,
+          "greek": "ἐκλίνθη δ᾽ ἑτέρωσε, δέπας δέ οἱ ἔκπεσε χειρὸς",
+          "translation": "He slumped to one side, and the cup fell from his hand"
+        },
+        {
+          "id": "l18",
+          "reference": "Line 18",
+          "line_start": 18,
+          "line_end": 18,
+          "greek": "βλημένου, αὐτίκα δ᾽ αὐλὸς ἀνὰ ῥῖνας παχὺς ἦλθεν",
+          "translation": "when he was struck, and at once a thick jet came up through his nostrils"
+        },
+        {
+          "id": "l19",
+          "reference": "Line 19",
+          "line_start": 19,
+          "line_end": 19,
+          "greek": "αἵματος ἀνδρομέοιο· θοῶς δ᾽ ἀπὸ εἷο τράπεζαν",
+          "translation": "of human blood; and quickly away from himself the table"
+        },
+        {
+          "id": "l20",
+          "reference": "Line 20",
+          "line_start": 20,
+          "line_end": 20,
+          "greek": "ὦσε ποδὶ πλήξας, ἀπὸ δ᾽ εἴδατα χεῦεν ἔραζε·",
+          "translation": "he thrust, having struck it with his foot, and spilt the food onto the ground;"
+        },
+        {
+          "id": "l21",
+          "reference": "Line 21",
+          "line_start": 21,
+          "line_end": 21,
+          "greek": "σῖτός τε κρέα τ᾽ ὀπτὰ φορύνετο. τοὶ δ᾽ ὁμάδησαν",
+          "translation": "both the bread and the roasted meat were spoiled. And they made a din,"
+        },
+        {
+          "id": "l22",
+          "reference": "Line 22",
+          "line_start": 22,
+          "line_end": 22,
+          "greek": "μνηστῆρες κατὰ δώμαθ᾽, ὅπως ἴδον ἄνδρα πεσόντα,",
+          "translation": "the suitors throughout the house, when they saw the man fall,"
+        },
+        {
+          "id": "l23",
+          "reference": "Line 23",
+          "line_start": 23,
+          "line_end": 23,
+          "greek": "ἐκ δὲ θρόνων ἀνόρουσαν ὀρινθέντες κατὰ δῶμα,",
+          "translation": "and they leapt up out of their chairs, stirred up throughout the house,"
+        },
+        {
+          "id": "l24",
+          "reference": "Line 24",
+          "line_start": 24,
+          "line_end": 24,
+          "greek": "πάντοσε παπταίνοντες ἐϋδμήτους ποτὶ τοίχους·",
+          "translation": "looking around in all directions towards the well-built walls;"
+        },
+        {
+          "id": "l25",
+          "reference": "Line 25",
+          "line_start": 25,
+          "line_end": 25,
+          "greek": "οὐδέ πη ἀσπὶς ἔην οὐδ᾽ ἄλκιμον ἔγχος ἑλέσθαι.",
+          "translation": "nowhere was there a shield or a sturdy spear to take up."
+        },
+        {
+          "id": "l26",
+          "reference": "Line 26",
+          "line_start": 26,
+          "line_end": 26,
+          "greek": "νείκειον δ᾽ Ὀδυσῆα χολωτοῖσιν ἐπέεσσι·",
+          "translation": "And they reviled Odysseus with angry words:"
+        },
+        {
+          "id": "l27",
+          "reference": "Line 27",
+          "line_start": 27,
+          "line_end": 27,
+          "greek": "\"ξεῖνε, κακῶς ἀνδρῶν τοξάζεαι· οὐκέτ᾽ ἀέθλων",
+          "translation": "“O stranger, you shoot badly at men; no longer will you take part"
+        },
+        {
+          "id": "l28",
+          "reference": "Line 28",
+          "line_start": 28,
+          "line_end": 28,
+          "greek": "ἄλλων ἀντιάσεις· νῦν τοι σῶς αἰπὺς ὄλεθρος.",
+          "translation": "in other contests; now utter destruction is certain for you."
+        },
+        {
+          "id": "l29",
+          "reference": "Line 29",
+          "line_start": 29,
+          "line_end": 29,
+          "greek": "καὶ γὰρ δὴ νῦν φῶτα κατέκτανες ὃς μέγ᾽ ἄριστος",
+          "translation": "For indeed now you have killed a man who was by far the best"
+        },
+        {
+          "id": "l30",
+          "reference": "Line 30",
+          "line_start": 30,
+          "line_end": 30,
+          "greek": "κούρων εἰν Ἰθάκῃ· τῷ σ᾽ ἐνθάδε γῦπες ἔδονται.\"",
+          "translation": "of the young men in Ithaca; therefore vultures will eat you here.”"
+        },
+        {
+          "id": "l31",
+          "reference": "Line 31",
+          "line_start": 31,
+          "line_end": 31,
+          "greek": "ἴσκεν ἕκαστος ἀνήρ, ἐπεὶ ἦ φάσαν οὐκ ἐθέλοντα",
+          "translation": "Thus each man spoke, since indeed they thought that without intending to"
+        },
+        {
+          "id": "l32",
+          "reference": "Line 32",
+          "line_start": 32,
+          "line_end": 32,
+          "greek": "ἄνδρα κατακτεῖναι· τὸ δὲ νήπιοι οὐκ ἐνόησαν,",
+          "translation": "he had killed the man; but being foolish they did not understand"
+        },
+        {
+          "id": "l33",
+          "reference": "Line 33",
+          "line_start": 33,
+          "line_end": 33,
+          "greek": "ὡς δή σφιν καὶ πᾶσιν ὀλέθρου πείρατ᾽ ἐφῆπτο.",
+          "translation": "that indeed for all of them the bonds of destruction had been fastened."
+        }
+      ]
+    },
+    {
+      "id": "gl-lit-ody22-034-067",
+      "text_id": "odyssey-22",
+      "number": 2,
+      "title": "Section 2",
+      "reference": "Lines 34–67",
+      "status": "published",
+      "line_start": 34,
+      "line_end": 67,
+      "greek": "τοὺς δ᾽ ἄρ᾽ ὑπόδρα ἰδὼν προσέφη πολύμητις Ὀδυσσεύς·\n\"ὦ κύνες, οὔ μ᾽ ἔτ᾽ ἐφάσκεθ᾽ ὑπότροπον οἴκαδ᾽ ἱκέσθαι\nδήμου ἄπο Τρώων, ὅτι μοι κατεκείρετε οἶκον,\nδμῳῇσιν δὲ γυναιξὶ παρευνάζεσθε βιαίως,\nαὐτοῦ τε ζώοντος ὑπεμνάασθε γυναῖκα,\nοὔτε θεοὺς δείσαντες, οἳ οὐρανὸν εὐρὺν ἔχουσιν,\nοὔτε τιν᾽ ἀνθρώπων νέμεσιν κατόπισθεν ἔσεσθαι·\nνῦν ὑμῖν καὶ πᾶσιν ὀλέθρου πείρατ᾽ ἐφῆπται.\"\nὣς φάτο, τοὺς δ᾽ ἄρα πάντας ὑπὸ χλωρὸν δέος εἷλεν·\nπάπτηνεν δὲ ἕκαστος ὅπη φύγοι αἰπὺν ὄλεθρον.\nΕὐρύμαχος δέ μιν οἶος ἀμειβόμενος προσέειπεν·\n\"εἰ μὲν δὴ Ὀδυσεὺς Ἰθακήσιος εἰλήλουθας,\nταῦτα μὲν αἴσιμα εἶπας, ὅσα ῥέζεσκον Ἀχαιοί,\nπολλὰ μὲν ἐν μεγάροισιν ἀτάσθαλα, πολλὰ δ᾽ ἐπ᾽ ἀγροῦ.\nἀλλ᾽ ὁ μὲν ἤδη κεῖται ὃς αἴτιος ἔπλετο πάντων,\nἈντίνοος· οὗτος γὰρ ἐπίηλεν τάδε ἔργα,\nοὔ τι γάμου τόσσον κεχρημένος οὐδὲ χατίζων,\nἀλλ᾽ ἄλλα φρονέων, τά οἱ οὐκ ἐτέλεσσε Κρονίων,\nὄφρ᾽ Ἰθάκης κατὰ δῆμον ἐϋκτιμένης βασιλεύοι\nαὐτός, ἀτὰρ σὸν παῖδα κατακτείνειε λοχήσας.\nνῦν δ᾽ ὁ μὲν ἐν μοίρῃ πέφαται, σὺ δὲ φείδεο λαῶν\nσῶν· ἀτὰρ ἄμμες ὄπισθεν ἀρεσσάμενοι κατὰ δῆμον,\nὅσσα τοι ἐκπέποται καὶ ἐδήδοται ἐν μεγάροισι,\nτιμὴν ἀμφὶς ἄγοντες ἐεικοσάβοιον ἕκαστος,\nχαλκόν τε χρυσόν τ᾽ ἀποδώσομεν, εἰς ὅ κε σὸν κῆρ\nἰανθῇ· πρὶν δ᾽ οὔ τι νεμεσσητὸν κεχολῶσθαι.\"\nτὸν δ᾽ ἄρ᾽ ὑπόδρα ἰδὼν προσέφη πολύμητις Ὀδυσσεύς·\n\"Εὐρύμαχ᾽, οὐδ᾽ εἴ μοι πατρώϊα πάντ᾽ ἀποδοῖτε,\nὅσσα τε νῦν ὔμμ᾽ ἐστὶ καὶ εἴ ποθεν ἄλλ᾽ ἐπιθεῖτε,\nοὐδέ κεν ὣς ἔτι χεῖρας ἐμὰς λήξαιμι φόνοιο\nπρὶν πᾶσαν μνηστῆρας ὑπερβασίην ἀποτῖσαι.\nνῦν ὑμῖν παράκειται ἐναντίον ἠὲ μάχεσθαι\nἢ φεύγειν, ὅς κεν θάνατον καὶ κῆρας ἀλύξῃ·\nἀλλά τιν᾽ οὐ φεύξεσθαι ὀΐομαι αἰπὺν ὄλεθρον.\"",
+      "translation": "But Odysseus of many wiles, looking grimly at them, addressed them:\n“O dogs, you no longer thought that I would return home\nfrom the land of the Trojans, since you were wasting my household,\nand were lying by force with the slave women,\nand were wooing my wife while I myself was still alive,\nneither fearing the gods, who hold the broad heaven,\nnor that there would afterwards be any vengeance from men;\nnow for all of you the bonds of destruction have been fastened.”\nThus he spoke, and pale fear seized all of them.\nAnd each looked around to see where he might flee from utter destruction.\nAnd Eurymachus alone said to him in reply:\n“If indeed you have returned as Odysseus the Ithacan,\nyou have spoken justly about all the things which the Achaeans used to do,\nmany reckless things in the halls, and many in the countryside.\nBut the man who was responsible for everything already lies dead,\nAntinous; for this man instigated these deeds,\nnot so much desiring or craving marriage,\nbut having other things in mind, which the son of Cronus did not bring to pass for him,\nso that over the land of well-built Ithaca he might be king\nhimself, and might kill your child having lain in wait for him.\nBut now this man has been deservedly slain; spare\nyour people. We shall afterwards make amends throughout the land,\nfor all the things of yours which have been drunk and eaten in the halls,\neach bringing separately compensation worth twenty oxen;\nwe will pay back bronze and gold, until your heart\nis warmed; but until then it is not blameworthy to be angry.”\nBut Odysseus of many wiles, looking grimly at him, addressed him:\n“Eurymachus, not even if you were to repay me all my ancestral property,\nall that is now yours, and even if you added more from elsewhere,\nnot even so would I restrain my hands from slaughter\nbefore the suitors have paid for every offence.\nNow it lies before you either to fight face to face\nor to flee, whoever might escape death and fate;\nbut I do not think that anyone will flee from utter destruction.”",
+      "translation_type": "literal",
+      "source": "Odyssey 22 - Greek and Literal Translation.tsv",
+      "alignment": "line",
+      "units": [
+        {
+          "id": "l34",
+          "reference": "Line 34",
+          "line_start": 34,
+          "line_end": 34,
+          "greek": "τοὺς δ᾽ ἄρ᾽ ὑπόδρα ἰδὼν προσέφη πολύμητις Ὀδυσσεύς·",
+          "translation": "But Odysseus of many wiles, looking grimly at them, addressed them:"
+        },
+        {
+          "id": "l35",
+          "reference": "Line 35",
+          "line_start": 35,
+          "line_end": 35,
+          "greek": "\"ὦ κύνες, οὔ μ᾽ ἔτ᾽ ἐφάσκεθ᾽ ὑπότροπον οἴκαδ᾽ ἱκέσθαι",
+          "translation": "“O dogs, you no longer thought that I would return home"
+        },
+        {
+          "id": "l36",
+          "reference": "Line 36",
+          "line_start": 36,
+          "line_end": 36,
+          "greek": "δήμου ἄπο Τρώων, ὅτι μοι κατεκείρετε οἶκον,",
+          "translation": "from the land of the Trojans, since you were wasting my household,"
+        },
+        {
+          "id": "l37",
+          "reference": "Line 37",
+          "line_start": 37,
+          "line_end": 37,
+          "greek": "δμῳῇσιν δὲ γυναιξὶ παρευνάζεσθε βιαίως,",
+          "translation": "and were lying by force with the slave women,"
+        },
+        {
+          "id": "l38",
+          "reference": "Line 38",
+          "line_start": 38,
+          "line_end": 38,
+          "greek": "αὐτοῦ τε ζώοντος ὑπεμνάασθε γυναῖκα,",
+          "translation": "and were wooing my wife while I myself was still alive,"
+        },
+        {
+          "id": "l39",
+          "reference": "Line 39",
+          "line_start": 39,
+          "line_end": 39,
+          "greek": "οὔτε θεοὺς δείσαντες, οἳ οὐρανὸν εὐρὺν ἔχουσιν,",
+          "translation": "neither fearing the gods, who hold the broad heaven,"
+        },
+        {
+          "id": "l40",
+          "reference": "Line 40",
+          "line_start": 40,
+          "line_end": 40,
+          "greek": "οὔτε τιν᾽ ἀνθρώπων νέμεσιν κατόπισθεν ἔσεσθαι·",
+          "translation": "nor that there would afterwards be any vengeance from men;"
+        },
+        {
+          "id": "l41",
+          "reference": "Line 41",
+          "line_start": 41,
+          "line_end": 41,
+          "greek": "νῦν ὑμῖν καὶ πᾶσιν ὀλέθρου πείρατ᾽ ἐφῆπται.\"",
+          "translation": "now for all of you the bonds of destruction have been fastened.”"
+        },
+        {
+          "id": "l42",
+          "reference": "Line 42",
+          "line_start": 42,
+          "line_end": 42,
+          "greek": "ὣς φάτο, τοὺς δ᾽ ἄρα πάντας ὑπὸ χλωρὸν δέος εἷλεν·",
+          "translation": "Thus he spoke, and pale fear seized all of them."
+        },
+        {
+          "id": "l43",
+          "reference": "Line 43",
+          "line_start": 43,
+          "line_end": 43,
+          "greek": "πάπτηνεν δὲ ἕκαστος ὅπη φύγοι αἰπὺν ὄλεθρον.",
+          "translation": "And each looked around to see where he might flee from utter destruction."
+        },
+        {
+          "id": "l44",
+          "reference": "Line 44",
+          "line_start": 44,
+          "line_end": 44,
+          "greek": "Εὐρύμαχος δέ μιν οἶος ἀμειβόμενος προσέειπεν·",
+          "translation": "And Eurymachus alone said to him in reply:"
+        },
+        {
+          "id": "l45",
+          "reference": "Line 45",
+          "line_start": 45,
+          "line_end": 45,
+          "greek": "\"εἰ μὲν δὴ Ὀδυσεὺς Ἰθακήσιος εἰλήλουθας,",
+          "translation": "“If indeed you have returned as Odysseus the Ithacan,"
+        },
+        {
+          "id": "l46",
+          "reference": "Line 46",
+          "line_start": 46,
+          "line_end": 46,
+          "greek": "ταῦτα μὲν αἴσιμα εἶπας, ὅσα ῥέζεσκον Ἀχαιοί,",
+          "translation": "you have spoken justly about all the things which the Achaeans used to do,"
+        },
+        {
+          "id": "l47",
+          "reference": "Line 47",
+          "line_start": 47,
+          "line_end": 47,
+          "greek": "πολλὰ μὲν ἐν μεγάροισιν ἀτάσθαλα, πολλὰ δ᾽ ἐπ᾽ ἀγροῦ.",
+          "translation": "many reckless things in the halls, and many in the countryside."
+        },
+        {
+          "id": "l48",
+          "reference": "Line 48",
+          "line_start": 48,
+          "line_end": 48,
+          "greek": "ἀλλ᾽ ὁ μὲν ἤδη κεῖται ὃς αἴτιος ἔπλετο πάντων,",
+          "translation": "But the man who was responsible for everything already lies dead,"
+        },
+        {
+          "id": "l49",
+          "reference": "Line 49",
+          "line_start": 49,
+          "line_end": 49,
+          "greek": "Ἀντίνοος· οὗτος γὰρ ἐπίηλεν τάδε ἔργα,",
+          "translation": "Antinous; for this man instigated these deeds,"
+        },
+        {
+          "id": "l50",
+          "reference": "Line 50",
+          "line_start": 50,
+          "line_end": 50,
+          "greek": "οὔ τι γάμου τόσσον κεχρημένος οὐδὲ χατίζων,",
+          "translation": "not so much desiring or craving marriage,"
+        },
+        {
+          "id": "l51",
+          "reference": "Line 51",
+          "line_start": 51,
+          "line_end": 51,
+          "greek": "ἀλλ᾽ ἄλλα φρονέων, τά οἱ οὐκ ἐτέλεσσε Κρονίων,",
+          "translation": "but having other things in mind, which the son of Cronus did not bring to pass for him,"
+        },
+        {
+          "id": "l52",
+          "reference": "Line 52",
+          "line_start": 52,
+          "line_end": 52,
+          "greek": "ὄφρ᾽ Ἰθάκης κατὰ δῆμον ἐϋκτιμένης βασιλεύοι",
+          "translation": "so that over the land of well-built Ithaca he might be king"
+        },
+        {
+          "id": "l53",
+          "reference": "Line 53",
+          "line_start": 53,
+          "line_end": 53,
+          "greek": "αὐτός, ἀτὰρ σὸν παῖδα κατακτείνειε λοχήσας.",
+          "translation": "himself, and might kill your child having lain in wait for him."
+        },
+        {
+          "id": "l54",
+          "reference": "Line 54",
+          "line_start": 54,
+          "line_end": 54,
+          "greek": "νῦν δ᾽ ὁ μὲν ἐν μοίρῃ πέφαται, σὺ δὲ φείδεο λαῶν",
+          "translation": "But now this man has been deservedly slain; spare"
+        },
+        {
+          "id": "l55",
+          "reference": "Line 55",
+          "line_start": 55,
+          "line_end": 55,
+          "greek": "σῶν· ἀτὰρ ἄμμες ὄπισθεν ἀρεσσάμενοι κατὰ δῆμον,",
+          "translation": "your people. We shall afterwards make amends throughout the land,"
+        },
+        {
+          "id": "l56",
+          "reference": "Line 56",
+          "line_start": 56,
+          "line_end": 56,
+          "greek": "ὅσσα τοι ἐκπέποται καὶ ἐδήδοται ἐν μεγάροισι,",
+          "translation": "for all the things of yours which have been drunk and eaten in the halls,"
+        },
+        {
+          "id": "l57",
+          "reference": "Line 57",
+          "line_start": 57,
+          "line_end": 57,
+          "greek": "τιμὴν ἀμφὶς ἄγοντες ἐεικοσάβοιον ἕκαστος,",
+          "translation": "each bringing separately compensation worth twenty oxen;"
+        },
+        {
+          "id": "l58",
+          "reference": "Line 58",
+          "line_start": 58,
+          "line_end": 58,
+          "greek": "χαλκόν τε χρυσόν τ᾽ ἀποδώσομεν, εἰς ὅ κε σὸν κῆρ",
+          "translation": "we will pay back bronze and gold, until your heart"
+        },
+        {
+          "id": "l59",
+          "reference": "Line 59",
+          "line_start": 59,
+          "line_end": 59,
+          "greek": "ἰανθῇ· πρὶν δ᾽ οὔ τι νεμεσσητὸν κεχολῶσθαι.\"",
+          "translation": "is warmed; but until then it is not blameworthy to be angry.”"
+        },
+        {
+          "id": "l60",
+          "reference": "Line 60",
+          "line_start": 60,
+          "line_end": 60,
+          "greek": "τὸν δ᾽ ἄρ᾽ ὑπόδρα ἰδὼν προσέφη πολύμητις Ὀδυσσεύς·",
+          "translation": "But Odysseus of many wiles, looking grimly at him, addressed him:"
+        },
+        {
+          "id": "l61",
+          "reference": "Line 61",
+          "line_start": 61,
+          "line_end": 61,
+          "greek": "\"Εὐρύμαχ᾽, οὐδ᾽ εἴ μοι πατρώϊα πάντ᾽ ἀποδοῖτε,",
+          "translation": "“Eurymachus, not even if you were to repay me all my ancestral property,"
+        },
+        {
+          "id": "l62",
+          "reference": "Line 62",
+          "line_start": 62,
+          "line_end": 62,
+          "greek": "ὅσσα τε νῦν ὔμμ᾽ ἐστὶ καὶ εἴ ποθεν ἄλλ᾽ ἐπιθεῖτε,",
+          "translation": "all that is now yours, and even if you added more from elsewhere,"
+        },
+        {
+          "id": "l63",
+          "reference": "Line 63",
+          "line_start": 63,
+          "line_end": 63,
+          "greek": "οὐδέ κεν ὣς ἔτι χεῖρας ἐμὰς λήξαιμι φόνοιο",
+          "translation": "not even so would I restrain my hands from slaughter"
+        },
+        {
+          "id": "l64",
+          "reference": "Line 64",
+          "line_start": 64,
+          "line_end": 64,
+          "greek": "πρὶν πᾶσαν μνηστῆρας ὑπερβασίην ἀποτῖσαι.",
+          "translation": "before the suitors have paid for every offence."
+        },
+        {
+          "id": "l65",
+          "reference": "Line 65",
+          "line_start": 65,
+          "line_end": 65,
+          "greek": "νῦν ὑμῖν παράκειται ἐναντίον ἠὲ μάχεσθαι",
+          "translation": "Now it lies before you either to fight face to face"
+        },
+        {
+          "id": "l66",
+          "reference": "Line 66",
+          "line_start": 66,
+          "line_end": 66,
+          "greek": "ἢ φεύγειν, ὅς κεν θάνατον καὶ κῆρας ἀλύξῃ·",
+          "translation": "or to flee, whoever might escape death and fate;"
+        },
+        {
+          "id": "l67",
+          "reference": "Line 67",
+          "line_start": 67,
+          "line_end": 67,
+          "greek": "ἀλλά τιν᾽ οὐ φεύξεσθαι ὀΐομαι αἰπὺν ὄλεθρον.\"",
+          "translation": "but I do not think that anyone will flee from utter destruction.”"
+        }
+      ]
+    },
+    {
+      "id": "gl-lit-ody22-068-098",
+      "text_id": "odyssey-22",
+      "number": 3,
+      "title": "Section 3",
+      "reference": "Lines 68–98",
+      "status": "published",
+      "line_start": 68,
+      "line_end": 98,
+      "greek": "ὣς φάτο, τῶν δ᾽ αὐτοῦ λύτο γούνατα καὶ φίλον ἦτορ.\nτοῖσιν δ᾽ Εὐρύμαχος προσεφώνεε δεύτερον αὖτις·\n\"ὦ φίλοι, οὐ γὰρ σχήσει ἀνὴρ ὅδε χεῖρας ἀάπτους,\nἀλλ᾽ ἐπεὶ ἔλλαβε τόξον ἐΰξοον ἠδὲ φαρέτρην,\nοὐδοῦ ἄπο ξεστοῦ τοξάσσεται, εἰς ὅ κε πάντας\nἄμμε κατακτείνῃ· ἀλλὰ μνησώμεθα χάρμης.\nφάσγανά τε σπάσσασθε καὶ ἀντίσχεσθε τραπέζας\nἰῶν ὠκυμόρων· ἐπὶ δ᾽ αὐτῷ πάντες ἔχωμεν\nἀθρόοι, εἴ κέ μιν οὐδοῦ ἀπώσομεν ἠδὲ θυράων,\nἔλθωμεν δ᾽ ἀνὰ ἄστυ, βοὴ δ᾽ ὤκιστα γένοιτο·\nτῷ κε τάχ᾽ οὗτος ἀνὴρ νῦν ὕστατα τοξάσσαιτο.\"\nὣς ἄρα φωνήσας εἰρύσσατο φάσγανον ὀξὺ\nχάλκεον, ἀμφοτέρωθεν ἀκαχμένον, ἆλτο δ᾽ ἐπ᾽ αὐτῷ\nσμερδαλέα ἰάχων· ὁ δ᾽ ἁμαρτῆ δῖος Ὀδυσσεὺς\nἰὸν ἀποπροίει, βάλε δὲ στῆθος παρὰ μαζόν,\nἐν δέ οἱ ἥπατι πῆξε θοὸν βέλος· ἐκ δ᾽ ἄρα χειρὸς\nφάσγανον ἧκε χαμᾶζε, περιῤῥηδὴς δὲ τραπέζῃ\nκάππεσεν ἰδνωθείς, ἀπὸ δ᾽ εἴδατα χεῦεν ἔραζε\nκαὶ δέπας ἀμφικύπελλον· ὁ δὲ χθόνα τύπτε μετώπῳ\nθυμῷ ἀνιάζων, ποσὶ δὲ θρόνον ἀμφοτέροισι\nλακτίζων ἐτίνασσε· κατ᾽ ὀφθαλμῶν δ᾽ ἔχυτ᾽ ἀχλύς.\nἈμφίνομος δ᾽ Ὀδυσῆος ἐείσατο κυδαλίμοιο\nἀντίος ἀΐξας, εἴρυτο δὲ φάσγανον ὀξύ,\nεἴ πώς οἱ εἴξειε θυράων. ἀλλ᾽ ἄρα μιν φθῆ\nΤηλέμαχος κατόπισθε βαλὼν χαλκήρεϊ δουρὶ\nὤμων μεσσηγύς, διὰ δὲ στήθεσφιν ἔλασσεν·\nδούπησεν δὲ πεσών, χθόνα δ᾽ ἤλασε παντὶ μετώπῳ.\nΤηλέμαχος δ᾽ ἀπόρουσε, λιπὼν δολιχόσκιον ἔγχος\nαὐτοῦ ἐν Ἀμφινόμῳ· περὶ γὰρ δίε μή τις Ἀχαιῶν\nἔγχος ἀνελκόμενον δολιχόσκιον ἢ ἐλάσειε\nφασγάνῳ ἀΐξας ἠὲ προπρηνέα τύψας.",
+      "translation": "Thus he spoke, and at once their knees and their dear hearts went slack.\nAnd Eurymachus addressed them again a second time:\n“O friends, for this man will not restrain his formidable hands,\nbut since he has taken the well-polished bow and quiver,\nfrom the polished threshold he will shoot arrows until he kills\nall of us. But let us be mindful of battle.\nDraw your swords and hold up the tables against\nthe swiftly deadly arrows; and let us all press against him\ntogether, to see whether we might thrust him away from the threshold and doors,\nand get out into the city, and let a shout arise very quickly;\nthen perhaps this man would soon shoot arrows for the last time.”\nThus having spoken, he drew a sharp sword,\nof bronze, sharpened on both sides, and leapt at him,\nshouting terribly; and at the same time godlike Odysseus\nsent forth an arrow, and struck his chest beside the breast,\nand lodged the swift arrow in his liver; and from his hand\nhe let the sword fall to the ground, and across the table\nhe fell, having doubled up, and spilt the food onto the ground,\nand the two-handled cup; and he struck the earth with his forehead,\ngrieving in his heart, and with both feet\nhe shook the chair by kicking it; and darkness poured over his eyes.\nAnd Amphinomus made for glorious Odysseus,\nrushing straight towards him, and had drawn a sharp sword,\nto see if Odysseus might somehow yield the doors to him. But he was forestalled by\nTelemachus, who struck him from behind with a bronze-tipped spear,\nbetween the shoulders, and drove it through his chest;\nand he fell with a thud, and struck the earth with his whole forehead.\nAnd Telemachus leapt away, leaving the spear casting a long shadow\nthere in Amphinomus; for he was very afraid that one of the Achaeans,\nwhile he was pulling out the spear casting a long shadow, might either strike him\nwith a sword, rushing upon him, or strike him as he bent forwards.",
+      "translation_type": "literal",
+      "source": "Odyssey 22 - Greek and Literal Translation.tsv",
+      "alignment": "line",
+      "units": [
+        {
+          "id": "l68",
+          "reference": "Line 68",
+          "line_start": 68,
+          "line_end": 68,
+          "greek": "ὣς φάτο, τῶν δ᾽ αὐτοῦ λύτο γούνατα καὶ φίλον ἦτορ.",
+          "translation": "Thus he spoke, and at once their knees and their dear hearts went slack."
+        },
+        {
+          "id": "l69",
+          "reference": "Line 69",
+          "line_start": 69,
+          "line_end": 69,
+          "greek": "τοῖσιν δ᾽ Εὐρύμαχος προσεφώνεε δεύτερον αὖτις·",
+          "translation": "And Eurymachus addressed them again a second time:"
+        },
+        {
+          "id": "l70",
+          "reference": "Line 70",
+          "line_start": 70,
+          "line_end": 70,
+          "greek": "\"ὦ φίλοι, οὐ γὰρ σχήσει ἀνὴρ ὅδε χεῖρας ἀάπτους,",
+          "translation": "“O friends, for this man will not restrain his formidable hands,"
+        },
+        {
+          "id": "l71",
+          "reference": "Line 71",
+          "line_start": 71,
+          "line_end": 71,
+          "greek": "ἀλλ᾽ ἐπεὶ ἔλλαβε τόξον ἐΰξοον ἠδὲ φαρέτρην,",
+          "translation": "but since he has taken the well-polished bow and quiver,"
+        },
+        {
+          "id": "l72",
+          "reference": "Line 72",
+          "line_start": 72,
+          "line_end": 72,
+          "greek": "οὐδοῦ ἄπο ξεστοῦ τοξάσσεται, εἰς ὅ κε πάντας",
+          "translation": "from the polished threshold he will shoot arrows until he kills"
+        },
+        {
+          "id": "l73",
+          "reference": "Line 73",
+          "line_start": 73,
+          "line_end": 73,
+          "greek": "ἄμμε κατακτείνῃ· ἀλλὰ μνησώμεθα χάρμης.",
+          "translation": "all of us. But let us be mindful of battle."
+        },
+        {
+          "id": "l74",
+          "reference": "Line 74",
+          "line_start": 74,
+          "line_end": 74,
+          "greek": "φάσγανά τε σπάσσασθε καὶ ἀντίσχεσθε τραπέζας",
+          "translation": "Draw your swords and hold up the tables against"
+        },
+        {
+          "id": "l75",
+          "reference": "Line 75",
+          "line_start": 75,
+          "line_end": 75,
+          "greek": "ἰῶν ὠκυμόρων· ἐπὶ δ᾽ αὐτῷ πάντες ἔχωμεν",
+          "translation": "the swiftly deadly arrows; and let us all press against him"
+        },
+        {
+          "id": "l76",
+          "reference": "Line 76",
+          "line_start": 76,
+          "line_end": 76,
+          "greek": "ἀθρόοι, εἴ κέ μιν οὐδοῦ ἀπώσομεν ἠδὲ θυράων,",
+          "translation": "together, to see whether we might thrust him away from the threshold and doors,"
+        },
+        {
+          "id": "l77",
+          "reference": "Line 77",
+          "line_start": 77,
+          "line_end": 77,
+          "greek": "ἔλθωμεν δ᾽ ἀνὰ ἄστυ, βοὴ δ᾽ ὤκιστα γένοιτο·",
+          "translation": "and get out into the city, and let a shout arise very quickly;"
+        },
+        {
+          "id": "l78",
+          "reference": "Line 78",
+          "line_start": 78,
+          "line_end": 78,
+          "greek": "τῷ κε τάχ᾽ οὗτος ἀνὴρ νῦν ὕστατα τοξάσσαιτο.\"",
+          "translation": "then perhaps this man would soon shoot arrows for the last time.”"
+        },
+        {
+          "id": "l79",
+          "reference": "Line 79",
+          "line_start": 79,
+          "line_end": 79,
+          "greek": "ὣς ἄρα φωνήσας εἰρύσσατο φάσγανον ὀξὺ",
+          "translation": "Thus having spoken, he drew a sharp sword,"
+        },
+        {
+          "id": "l80",
+          "reference": "Line 80",
+          "line_start": 80,
+          "line_end": 80,
+          "greek": "χάλκεον, ἀμφοτέρωθεν ἀκαχμένον, ἆλτο δ᾽ ἐπ᾽ αὐτῷ",
+          "translation": "of bronze, sharpened on both sides, and leapt at him,"
+        },
+        {
+          "id": "l81",
+          "reference": "Line 81",
+          "line_start": 81,
+          "line_end": 81,
+          "greek": "σμερδαλέα ἰάχων· ὁ δ᾽ ἁμαρτῆ δῖος Ὀδυσσεὺς",
+          "translation": "shouting terribly; and at the same time godlike Odysseus"
+        },
+        {
+          "id": "l82",
+          "reference": "Line 82",
+          "line_start": 82,
+          "line_end": 82,
+          "greek": "ἰὸν ἀποπροίει, βάλε δὲ στῆθος παρὰ μαζόν,",
+          "translation": "sent forth an arrow, and struck his chest beside the breast,"
+        },
+        {
+          "id": "l83",
+          "reference": "Line 83",
+          "line_start": 83,
+          "line_end": 83,
+          "greek": "ἐν δέ οἱ ἥπατι πῆξε θοὸν βέλος· ἐκ δ᾽ ἄρα χειρὸς",
+          "translation": "and lodged the swift arrow in his liver; and from his hand"
+        },
+        {
+          "id": "l84",
+          "reference": "Line 84",
+          "line_start": 84,
+          "line_end": 84,
+          "greek": "φάσγανον ἧκε χαμᾶζε, περιῤῥηδὴς δὲ τραπέζῃ",
+          "translation": "he let the sword fall to the ground, and across the table"
+        },
+        {
+          "id": "l85",
+          "reference": "Line 85",
+          "line_start": 85,
+          "line_end": 85,
+          "greek": "κάππεσεν ἰδνωθείς, ἀπὸ δ᾽ εἴδατα χεῦεν ἔραζε",
+          "translation": "he fell, having doubled up, and spilt the food onto the ground,"
+        },
+        {
+          "id": "l86",
+          "reference": "Line 86",
+          "line_start": 86,
+          "line_end": 86,
+          "greek": "καὶ δέπας ἀμφικύπελλον· ὁ δὲ χθόνα τύπτε μετώπῳ",
+          "translation": "and the two-handled cup; and he struck the earth with his forehead,"
+        },
+        {
+          "id": "l87",
+          "reference": "Line 87",
+          "line_start": 87,
+          "line_end": 87,
+          "greek": "θυμῷ ἀνιάζων, ποσὶ δὲ θρόνον ἀμφοτέροισι",
+          "translation": "grieving in his heart, and with both feet"
+        },
+        {
+          "id": "l88",
+          "reference": "Line 88",
+          "line_start": 88,
+          "line_end": 88,
+          "greek": "λακτίζων ἐτίνασσε· κατ᾽ ὀφθαλμῶν δ᾽ ἔχυτ᾽ ἀχλύς.",
+          "translation": "he shook the chair by kicking it; and darkness poured over his eyes."
+        },
+        {
+          "id": "l89",
+          "reference": "Line 89",
+          "line_start": 89,
+          "line_end": 89,
+          "greek": "Ἀμφίνομος δ᾽ Ὀδυσῆος ἐείσατο κυδαλίμοιο",
+          "translation": "And Amphinomus made for glorious Odysseus,"
+        },
+        {
+          "id": "l90",
+          "reference": "Line 90",
+          "line_start": 90,
+          "line_end": 90,
+          "greek": "ἀντίος ἀΐξας, εἴρυτο δὲ φάσγανον ὀξύ,",
+          "translation": "rushing straight towards him, and had drawn a sharp sword,"
+        },
+        {
+          "id": "l91",
+          "reference": "Line 91",
+          "line_start": 91,
+          "line_end": 91,
+          "greek": "εἴ πώς οἱ εἴξειε θυράων. ἀλλ᾽ ἄρα μιν φθῆ",
+          "translation": "to see if Odysseus might somehow yield the doors to him. But he was forestalled by"
+        },
+        {
+          "id": "l92",
+          "reference": "Line 92",
+          "line_start": 92,
+          "line_end": 92,
+          "greek": "Τηλέμαχος κατόπισθε βαλὼν χαλκήρεϊ δουρὶ",
+          "translation": "Telemachus, who struck him from behind with a bronze-tipped spear,"
+        },
+        {
+          "id": "l93",
+          "reference": "Line 93",
+          "line_start": 93,
+          "line_end": 93,
+          "greek": "ὤμων μεσσηγύς, διὰ δὲ στήθεσφιν ἔλασσεν·",
+          "translation": "between the shoulders, and drove it through his chest;"
+        },
+        {
+          "id": "l94",
+          "reference": "Line 94",
+          "line_start": 94,
+          "line_end": 94,
+          "greek": "δούπησεν δὲ πεσών, χθόνα δ᾽ ἤλασε παντὶ μετώπῳ.",
+          "translation": "and he fell with a thud, and struck the earth with his whole forehead."
+        },
+        {
+          "id": "l95",
+          "reference": "Line 95",
+          "line_start": 95,
+          "line_end": 95,
+          "greek": "Τηλέμαχος δ᾽ ἀπόρουσε, λιπὼν δολιχόσκιον ἔγχος",
+          "translation": "And Telemachus leapt away, leaving the spear casting a long shadow"
+        },
+        {
+          "id": "l96",
+          "reference": "Line 96",
+          "line_start": 96,
+          "line_end": 96,
+          "greek": "αὐτοῦ ἐν Ἀμφινόμῳ· περὶ γὰρ δίε μή τις Ἀχαιῶν",
+          "translation": "there in Amphinomus; for he was very afraid that one of the Achaeans,"
+        },
+        {
+          "id": "l97",
+          "reference": "Line 97",
+          "line_start": 97,
+          "line_end": 97,
+          "greek": "ἔγχος ἀνελκόμενον δολιχόσκιον ἢ ἐλάσειε",
+          "translation": "while he was pulling out the spear casting a long shadow, might either strike him"
+        },
+        {
+          "id": "l98",
+          "reference": "Line 98",
+          "line_start": 98,
+          "line_end": 98,
+          "greek": "φασγάνῳ ἀΐξας ἠὲ προπρηνέα τύψας.",
+          "translation": "with a sword, rushing upon him, or strike him as he bent forwards."
+        }
+      ]
+    },
+    {
+      "id": "gl-lit-ody22-099-125",
+      "text_id": "odyssey-22",
+      "number": 4,
+      "title": "Section 4",
+      "reference": "Lines 99–125",
+      "status": "published",
+      "line_start": 99,
+      "line_end": 125,
+      "greek": "βῆ δὲ θέειν, μάλα δ᾽ ὦκα φίλον πατέρ᾽ εἰσαφίκανεν,\nἀγχοῦ δ᾽ ἱστάμενος ἔπεα πτερόεντα προσηύδα·\n\"ὦ πάτερ, ἤδη τοι σάκος οἴσω καὶ δύο δοῦρε\nκαὶ κυνέην πάγχαλκον, ἐπὶ κροτάφοις ἀραρυῖαν\nαὐτός τ᾽ ἀμφιβαλεῦμαι ἰών, δώσω δὲ συβώτῃ\nκαὶ τῷ βουκόλῳ ἄλλα· τετευχῆσθαι γὰρ ἄμεινον.\"\nτὸν δ᾽ ἀπαμειβόμενος προσέφη πολύμητις Ὀδυσσεύς·\n\"οἶσε θέων, ἧός μοι ἀμύνεσθαι πάρ᾽ ὀϊστοί,\nμή μ᾽ ἀποκινήσωσι θυράων μοῦνον ἐόντα.\"\nὣς φάτο, Τηλέμαχος δὲ φίλῳ ἐπεπείθετο πατρί,\nβῆ δ᾽ ἴμεναι θάλαμόνδ᾽, ὅθι οἱ κλυτὰ τεύχεα κεῖτο.\nἔνθεν τέσσαρα μὲν σάκε᾽ ἔξελε, δούρατα δ᾽ ὀκτὼ\nκαὶ πίσυρας κυνέας χαλκήρεας ἱπποδασείας·\nβῆ δὲ φέρων, μάλα δ᾽ ὦκα φίλον πατέρ᾽ εἰσαφίκανεν,\nαὐτὸς δὲ πρώτιστα περὶ χροῒ δύσετο χαλκόν·\nὣς δ᾽ αὔτως τὼ δμῶε δυέσθην τεύχεα καλά,\nἔσταν δ᾽ ἀμφ᾽ Ὀδυσῆα δαΐφρονα ποικιλομήτην.\nαὐτὰρ ὅ γ᾽, ὄφρα μὲν αὐτῷ ἀμύνεσθαι ἔσαν ἰοί.\nτόφρα μνηστήρων ἕνα γ᾽ αἰεὶ ᾧ ἐνὶ οἴκῳ\nβάλλε τιτυσκόμενος· τοὶ δ᾽ ἀγχιστῖνοι ἔπιπτον.\nαὐτὰρ ἐπεὶ λίπον ἰοὶ ὀϊστεύοντα ἄνακτα,\nτόξον μὲν πρὸς σταθμὸν ἐϋσταθέος μεγάροιο\nἔκλιν᾽ ἑστάμεναι, πρὸς ἐνώπια παμφανόωντα,\nαὐτὸς δ᾽ ἀμφ᾽ ὤμοισι σάκος θέτο τετραθέλυμνον,\nκρατὶ δ᾽ ἐπ᾽ ἰφθίμῳ κυνέην εὔτυκτον ἔθηκεν,\nἵππουριν, δεινὸν δὲ λόφος καθύπερθεν ἔνευεν·\nεἵλετο δ᾽ ἄλκιμα δοῦρε δύω κεκορυθμένα χαλκῷ.",
+      "translation": "And he set out running, and very quickly reached his dear father,\nand standing near him addressed him with winged words:\n“O father, now I will bring you a shield and two spears,\nand a helmet all of bronze, fitting at the temples,\nand having gone I myself will put on armour, and I will give the swineherd\nand the cowherd other armour; for it is better to be armed.”\nAnd Odysseus of many wiles said to him in reply:\n“Bring them running, while I have arrows to defend myself with,\nlest they dislodge me from the doors while I am alone.”\nThus he spoke, and Telemachus obeyed his dear father,\nand set out to go to the chamber, where his glorious armour lay.\nFrom there he took out four shields and eight spears,\nand four bronze-fitted helmets with horsehair crests;\nand he set out carrying them, and very quickly reached his dear father,\nand first of all he himself put bronze around his skin;\nsimilarly the two slaves put on fine armour,\nand they stood on either side of wise, resourceful Odysseus.\nAnd he, for as long as he had arrows to defend himself with,\nfor all that time, one of the suitors after another in his own house\nhe struck, having taken aim; and they fell close together.\nBut when the arrows failed the king as he was shooting,\nthe bow against the doorpost of the strongly built hall\nhe leaned so that it stood there, against the gleaming facing;\nand he himself put a shield with four layers around his shoulders,\nand put a well-made helmet on his strong head,\nwith a horsehair crest; and a terrible crest nodded above it;\nand he took two sturdy spears tipped with bronze.",
+      "translation_type": "literal",
+      "source": "Odyssey 22 - Greek and Literal Translation.tsv",
+      "alignment": "line",
+      "units": [
+        {
+          "id": "l99",
+          "reference": "Line 99",
+          "line_start": 99,
+          "line_end": 99,
+          "greek": "βῆ δὲ θέειν, μάλα δ᾽ ὦκα φίλον πατέρ᾽ εἰσαφίκανεν,",
+          "translation": "And he set out running, and very quickly reached his dear father,"
+        },
+        {
+          "id": "l100",
+          "reference": "Line 100",
+          "line_start": 100,
+          "line_end": 100,
+          "greek": "ἀγχοῦ δ᾽ ἱστάμενος ἔπεα πτερόεντα προσηύδα·",
+          "translation": "and standing near him addressed him with winged words:"
+        },
+        {
+          "id": "l101",
+          "reference": "Line 101",
+          "line_start": 101,
+          "line_end": 101,
+          "greek": "\"ὦ πάτερ, ἤδη τοι σάκος οἴσω καὶ δύο δοῦρε",
+          "translation": "“O father, now I will bring you a shield and two spears,"
+        },
+        {
+          "id": "l102",
+          "reference": "Line 102",
+          "line_start": 102,
+          "line_end": 102,
+          "greek": "καὶ κυνέην πάγχαλκον, ἐπὶ κροτάφοις ἀραρυῖαν",
+          "translation": "and a helmet all of bronze, fitting at the temples,"
+        },
+        {
+          "id": "l103",
+          "reference": "Line 103",
+          "line_start": 103,
+          "line_end": 103,
+          "greek": "αὐτός τ᾽ ἀμφιβαλεῦμαι ἰών, δώσω δὲ συβώτῃ",
+          "translation": "and having gone I myself will put on armour, and I will give the swineherd"
+        },
+        {
+          "id": "l104",
+          "reference": "Line 104",
+          "line_start": 104,
+          "line_end": 104,
+          "greek": "καὶ τῷ βουκόλῳ ἄλλα· τετευχῆσθαι γὰρ ἄμεινον.\"",
+          "translation": "and the cowherd other armour; for it is better to be armed.”"
+        },
+        {
+          "id": "l105",
+          "reference": "Line 105",
+          "line_start": 105,
+          "line_end": 105,
+          "greek": "τὸν δ᾽ ἀπαμειβόμενος προσέφη πολύμητις Ὀδυσσεύς·",
+          "translation": "And Odysseus of many wiles said to him in reply:"
+        },
+        {
+          "id": "l106",
+          "reference": "Line 106",
+          "line_start": 106,
+          "line_end": 106,
+          "greek": "\"οἶσε θέων, ἧός μοι ἀμύνεσθαι πάρ᾽ ὀϊστοί,",
+          "translation": "“Bring them running, while I have arrows to defend myself with,"
+        },
+        {
+          "id": "l107",
+          "reference": "Line 107",
+          "line_start": 107,
+          "line_end": 107,
+          "greek": "μή μ᾽ ἀποκινήσωσι θυράων μοῦνον ἐόντα.\"",
+          "translation": "lest they dislodge me from the doors while I am alone.”"
+        },
+        {
+          "id": "l108",
+          "reference": "Line 108",
+          "line_start": 108,
+          "line_end": 108,
+          "greek": "ὣς φάτο, Τηλέμαχος δὲ φίλῳ ἐπεπείθετο πατρί,",
+          "translation": "Thus he spoke, and Telemachus obeyed his dear father,"
+        },
+        {
+          "id": "l109",
+          "reference": "Line 109",
+          "line_start": 109,
+          "line_end": 109,
+          "greek": "βῆ δ᾽ ἴμεναι θάλαμόνδ᾽, ὅθι οἱ κλυτὰ τεύχεα κεῖτο.",
+          "translation": "and set out to go to the chamber, where his glorious armour lay."
+        },
+        {
+          "id": "l110",
+          "reference": "Line 110",
+          "line_start": 110,
+          "line_end": 110,
+          "greek": "ἔνθεν τέσσαρα μὲν σάκε᾽ ἔξελε, δούρατα δ᾽ ὀκτὼ",
+          "translation": "From there he took out four shields and eight spears,"
+        },
+        {
+          "id": "l111",
+          "reference": "Line 111",
+          "line_start": 111,
+          "line_end": 111,
+          "greek": "καὶ πίσυρας κυνέας χαλκήρεας ἱπποδασείας·",
+          "translation": "and four bronze-fitted helmets with horsehair crests;"
+        },
+        {
+          "id": "l112",
+          "reference": "Line 112",
+          "line_start": 112,
+          "line_end": 112,
+          "greek": "βῆ δὲ φέρων, μάλα δ᾽ ὦκα φίλον πατέρ᾽ εἰσαφίκανεν,",
+          "translation": "and he set out carrying them, and very quickly reached his dear father,"
+        },
+        {
+          "id": "l113",
+          "reference": "Line 113",
+          "line_start": 113,
+          "line_end": 113,
+          "greek": "αὐτὸς δὲ πρώτιστα περὶ χροῒ δύσετο χαλκόν·",
+          "translation": "and first of all he himself put bronze around his skin;"
+        },
+        {
+          "id": "l114",
+          "reference": "Line 114",
+          "line_start": 114,
+          "line_end": 114,
+          "greek": "ὣς δ᾽ αὔτως τὼ δμῶε δυέσθην τεύχεα καλά,",
+          "translation": "similarly the two slaves put on fine armour,"
+        },
+        {
+          "id": "l115",
+          "reference": "Line 115",
+          "line_start": 115,
+          "line_end": 115,
+          "greek": "ἔσταν δ᾽ ἀμφ᾽ Ὀδυσῆα δαΐφρονα ποικιλομήτην.",
+          "translation": "and they stood on either side of wise, resourceful Odysseus."
+        },
+        {
+          "id": "l116",
+          "reference": "Line 116",
+          "line_start": 116,
+          "line_end": 116,
+          "greek": "αὐτὰρ ὅ γ᾽, ὄφρα μὲν αὐτῷ ἀμύνεσθαι ἔσαν ἰοί.",
+          "translation": "And he, for as long as he had arrows to defend himself with,"
+        },
+        {
+          "id": "l117",
+          "reference": "Line 117",
+          "line_start": 117,
+          "line_end": 117,
+          "greek": "τόφρα μνηστήρων ἕνα γ᾽ αἰεὶ ᾧ ἐνὶ οἴκῳ",
+          "translation": "for all that time, one of the suitors after another in his own house"
+        },
+        {
+          "id": "l118",
+          "reference": "Line 118",
+          "line_start": 118,
+          "line_end": 118,
+          "greek": "βάλλε τιτυσκόμενος· τοὶ δ᾽ ἀγχιστῖνοι ἔπιπτον.",
+          "translation": "he struck, having taken aim; and they fell close together."
+        },
+        {
+          "id": "l119",
+          "reference": "Line 119",
+          "line_start": 119,
+          "line_end": 119,
+          "greek": "αὐτὰρ ἐπεὶ λίπον ἰοὶ ὀϊστεύοντα ἄνακτα,",
+          "translation": "But when the arrows failed the king as he was shooting,"
+        },
+        {
+          "id": "l120",
+          "reference": "Line 120",
+          "line_start": 120,
+          "line_end": 120,
+          "greek": "τόξον μὲν πρὸς σταθμὸν ἐϋσταθέος μεγάροιο",
+          "translation": "the bow against the doorpost of the strongly built hall"
+        },
+        {
+          "id": "l121",
+          "reference": "Line 121",
+          "line_start": 121,
+          "line_end": 121,
+          "greek": "ἔκλιν᾽ ἑστάμεναι, πρὸς ἐνώπια παμφανόωντα,",
+          "translation": "he leaned so that it stood there, against the gleaming facing;"
+        },
+        {
+          "id": "l122",
+          "reference": "Line 122",
+          "line_start": 122,
+          "line_end": 122,
+          "greek": "αὐτὸς δ᾽ ἀμφ᾽ ὤμοισι σάκος θέτο τετραθέλυμνον,",
+          "translation": "and he himself put a shield with four layers around his shoulders,"
+        },
+        {
+          "id": "l123",
+          "reference": "Line 123",
+          "line_start": 123,
+          "line_end": 123,
+          "greek": "κρατὶ δ᾽ ἐπ᾽ ἰφθίμῳ κυνέην εὔτυκτον ἔθηκεν,",
+          "translation": "and put a well-made helmet on his strong head,"
+        },
+        {
+          "id": "l124",
+          "reference": "Line 124",
+          "line_start": 124,
+          "line_end": 124,
+          "greek": "ἵππουριν, δεινὸν δὲ λόφος καθύπερθεν ἔνευεν·",
+          "translation": "with a horsehair crest; and a terrible crest nodded above it;"
+        },
+        {
+          "id": "l125",
+          "reference": "Line 125",
+          "line_start": 125,
+          "line_end": 125,
+          "greek": "εἵλετο δ᾽ ἄλκιμα δοῦρε δύω κεκορυθμένα χαλκῷ.",
+          "translation": "and he took two sturdy spears tipped with bronze."
+        }
+      ]
+    },
+    {
+      "id": "gl-lit-ody22-126-159",
+      "text_id": "odyssey-22",
+      "number": 5,
+      "title": "Section 5",
+      "reference": "Lines 126–159",
+      "status": "published",
+      "line_start": 126,
+      "line_end": 159,
+      "greek": "ὀρσοθύρη δέ τις ἔσκεν ἐϋδμήτῳ ἐνὶ τοίχῳ,\nἀκρότατον δὲ παρ᾽ οὐδὸν ἐϋσταθέος μεγάροιο\nἦν ὁδὸς ἐς λαύρην, σανίδες δ᾽ ἔχον εὖ ἀραρυῖαι.\nτὴν δ᾽ Ὀδυσεὺς φράζεσθαι ἀνώγει δῖον ὑφορβὸν\nἑσταότ᾽ ἄγχ᾽ αὐτῆς· μία δ᾽ οἴη γίγνετ᾽ ἐφορμή.\nτοῖς δ᾽ Ἀγέλεως μετέειπεν, ἔπος πάντεσσι πιφαύσκων·\n\"ὦ φίλοι, οὐκ ἂν δή τις ἀν᾽ ὀρσοθύρην ἀναβαίη\nκαὶ εἴποι λαοῖσι, βοὴ δ᾽ ὤκιστα γένοιτο;\nτῷ κε τάχ᾽ οὗτος ἀνὴρ νῦν ὕστατα τοξάσσαιτο.\"\nτὸν δ᾽ αὖτε προσέειπε Μελάνθιος, αἰπόλος αἰγῶν·\n\"οὔ πως ἔστ᾽, Ἀγέλαε διοτρεφές· ἄγχι γὰρ αἰνῶς\nαὐλῆς καλὰ θύρετρα καὶ ἀργαλέον στόμα λαύρης·\nκαί χ᾽ εἷς πάντας ἐρύκοι ἀνήρ, ὅς τ᾽ ἄλκιμος εἴη.\nἀλλ᾽ ἄγεθ᾽, ὑμῖν τεύχε᾽ ἐνείκω θωρηχθῆναι\nἐκ θαλάμου· ἔνδον γάρ, ὀΐομαι, οὐδέ πη ἄλλῃ\nτεύχεα κατθέσθην Ὀδυσεὺς καὶ φαίδιμος υἱός.\"\nὣς εἰπὼν ἀνέβαινε Μελάνθιος, αἰπόλος αἰγῶν,\nεἰς θαλάμους Ὀδυσῆος ἀνὰ ῥῶγας μεγάροιο.\nἔνθεν δώδεκα μὲν σάκε᾽ ἔξελε, τόσσα δὲ δοῦρα\nκαὶ τόσσας κυνέας χαλκήρεας ἱπποδασείας·\nβῆ δ᾽ ἴμεναι, μάλα δ᾽ ὦκα φέρων μνηστῆρσιν ἔδωκεν.\nκαὶ τότ᾽ Ὀδυσσῆος λύτο γούνατα καὶ φίλον ἦτορ,\nὡς περιβαλλομένους ἴδε τεύχεα χερσί τε δοῦρα\nμακρὰ τινάσσοντας· μέγα δ᾽ αὐτῷ φαίνετο ἔργον.\nαἶψα δὲ Τηλέμαχον ἔπεα πτερόεντα προσηύδα·\n\"Τηλέμαχ᾽, ἦ μάλα δή τις ἐνὶ μεγάροισι γυναικῶν\nνῶϊν ἐποτρύνει πόλεμον κακὸν ἠὲ Μελανθεύς.\"\nτὸν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·\n\"ὦ πάτερ, αὐτὸς ἐγὼ τόδε γ᾽ ἤμβροτον--οὐδέ τις ἄλλος\nαἴτιος--ὃς θαλάμοιο θύρην πυκινῶς ἀραρυῖαν\nκάλλιπον ἀγκλίνας· τῶν δὲ σκοπὸς ἦεν ἀμείνων.\nἀλλ᾽ ἴθι, δῖ᾽ Εὔμαιε, θύρην ἐπίθες θαλάμοιο\nκαὶ φράσαι ἤ τις ἄρ᾽ ἐστὶ γυναικῶν ἣ τάδε ῥέζει,\nἢ υἱὸς Δολίοιο, Μελανθεύς, τόν περ ὀΐω.\"",
+      "translation": "And there was a certain rear door in the well-built wall,\nand at the very end, beside the threshold of the strongly built hall,\nthere was a path into the passage, and well-fitting folding doors secured it.\nAnd Odysseus ordered the godlike swineherd to watch it,\nstanding near it; for there was only one means of approach.\nAnd Agelaus spoke among them, revealing his words to them all:\n“O friends, could not someone go up to the rear door\nand speak to the people, and a shout arise very quickly?\nThen perhaps this man would soon shoot arrows for the last time.”\nAnd in response Melanthius, the goatherd of goats, addressed him:\n“It is not possible, Agelaus cherished by Zeus; for terribly close\nare the fine doors of the courtyard and the difficult mouth of the passage;\nand one man could hold back everyone, if he were strong.\nBut come, let me bring armour for you to arm yourselves\nfrom the chamber; for inside, I think, and nowhere else\nOdysseus and his glorious son stored the armour.”\nThus having spoken, Melanthius, the goatherd of goats, went up\ninto the chambers of Odysseus through the openings of the hall.\nFrom there he took out twelve shields and just as many spears,\nand just as many bronze-fitted helmets with horsehair crests;\nand he set out, and carrying them very quickly gave them to the suitors.\nAnd then the knees and dear heart of Odysseus went slack,\nwhen he saw them putting on armour and brandishing\nlong spears in their hands; and to him it seemed a big task.\nAnd quickly he addressed Telemachus with winged words:\n“Telemachus, indeed surely one of the women in the hall\nis stirring up an evil battle against us two, or else Melanthius.”\nAnd wise Telemachus addressed him in reply, face to face:\n“O father, I myself made a mistake in this — no one else\nis responsible — I who left the tightly fitting door of the chamber\nopen; and their watcher was better.\nBut go, godlike Eumaeus, close the door of the chamber,\nand see whether it is one of the women who is doing these things,\nor the son of Dolius, Melanthius, whom I suspect.”",
+      "translation_type": "literal",
+      "source": "Odyssey 22 - Greek and Literal Translation.tsv",
+      "alignment": "line",
+      "units": [
+        {
+          "id": "l126",
+          "reference": "Line 126",
+          "line_start": 126,
+          "line_end": 126,
+          "greek": "ὀρσοθύρη δέ τις ἔσκεν ἐϋδμήτῳ ἐνὶ τοίχῳ,",
+          "translation": "And there was a certain rear door in the well-built wall,"
+        },
+        {
+          "id": "l127",
+          "reference": "Line 127",
+          "line_start": 127,
+          "line_end": 127,
+          "greek": "ἀκρότατον δὲ παρ᾽ οὐδὸν ἐϋσταθέος μεγάροιο",
+          "translation": "and at the very end, beside the threshold of the strongly built hall,"
+        },
+        {
+          "id": "l128",
+          "reference": "Line 128",
+          "line_start": 128,
+          "line_end": 128,
+          "greek": "ἦν ὁδὸς ἐς λαύρην, σανίδες δ᾽ ἔχον εὖ ἀραρυῖαι.",
+          "translation": "there was a path into the passage, and well-fitting folding doors secured it."
+        },
+        {
+          "id": "l129",
+          "reference": "Line 129",
+          "line_start": 129,
+          "line_end": 129,
+          "greek": "τὴν δ᾽ Ὀδυσεὺς φράζεσθαι ἀνώγει δῖον ὑφορβὸν",
+          "translation": "And Odysseus ordered the godlike swineherd to watch it,"
+        },
+        {
+          "id": "l130",
+          "reference": "Line 130",
+          "line_start": 130,
+          "line_end": 130,
+          "greek": "ἑσταότ᾽ ἄγχ᾽ αὐτῆς· μία δ᾽ οἴη γίγνετ᾽ ἐφορμή.",
+          "translation": "standing near it; for there was only one means of approach."
+        },
+        {
+          "id": "l131",
+          "reference": "Line 131",
+          "line_start": 131,
+          "line_end": 131,
+          "greek": "τοῖς δ᾽ Ἀγέλεως μετέειπεν, ἔπος πάντεσσι πιφαύσκων·",
+          "translation": "And Agelaus spoke among them, revealing his words to them all:"
+        },
+        {
+          "id": "l132",
+          "reference": "Line 132",
+          "line_start": 132,
+          "line_end": 132,
+          "greek": "\"ὦ φίλοι, οὐκ ἂν δή τις ἀν᾽ ὀρσοθύρην ἀναβαίη",
+          "translation": "“O friends, could not someone go up to the rear door"
+        },
+        {
+          "id": "l133",
+          "reference": "Line 133",
+          "line_start": 133,
+          "line_end": 133,
+          "greek": "καὶ εἴποι λαοῖσι, βοὴ δ᾽ ὤκιστα γένοιτο;",
+          "translation": "and speak to the people, and a shout arise very quickly?"
+        },
+        {
+          "id": "l134",
+          "reference": "Line 134",
+          "line_start": 134,
+          "line_end": 134,
+          "greek": "τῷ κε τάχ᾽ οὗτος ἀνὴρ νῦν ὕστατα τοξάσσαιτο.\"",
+          "translation": "Then perhaps this man would soon shoot arrows for the last time.”"
+        },
+        {
+          "id": "l135",
+          "reference": "Line 135",
+          "line_start": 135,
+          "line_end": 135,
+          "greek": "τὸν δ᾽ αὖτε προσέειπε Μελάνθιος, αἰπόλος αἰγῶν·",
+          "translation": "And in response Melanthius, the goatherd of goats, addressed him:"
+        },
+        {
+          "id": "l136",
+          "reference": "Line 136",
+          "line_start": 136,
+          "line_end": 136,
+          "greek": "\"οὔ πως ἔστ᾽, Ἀγέλαε διοτρεφές· ἄγχι γὰρ αἰνῶς",
+          "translation": "“It is not possible, Agelaus cherished by Zeus; for terribly close"
+        },
+        {
+          "id": "l137",
+          "reference": "Line 137",
+          "line_start": 137,
+          "line_end": 137,
+          "greek": "αὐλῆς καλὰ θύρετρα καὶ ἀργαλέον στόμα λαύρης·",
+          "translation": "are the fine doors of the courtyard and the difficult mouth of the passage;"
+        },
+        {
+          "id": "l138",
+          "reference": "Line 138",
+          "line_start": 138,
+          "line_end": 138,
+          "greek": "καί χ᾽ εἷς πάντας ἐρύκοι ἀνήρ, ὅς τ᾽ ἄλκιμος εἴη.",
+          "translation": "and one man could hold back everyone, if he were strong."
+        },
+        {
+          "id": "l139",
+          "reference": "Line 139",
+          "line_start": 139,
+          "line_end": 139,
+          "greek": "ἀλλ᾽ ἄγεθ᾽, ὑμῖν τεύχε᾽ ἐνείκω θωρηχθῆναι",
+          "translation": "But come, let me bring armour for you to arm yourselves"
+        },
+        {
+          "id": "l140",
+          "reference": "Line 140",
+          "line_start": 140,
+          "line_end": 140,
+          "greek": "ἐκ θαλάμου· ἔνδον γάρ, ὀΐομαι, οὐδέ πη ἄλλῃ",
+          "translation": "from the chamber; for inside, I think, and nowhere else"
+        },
+        {
+          "id": "l141",
+          "reference": "Line 141",
+          "line_start": 141,
+          "line_end": 141,
+          "greek": "τεύχεα κατθέσθην Ὀδυσεὺς καὶ φαίδιμος υἱός.\"",
+          "translation": "Odysseus and his glorious son stored the armour.”"
+        },
+        {
+          "id": "l142",
+          "reference": "Line 142",
+          "line_start": 142,
+          "line_end": 142,
+          "greek": "ὣς εἰπὼν ἀνέβαινε Μελάνθιος, αἰπόλος αἰγῶν,",
+          "translation": "Thus having spoken, Melanthius, the goatherd of goats, went up"
+        },
+        {
+          "id": "l143",
+          "reference": "Line 143",
+          "line_start": 143,
+          "line_end": 143,
+          "greek": "εἰς θαλάμους Ὀδυσῆος ἀνὰ ῥῶγας μεγάροιο.",
+          "translation": "into the chambers of Odysseus through the openings of the hall."
+        },
+        {
+          "id": "l144",
+          "reference": "Line 144",
+          "line_start": 144,
+          "line_end": 144,
+          "greek": "ἔνθεν δώδεκα μὲν σάκε᾽ ἔξελε, τόσσα δὲ δοῦρα",
+          "translation": "From there he took out twelve shields and just as many spears,"
+        },
+        {
+          "id": "l145",
+          "reference": "Line 145",
+          "line_start": 145,
+          "line_end": 145,
+          "greek": "καὶ τόσσας κυνέας χαλκήρεας ἱπποδασείας·",
+          "translation": "and just as many bronze-fitted helmets with horsehair crests;"
+        },
+        {
+          "id": "l146",
+          "reference": "Line 146",
+          "line_start": 146,
+          "line_end": 146,
+          "greek": "βῆ δ᾽ ἴμεναι, μάλα δ᾽ ὦκα φέρων μνηστῆρσιν ἔδωκεν.",
+          "translation": "and he set out, and carrying them very quickly gave them to the suitors."
+        },
+        {
+          "id": "l147",
+          "reference": "Line 147",
+          "line_start": 147,
+          "line_end": 147,
+          "greek": "καὶ τότ᾽ Ὀδυσσῆος λύτο γούνατα καὶ φίλον ἦτορ,",
+          "translation": "And then the knees and dear heart of Odysseus went slack,"
+        },
+        {
+          "id": "l148",
+          "reference": "Line 148",
+          "line_start": 148,
+          "line_end": 148,
+          "greek": "ὡς περιβαλλομένους ἴδε τεύχεα χερσί τε δοῦρα",
+          "translation": "when he saw them putting on armour and brandishing"
+        },
+        {
+          "id": "l149",
+          "reference": "Line 149",
+          "line_start": 149,
+          "line_end": 149,
+          "greek": "μακρὰ τινάσσοντας· μέγα δ᾽ αὐτῷ φαίνετο ἔργον.",
+          "translation": "long spears in their hands; and to him it seemed a big task."
+        },
+        {
+          "id": "l150",
+          "reference": "Line 150",
+          "line_start": 150,
+          "line_end": 150,
+          "greek": "αἶψα δὲ Τηλέμαχον ἔπεα πτερόεντα προσηύδα·",
+          "translation": "And quickly he addressed Telemachus with winged words:"
+        },
+        {
+          "id": "l151",
+          "reference": "Line 151",
+          "line_start": 151,
+          "line_end": 151,
+          "greek": "\"Τηλέμαχ᾽, ἦ μάλα δή τις ἐνὶ μεγάροισι γυναικῶν",
+          "translation": "“Telemachus, indeed surely one of the women in the hall"
+        },
+        {
+          "id": "l152",
+          "reference": "Line 152",
+          "line_start": 152,
+          "line_end": 152,
+          "greek": "νῶϊν ἐποτρύνει πόλεμον κακὸν ἠὲ Μελανθεύς.\"",
+          "translation": "is stirring up an evil battle against us two, or else Melanthius.”"
+        },
+        {
+          "id": "l153",
+          "reference": "Line 153",
+          "line_start": 153,
+          "line_end": 153,
+          "greek": "τὸν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·",
+          "translation": "And wise Telemachus addressed him in reply, face to face:"
+        },
+        {
+          "id": "l154",
+          "reference": "Line 154",
+          "line_start": 154,
+          "line_end": 154,
+          "greek": "\"ὦ πάτερ, αὐτὸς ἐγὼ τόδε γ᾽ ἤμβροτον--οὐδέ τις ἄλλος",
+          "translation": "“O father, I myself made a mistake in this — no one else"
+        },
+        {
+          "id": "l155",
+          "reference": "Line 155",
+          "line_start": 155,
+          "line_end": 155,
+          "greek": "αἴτιος--ὃς θαλάμοιο θύρην πυκινῶς ἀραρυῖαν",
+          "translation": "is responsible — I who left the tightly fitting door of the chamber"
+        },
+        {
+          "id": "l156",
+          "reference": "Line 156",
+          "line_start": 156,
+          "line_end": 156,
+          "greek": "κάλλιπον ἀγκλίνας· τῶν δὲ σκοπὸς ἦεν ἀμείνων.",
+          "translation": "open; and their watcher was better."
+        },
+        {
+          "id": "l157",
+          "reference": "Line 157",
+          "line_start": 157,
+          "line_end": 157,
+          "greek": "ἀλλ᾽ ἴθι, δῖ᾽ Εὔμαιε, θύρην ἐπίθες θαλάμοιο",
+          "translation": "But go, godlike Eumaeus, close the door of the chamber,"
+        },
+        {
+          "id": "l158",
+          "reference": "Line 158",
+          "line_start": 158,
+          "line_end": 158,
+          "greek": "καὶ φράσαι ἤ τις ἄρ᾽ ἐστὶ γυναικῶν ἣ τάδε ῥέζει,",
+          "translation": "and see whether it is one of the women who is doing these things,"
+        },
+        {
+          "id": "l159",
+          "reference": "Line 159",
+          "line_start": 159,
+          "line_end": 159,
+          "greek": "ἢ υἱὸς Δολίοιο, Μελανθεύς, τόν περ ὀΐω.\"",
+          "translation": "or the son of Dolius, Melanthius, whom I suspect.”"
+        }
+      ]
+    },
+    {
+      "id": "gl-lit-ody22-160-193",
+      "text_id": "odyssey-22",
+      "number": 6,
+      "title": "Section 6",
+      "reference": "Lines 160–193",
+      "status": "published",
+      "line_start": 160,
+      "line_end": 193,
+      "greek": "ὣς οἱ μὲν τοιαῦτα πρὸς ἀλλήλους ἀγόρευον,\nβῆ δ᾽ αὖτις θάλαμόνδε Μελάνθιος, αἰπόλος αἰγῶν,\nοἴσων τεύχεα καλά. νόησε δὲ δῖος ὑφορβός,\nαἶψα δ᾽ Ὀδυσσῆα προσεφώνεεν ἐγγὺς ἐόντα·\n\"διογενὲς Λαερτιάδη, πολυμήχαν᾽ Ὀδυσσεῦ,\nκεῖνος δ᾽ αὖτ᾽ ἀΐδηλος ἀνήρ, ὃν ὀϊόμεθ᾽ αὐτοί,\nἔρχεται ἐς θάλαμον· σὺ δέ μοι νημερτὲς ἐνίσπες,\nἤ μιν ἀποκτείνω, αἴ κε κρείσσων γε γένωμαι,\nἦε σοὶ ἐνθάδ᾽ ἄγω, ἵν᾽ ὑπερβασίας ἀποτίσῃ\nπολλάς, ὅσσας οὗτος ἐμήσατο σῷ ἐνὶ οἴκῳ.\"\nτὸν δ᾽ ἀπαμειβόμενος προσέφη πολύμητις Ὀδυσσεύς·\n\"ἦ τοι ἐγὼ καὶ Τηλέμαχος μνηστῆρας ἀγαυοὺς\nσχήσομεν ἔντοσθεν μεγάρων, μάλα περ μεμαῶτας.\nσφῶϊ δ᾽ ἀποστρέψαντε πόδας καὶ χεῖρας ὕπερθεν\nἐς θάλαμον βαλέειν, σανίδας δ᾽ ἐκδῆσαι ὄπισθε,\nσειρὴν δὲ πλεκτὴν ἐξ αὐτοῦ πειρήναντε\nκίον᾽ ἀν᾽ ὑψηλὴν ἐρύσαι πελάσαι τε δοκοῖσιν,\nὥς κεν δηθὰ ζωὸς ἐὼν χαλέπ᾽ ἄλγεα πάσχῃ·\"\nὣς ἔφαθ᾽, οἱ δ᾽ ἄρα τοῦ μάλα μὲν κλύον ἠδ᾽ ἐπίθοντο,\nβὰν δ᾽ ἴμεν ἐς θάλαμον, λαθέτην δέ μιν ἔνδον ἐόντα.\nἦ τοι ὁ μὲν θαλάμοιο μυχὸν κάτα τεύχε᾽ ἐρεύνα,\nτὼ δ᾽ ἔσταν ἑκάτερθε παρὰ σταθμοῖσι μένοντε.\nεὖθ᾽ ὑπὲρ οὐδὸν ἔβαινε Μελάνθιος, αἰπόλος αἰγῶν,\nτῇ ἑτέρῃ μὲν χειρὶ φέρων καλὴν τρυφάλειαν,\nτῇ δ᾽ ἑτέρῃ σάκος εὐρὺ γέρον, πεπαλαγμένον ἄζῃ,\nΛαέρτεω ἥρωος, ὃ κουρίζων φορέεσκε·\nδὴ τότε γ᾽ ἤδη κεῖτο, ῥαφαὶ δὲ λέλυντο ἱμάντων·\nτὼ δ᾽ ἄρ᾽ ἐπαΐξανθ᾽ ἑλέτην ἔρυσάν τέ μιν εἴσω\nκουρίξ, ἐν δαπέδῳ δὲ χαμαὶ βάλον ἀχνύμενον κῆρ,\nσὺν δὲ πόδας χεῖράς τε δέον θυμαλγέϊ δεσμῷ\nεὖ μάλ᾽ ἀποστρέψαντε διαμπερές, ὡς ἐκέλευσεν\nυἱὸς Λαέρταο, πολύτλας δῖος Ὀδυσσεύς·\nσειρὴν δὲ πλεκτὴν ἐξ αὐτοῦ πειρήναντε\nκίον᾽ ἀν᾽ ὑψηλὴν ἔρυσαν πέλασάν τε δοκοῖσι.",
+      "translation": "Thus the two of them spoke such things to each other,\nand again Melanthius, the goatherd of goats, went into the chamber\nto bring fine armour. And the godlike swineherd noticed,\nand quickly spoke to Odysseus, who was nearby:\n“Son of Laertes sprung from Zeus, resourceful Odysseus,\nonce again that troublesome man, whom we ourselves suspect,\nis going into the chamber; and you tell me truthfully\nwhether I should kill him, if indeed I prove stronger,\nor bring him here to you, so that he pays for his many offences,\nall the things which this man devised in your house.”\nAnd Odysseus of many wiles said to him in reply:\n“Indeed I and Telemachus will hold back the noble suitors\nwithin the halls, although they are very eager.\nAnd you two, having twisted back his feet and hands up behind him,\nthrow him into the chamber, and fasten the doors behind him;\nand having fastened a twisted rope to him,\ndrag him up a high pillar and bring him near the roof-beams,\nso that remaining alive for a long time he may suffer harsh pains.”\nThus he spoke, and they listened very closely to him and obeyed him,\nand set out to the chamber, escaping the notice of the man inside.\nIndeed he was searching for armour in the inner part of the chamber,\nand the two of them stood waiting on either side beside the doorposts.\nWhen Melanthius, the goatherd of goats, was crossing the threshold,\nbringing in one hand a fine helmet,\nand in the other a broad old shield, covered with mould,\nbelonging to the hero Laertes, which he used to carry as a young man;\nby then it had long lain there, and the stitching of the leather straps had come loose;\nthe two of them leapt at him, caught him, and dragged him inside\nby the hair, and threw him down onto the floor, grieving at heart,\nand bound his feet and hands together with a painful binding,\nhaving twisted them back thoroughly, just as the son\nof Laertes, long-suffering godlike Odysseus, had ordered;\nand having fastened a twisted rope to him,\nthey dragged him up a high pillar and brought him near the roof-beams.",
+      "translation_type": "literal",
+      "source": "Odyssey 22 - Greek and Literal Translation.tsv",
+      "alignment": "line",
+      "units": [
+        {
+          "id": "l160",
+          "reference": "Line 160",
+          "line_start": 160,
+          "line_end": 160,
+          "greek": "ὣς οἱ μὲν τοιαῦτα πρὸς ἀλλήλους ἀγόρευον,",
+          "translation": "Thus the two of them spoke such things to each other,"
+        },
+        {
+          "id": "l161",
+          "reference": "Line 161",
+          "line_start": 161,
+          "line_end": 161,
+          "greek": "βῆ δ᾽ αὖτις θάλαμόνδε Μελάνθιος, αἰπόλος αἰγῶν,",
+          "translation": "and again Melanthius, the goatherd of goats, went into the chamber"
+        },
+        {
+          "id": "l162",
+          "reference": "Line 162",
+          "line_start": 162,
+          "line_end": 162,
+          "greek": "οἴσων τεύχεα καλά. νόησε δὲ δῖος ὑφορβός,",
+          "translation": "to bring fine armour. And the godlike swineherd noticed,"
+        },
+        {
+          "id": "l163",
+          "reference": "Line 163",
+          "line_start": 163,
+          "line_end": 163,
+          "greek": "αἶψα δ᾽ Ὀδυσσῆα προσεφώνεεν ἐγγὺς ἐόντα·",
+          "translation": "and quickly spoke to Odysseus, who was nearby:"
+        },
+        {
+          "id": "l164",
+          "reference": "Line 164",
+          "line_start": 164,
+          "line_end": 164,
+          "greek": "\"διογενὲς Λαερτιάδη, πολυμήχαν᾽ Ὀδυσσεῦ,",
+          "translation": "“Son of Laertes sprung from Zeus, resourceful Odysseus,"
+        },
+        {
+          "id": "l165",
+          "reference": "Line 165",
+          "line_start": 165,
+          "line_end": 165,
+          "greek": "κεῖνος δ᾽ αὖτ᾽ ἀΐδηλος ἀνήρ, ὃν ὀϊόμεθ᾽ αὐτοί,",
+          "translation": "once again that troublesome man, whom we ourselves suspect,"
+        },
+        {
+          "id": "l166",
+          "reference": "Line 166",
+          "line_start": 166,
+          "line_end": 166,
+          "greek": "ἔρχεται ἐς θάλαμον· σὺ δέ μοι νημερτὲς ἐνίσπες,",
+          "translation": "is going into the chamber; and you tell me truthfully"
+        },
+        {
+          "id": "l167",
+          "reference": "Line 167",
+          "line_start": 167,
+          "line_end": 167,
+          "greek": "ἤ μιν ἀποκτείνω, αἴ κε κρείσσων γε γένωμαι,",
+          "translation": "whether I should kill him, if indeed I prove stronger,"
+        },
+        {
+          "id": "l168",
+          "reference": "Line 168",
+          "line_start": 168,
+          "line_end": 168,
+          "greek": "ἦε σοὶ ἐνθάδ᾽ ἄγω, ἵν᾽ ὑπερβασίας ἀποτίσῃ",
+          "translation": "or bring him here to you, so that he pays for his many offences,"
+        },
+        {
+          "id": "l169",
+          "reference": "Line 169",
+          "line_start": 169,
+          "line_end": 169,
+          "greek": "πολλάς, ὅσσας οὗτος ἐμήσατο σῷ ἐνὶ οἴκῳ.\"",
+          "translation": "all the things which this man devised in your house.”"
+        },
+        {
+          "id": "l170",
+          "reference": "Line 170",
+          "line_start": 170,
+          "line_end": 170,
+          "greek": "τὸν δ᾽ ἀπαμειβόμενος προσέφη πολύμητις Ὀδυσσεύς·",
+          "translation": "And Odysseus of many wiles said to him in reply:"
+        },
+        {
+          "id": "l171",
+          "reference": "Line 171",
+          "line_start": 171,
+          "line_end": 171,
+          "greek": "\"ἦ τοι ἐγὼ καὶ Τηλέμαχος μνηστῆρας ἀγαυοὺς",
+          "translation": "“Indeed I and Telemachus will hold back the noble suitors"
+        },
+        {
+          "id": "l172",
+          "reference": "Line 172",
+          "line_start": 172,
+          "line_end": 172,
+          "greek": "σχήσομεν ἔντοσθεν μεγάρων, μάλα περ μεμαῶτας.",
+          "translation": "within the halls, although they are very eager."
+        },
+        {
+          "id": "l173",
+          "reference": "Line 173",
+          "line_start": 173,
+          "line_end": 173,
+          "greek": "σφῶϊ δ᾽ ἀποστρέψαντε πόδας καὶ χεῖρας ὕπερθεν",
+          "translation": "And you two, having twisted back his feet and hands up behind him,"
+        },
+        {
+          "id": "l174",
+          "reference": "Line 174",
+          "line_start": 174,
+          "line_end": 174,
+          "greek": "ἐς θάλαμον βαλέειν, σανίδας δ᾽ ἐκδῆσαι ὄπισθε,",
+          "translation": "throw him into the chamber, and fasten the doors behind him;"
+        },
+        {
+          "id": "l175",
+          "reference": "Line 175",
+          "line_start": 175,
+          "line_end": 175,
+          "greek": "σειρὴν δὲ πλεκτὴν ἐξ αὐτοῦ πειρήναντε",
+          "translation": "and having fastened a twisted rope to him,"
+        },
+        {
+          "id": "l176",
+          "reference": "Line 176",
+          "line_start": 176,
+          "line_end": 176,
+          "greek": "κίον᾽ ἀν᾽ ὑψηλὴν ἐρύσαι πελάσαι τε δοκοῖσιν,",
+          "translation": "drag him up a high pillar and bring him near the roof-beams,"
+        },
+        {
+          "id": "l177",
+          "reference": "Line 177",
+          "line_start": 177,
+          "line_end": 177,
+          "greek": "ὥς κεν δηθὰ ζωὸς ἐὼν χαλέπ᾽ ἄλγεα πάσχῃ·\"",
+          "translation": "so that remaining alive for a long time he may suffer harsh pains.”"
+        },
+        {
+          "id": "l178",
+          "reference": "Line 178",
+          "line_start": 178,
+          "line_end": 178,
+          "greek": "ὣς ἔφαθ᾽, οἱ δ᾽ ἄρα τοῦ μάλα μὲν κλύον ἠδ᾽ ἐπίθοντο,",
+          "translation": "Thus he spoke, and they listened very closely to him and obeyed him,"
+        },
+        {
+          "id": "l179",
+          "reference": "Line 179",
+          "line_start": 179,
+          "line_end": 179,
+          "greek": "βὰν δ᾽ ἴμεν ἐς θάλαμον, λαθέτην δέ μιν ἔνδον ἐόντα.",
+          "translation": "and set out to the chamber, escaping the notice of the man inside."
+        },
+        {
+          "id": "l180",
+          "reference": "Line 180",
+          "line_start": 180,
+          "line_end": 180,
+          "greek": "ἦ τοι ὁ μὲν θαλάμοιο μυχὸν κάτα τεύχε᾽ ἐρεύνα,",
+          "translation": "Indeed he was searching for armour in the inner part of the chamber,"
+        },
+        {
+          "id": "l181",
+          "reference": "Line 181",
+          "line_start": 181,
+          "line_end": 181,
+          "greek": "τὼ δ᾽ ἔσταν ἑκάτερθε παρὰ σταθμοῖσι μένοντε.",
+          "translation": "and the two of them stood waiting on either side beside the doorposts."
+        },
+        {
+          "id": "l182",
+          "reference": "Line 182",
+          "line_start": 182,
+          "line_end": 182,
+          "greek": "εὖθ᾽ ὑπὲρ οὐδὸν ἔβαινε Μελάνθιος, αἰπόλος αἰγῶν,",
+          "translation": "When Melanthius, the goatherd of goats, was crossing the threshold,"
+        },
+        {
+          "id": "l183",
+          "reference": "Line 183",
+          "line_start": 183,
+          "line_end": 183,
+          "greek": "τῇ ἑτέρῃ μὲν χειρὶ φέρων καλὴν τρυφάλειαν,",
+          "translation": "bringing in one hand a fine helmet,"
+        },
+        {
+          "id": "l184",
+          "reference": "Line 184",
+          "line_start": 184,
+          "line_end": 184,
+          "greek": "τῇ δ᾽ ἑτέρῃ σάκος εὐρὺ γέρον, πεπαλαγμένον ἄζῃ,",
+          "translation": "and in the other a broad old shield, covered with mould,"
+        },
+        {
+          "id": "l185",
+          "reference": "Line 185",
+          "line_start": 185,
+          "line_end": 185,
+          "greek": "Λαέρτεω ἥρωος, ὃ κουρίζων φορέεσκε·",
+          "translation": "belonging to the hero Laertes, which he used to carry as a young man;"
+        },
+        {
+          "id": "l186",
+          "reference": "Line 186",
+          "line_start": 186,
+          "line_end": 186,
+          "greek": "δὴ τότε γ᾽ ἤδη κεῖτο, ῥαφαὶ δὲ λέλυντο ἱμάντων·",
+          "translation": "by then it had long lain there, and the stitching of the leather straps had come loose;"
+        },
+        {
+          "id": "l187",
+          "reference": "Line 187",
+          "line_start": 187,
+          "line_end": 187,
+          "greek": "τὼ δ᾽ ἄρ᾽ ἐπαΐξανθ᾽ ἑλέτην ἔρυσάν τέ μιν εἴσω",
+          "translation": "the two of them leapt at him, caught him, and dragged him inside"
+        },
+        {
+          "id": "l188",
+          "reference": "Line 188",
+          "line_start": 188,
+          "line_end": 188,
+          "greek": "κουρίξ, ἐν δαπέδῳ δὲ χαμαὶ βάλον ἀχνύμενον κῆρ,",
+          "translation": "by the hair, and threw him down onto the floor, grieving at heart,"
+        },
+        {
+          "id": "l189",
+          "reference": "Line 189",
+          "line_start": 189,
+          "line_end": 189,
+          "greek": "σὺν δὲ πόδας χεῖράς τε δέον θυμαλγέϊ δεσμῷ",
+          "translation": "and bound his feet and hands together with a painful binding,"
+        },
+        {
+          "id": "l190",
+          "reference": "Line 190",
+          "line_start": 190,
+          "line_end": 190,
+          "greek": "εὖ μάλ᾽ ἀποστρέψαντε διαμπερές, ὡς ἐκέλευσεν",
+          "translation": "having twisted them back thoroughly, just as the son"
+        },
+        {
+          "id": "l191",
+          "reference": "Line 191",
+          "line_start": 191,
+          "line_end": 191,
+          "greek": "υἱὸς Λαέρταο, πολύτλας δῖος Ὀδυσσεύς·",
+          "translation": "of Laertes, long-suffering godlike Odysseus, had ordered;"
+        },
+        {
+          "id": "l192",
+          "reference": "Line 192",
+          "line_start": 192,
+          "line_end": 192,
+          "greek": "σειρὴν δὲ πλεκτὴν ἐξ αὐτοῦ πειρήναντε",
+          "translation": "and having fastened a twisted rope to him,"
+        },
+        {
+          "id": "l193",
+          "reference": "Line 193",
+          "line_start": 193,
+          "line_end": 193,
+          "greek": "κίον᾽ ἀν᾽ ὑψηλὴν ἔρυσαν πέλασάν τε δοκοῖσι.",
+          "translation": "they dragged him up a high pillar and brought him near the roof-beams."
+        }
+      ]
+    },
+    {
+      "id": "gl-lit-ody22-194-210",
+      "text_id": "odyssey-22",
+      "number": 7,
+      "title": "Section 7",
+      "reference": "Lines 194–210",
+      "status": "published",
+      "line_start": 194,
+      "line_end": 210,
+      "greek": "τὸν δ᾽ ἐπικερτομέων προσέφης, Εὔμαιε συβῶτα·\n\"νῦν μὲν δὴ μάλα πάγχυ, Μελάνθιε, νύκτα φυλάξεις,\nεὐνῇ ἔνι μαλακῇ καταλέγμενος, ὥς σε ἔοικεν·\nοὐδέ σέ γ᾽ ἠριγένεια παρ᾽ Ὠκεανοῖο ῥοάων\nλήσει ἐπερχομένη χρυσόθρονος, ἡνίκ᾽ ἀγινεῖς\nαἶγας μνηστήρεσσι δόμον κάτα δαῖτα πένεσθαι.\"\nὣς ὁ μὲν αὖθι λέλειπτο, ταθεὶς ὀλοῷ ἐνὶ δεσμῷ·\nτὼ δ᾽ ἐς τεύχεα δύντε, θύρην ἐπιθέντε φαεινήν,\nβήτην εἰς Ὀδυσῆα δαΐφρονα, ποικιλομήτην.\nἔνθα μένος πνείοντες ἐφέστασαν, οἱ μὲν ἐπ᾽ οὐδοῦ\nτέσσαρες, οἱ δ᾽ ἔντοσθε δόμων πολέες τε καὶ ἐσθλοί.\nτοῖσι δ᾽ ἐπ᾽ ἀγχίμολον θυγάτηρ Διὸς ἦλθεν Ἀθήνη,\nΜέντορι εἰδομένη ἠμὲν δέμας ἠδὲ καὶ αὐδήν.\nτὴν δ᾽ Ὀδυσεὺς γήθησεν ἰδὼν καὶ μῦθον ἔειπε·\n\"Μέντορ, ἄμυνον ἀρήν, μνῆσαι δ᾽ ἑτάροιο φίλοιο,\nὅς σ᾽ ἀγαθὰ ῥέζεσκον· ὁμηλικίην δέ μοί ἐσσι.\"\nὣς φάτ᾽, ὀϊόμενος λαοσσόον ἔμμεν Ἀθήνην.",
+      "translation": "And mocking him, you addressed him, Eumaeus the swineherd:\n“Indeed now, Melanthius, you will keep watch throughout the night,\nlying down in a soft bed, as befits you;\nnor will early-born Dawn, from the streams of Ocean,\nescape your notice as she rises, golden-throned, at the time when you usually bring\ngoats for the suitors to prepare a feast in the house.”\nThus he was left there, stretched out in a deadly binding;\nbut the two of them, having put on armour and shut the shining door,\nwent to wise, resourceful Odysseus.\nThere, breathing fury, they took their stand, the ones on the threshold\nfour in number, but the others within the house many and noble.\nAnd near them came Athene, daughter of Zeus,\nmaking herself like Mentor both in body and in voice.\nAnd Odysseus was delighted to see her and spoke these words:\n“Mentor, fend off ruin, and remember your dear comrade,\nwho used to do you good; and you are of the same age as me.”\nThus he spoke, thinking that she was Athene who rouses armies.",
+      "translation_type": "literal",
+      "source": "Odyssey 22 - Greek and Literal Translation.tsv",
+      "alignment": "line",
+      "units": [
+        {
+          "id": "l194",
+          "reference": "Line 194",
+          "line_start": 194,
+          "line_end": 194,
+          "greek": "τὸν δ᾽ ἐπικερτομέων προσέφης, Εὔμαιε συβῶτα·",
+          "translation": "And mocking him, you addressed him, Eumaeus the swineherd:"
+        },
+        {
+          "id": "l195",
+          "reference": "Line 195",
+          "line_start": 195,
+          "line_end": 195,
+          "greek": "\"νῦν μὲν δὴ μάλα πάγχυ, Μελάνθιε, νύκτα φυλάξεις,",
+          "translation": "“Indeed now, Melanthius, you will keep watch throughout the night,"
+        },
+        {
+          "id": "l196",
+          "reference": "Line 196",
+          "line_start": 196,
+          "line_end": 196,
+          "greek": "εὐνῇ ἔνι μαλακῇ καταλέγμενος, ὥς σε ἔοικεν·",
+          "translation": "lying down in a soft bed, as befits you;"
+        },
+        {
+          "id": "l197",
+          "reference": "Line 197",
+          "line_start": 197,
+          "line_end": 197,
+          "greek": "οὐδέ σέ γ᾽ ἠριγένεια παρ᾽ Ὠκεανοῖο ῥοάων",
+          "translation": "nor will early-born Dawn, from the streams of Ocean,"
+        },
+        {
+          "id": "l198",
+          "reference": "Line 198",
+          "line_start": 198,
+          "line_end": 198,
+          "greek": "λήσει ἐπερχομένη χρυσόθρονος, ἡνίκ᾽ ἀγινεῖς",
+          "translation": "escape your notice as she rises, golden-throned, at the time when you usually bring"
+        },
+        {
+          "id": "l199",
+          "reference": "Line 199",
+          "line_start": 199,
+          "line_end": 199,
+          "greek": "αἶγας μνηστήρεσσι δόμον κάτα δαῖτα πένεσθαι.\"",
+          "translation": "goats for the suitors to prepare a feast in the house.”"
+        },
+        {
+          "id": "l200",
+          "reference": "Line 200",
+          "line_start": 200,
+          "line_end": 200,
+          "greek": "ὣς ὁ μὲν αὖθι λέλειπτο, ταθεὶς ὀλοῷ ἐνὶ δεσμῷ·",
+          "translation": "Thus he was left there, stretched out in a deadly binding;"
+        },
+        {
+          "id": "l201",
+          "reference": "Line 201",
+          "line_start": 201,
+          "line_end": 201,
+          "greek": "τὼ δ᾽ ἐς τεύχεα δύντε, θύρην ἐπιθέντε φαεινήν,",
+          "translation": "but the two of them, having put on armour and shut the shining door,"
+        },
+        {
+          "id": "l202",
+          "reference": "Line 202",
+          "line_start": 202,
+          "line_end": 202,
+          "greek": "βήτην εἰς Ὀδυσῆα δαΐφρονα, ποικιλομήτην.",
+          "translation": "went to wise, resourceful Odysseus."
+        },
+        {
+          "id": "l203",
+          "reference": "Line 203",
+          "line_start": 203,
+          "line_end": 203,
+          "greek": "ἔνθα μένος πνείοντες ἐφέστασαν, οἱ μὲν ἐπ᾽ οὐδοῦ",
+          "translation": "There, breathing fury, they took their stand, the ones on the threshold"
+        },
+        {
+          "id": "l204",
+          "reference": "Line 204",
+          "line_start": 204,
+          "line_end": 204,
+          "greek": "τέσσαρες, οἱ δ᾽ ἔντοσθε δόμων πολέες τε καὶ ἐσθλοί.",
+          "translation": "four in number, but the others within the house many and noble."
+        },
+        {
+          "id": "l205",
+          "reference": "Line 205",
+          "line_start": 205,
+          "line_end": 205,
+          "greek": "τοῖσι δ᾽ ἐπ᾽ ἀγχίμολον θυγάτηρ Διὸς ἦλθεν Ἀθήνη,",
+          "translation": "And near them came Athene, daughter of Zeus,"
+        },
+        {
+          "id": "l206",
+          "reference": "Line 206",
+          "line_start": 206,
+          "line_end": 206,
+          "greek": "Μέντορι εἰδομένη ἠμὲν δέμας ἠδὲ καὶ αὐδήν.",
+          "translation": "making herself like Mentor both in body and in voice."
+        },
+        {
+          "id": "l207",
+          "reference": "Line 207",
+          "line_start": 207,
+          "line_end": 207,
+          "greek": "τὴν δ᾽ Ὀδυσεὺς γήθησεν ἰδὼν καὶ μῦθον ἔειπε·",
+          "translation": "And Odysseus was delighted to see her and spoke these words:"
+        },
+        {
+          "id": "l208",
+          "reference": "Line 208",
+          "line_start": 208,
+          "line_end": 208,
+          "greek": "\"Μέντορ, ἄμυνον ἀρήν, μνῆσαι δ᾽ ἑτάροιο φίλοιο,",
+          "translation": "“Mentor, fend off ruin, and remember your dear comrade,"
+        },
+        {
+          "id": "l209",
+          "reference": "Line 209",
+          "line_start": 209,
+          "line_end": 209,
+          "greek": "ὅς σ᾽ ἀγαθὰ ῥέζεσκον· ὁμηλικίην δέ μοί ἐσσι.\"",
+          "translation": "who used to do you good; and you are of the same age as me.”"
+        },
+        {
+          "id": "l210",
+          "reference": "Line 210",
+          "line_start": 210,
+          "line_end": 210,
+          "greek": "ὣς φάτ᾽, ὀϊόμενος λαοσσόον ἔμμεν Ἀθήνην.",
+          "translation": "Thus he spoke, thinking that she was Athene who rouses armies."
+        }
+      ]
+    },
+    {
+      "id": "gl-lit-ody22-211-238",
+      "text_id": "odyssey-22",
+      "number": 8,
+      "title": "Section 8",
+      "reference": "Lines 211–238",
+      "status": "published",
+      "line_start": 211,
+      "line_end": 238,
+      "greek": "μνηστῆρες δ᾽ ἑτέρωθεν ὁμόκλεον ἐν μεγάροισι·\nπρῶτος τήν γ᾽ ἐνένιπε Δαμαστορίδης Ἀγέλαος·\n\"Μέντορ, μή σ᾽ ἐπέεσσι παραιπεπίθῃσιν Ὀδυσσεὺς\nμνηστήρεσσι μάχεσθαι, ἀμυνέμεναι δέ οἱ αὐτῷ.\nὧδε γὰρ ἡμέτερόν γε νόον τελέεσθαι ὀΐω·\nὁππότε κεν τούτους κτέωμεν, πατέρ᾽ ἠδὲ καὶ υἱόν,\nἐν δὲ σὺ τοῖσιν ἔπειτα πεφήσεαι, οἷα μενοινᾷς\nἔρδειν ἐν μεγάροις· σῷ δ᾽ αὐτοῦ κράατι τίσεις.\nαὐτὰρ ἐπὴν ὑμέων γε βίας ἀφελώμεθα χαλκῷ,\nκτήμαθ᾽ ὁπόσσα τοί ἐστι, τά τ᾽ ἔνδοθι καὶ τὰ θύρηφι,\nτοῖσιν Ὀδυσσῆος μεταμίξομεν· οὐδέ τοι υἷας\nζώειν ἐν μεγάροισιν ἐάσομεν, οὐδέ θύγατρας\nοὐδ᾽ ἄλοχον κεδνὴν Ἰθάκης κατὰ ἄστυ πολεύειν.\"\nὣς φάτ᾽, Ἀθηναίη δὲ χολώσατο κηρόθι μᾶλλον,\nνείκεσσεν δ᾽ Ὀδυσῆα χολωτοῖσιν ἐπέεσσιν·\n\"οὐκέτι σοί γ᾽, Ὀδυσεῦ, μένος ἔμπεδον οὐδέ τις ἀλκή\nοἵη ὅτ᾽ ἀμφ᾽ Ἑλένῃ λευκωλένῳ εὐπατερείῃ,\nεἰνάετες Τρώεσσιν ἐμάρναο νωλεμὲς αἰεί,\nπολλοὺς δ᾽ ἄνδρας ἔπεφνες ἐν αἰνῇ δηϊοτῆτι,\nσῇ δ᾽ ἥλω βουλῇ Πριάμου πόλις εὐρυάγυια.\nπῶς δὴ νῦν, ὅτε σόν τε δόμον καὶ κτήμαθ᾽ ἱκάνεις,\nἄντα μνηστήρων ὀλοφύρεαι ἄλκιμος εἶναι;\nἀλλ᾽ ἄγε δεῦρο, πέπον, παρ᾽ ἔμ᾽ ἵστασο καὶ ἴδε ἔργον,\nὄφρ᾽ εἰδῇς οἷός τοι ἐν ἀνδράσι δυσμενέεσσιν\nΜέντωρ Ἀλκιμίδης εὐεργεσίας ἀποτίνειν.\"\nἦ ῥα, καὶ οὔ πω πάγχυ δίδου ἑτεραλκέα νίκην,\nἀλλ᾽ ἔτ᾽ ἄρα σθένεός τε καὶ ἀλκῆς πειρήτιζεν\nἠμὲν Ὀδυσσῆος ἠδ᾽ υἱοῦ κυδαλίμοιο.",
+      "translation": "And the suitors on the other side shouted threats in the halls;\nand first Agelaus son of Damastor rebuked her:\n“Mentor, do not let Odysseus persuade you with words\nto fight against the suitors and offer defence to him himself.\nFor in this way I think that our intention will come to pass:\nwhen we kill these men, both father and son,\nthen you will be slain among them, for the things which you intend\nto do in the halls; you will pay the price with your own head.\nBut when we have taken away your lives with bronze,\nall the possessions which are yours, both inside and outside,\nwe will mix together with those of Odysseus; and we will not allow your sons\nto live in the halls, nor your daughters,\nnor your faithful wife to go about through the city of Ithaca.”\nThus he spoke, and Athene became more angry at heart,\nand she reviled Odysseus with angry words:\n“No longer, Odysseus, is your might steadfast, nor do you have any courage\nsuch as when for white-armed Helen of a noble father,\nfor nine years you fought the Trojans unceasingly,\nand slew many men in terrible battle,\nand by your plan the broad-streeted city of Priam was captured.\nHow then now, when you have come to your own home and possessions,\ndo you complain about having to be courageous in the face of the suitors?\nBut come here, dear man, stand beside me and see the deed,\nso that you may know what sort of man to you, among hostile men,\nMentor son of Alcimus is at repaying kindnesses.”\nThus she spoke, and did not yet grant decisive victory completely,\nbut still she was testing the strength and courage\nboth of Odysseus and of his glorious son.",
+      "translation_type": "literal",
+      "source": "Odyssey 22 - Greek and Literal Translation.tsv",
+      "alignment": "line",
+      "units": [
+        {
+          "id": "l211",
+          "reference": "Line 211",
+          "line_start": 211,
+          "line_end": 211,
+          "greek": "μνηστῆρες δ᾽ ἑτέρωθεν ὁμόκλεον ἐν μεγάροισι·",
+          "translation": "And the suitors on the other side shouted threats in the halls;"
+        },
+        {
+          "id": "l212",
+          "reference": "Line 212",
+          "line_start": 212,
+          "line_end": 212,
+          "greek": "πρῶτος τήν γ᾽ ἐνένιπε Δαμαστορίδης Ἀγέλαος·",
+          "translation": "and first Agelaus son of Damastor rebuked her:"
+        },
+        {
+          "id": "l213",
+          "reference": "Line 213",
+          "line_start": 213,
+          "line_end": 213,
+          "greek": "\"Μέντορ, μή σ᾽ ἐπέεσσι παραιπεπίθῃσιν Ὀδυσσεὺς",
+          "translation": "“Mentor, do not let Odysseus persuade you with words"
+        },
+        {
+          "id": "l214",
+          "reference": "Line 214",
+          "line_start": 214,
+          "line_end": 214,
+          "greek": "μνηστήρεσσι μάχεσθαι, ἀμυνέμεναι δέ οἱ αὐτῷ.",
+          "translation": "to fight against the suitors and offer defence to him himself."
+        },
+        {
+          "id": "l215",
+          "reference": "Line 215",
+          "line_start": 215,
+          "line_end": 215,
+          "greek": "ὧδε γὰρ ἡμέτερόν γε νόον τελέεσθαι ὀΐω·",
+          "translation": "For in this way I think that our intention will come to pass:"
+        },
+        {
+          "id": "l216",
+          "reference": "Line 216",
+          "line_start": 216,
+          "line_end": 216,
+          "greek": "ὁππότε κεν τούτους κτέωμεν, πατέρ᾽ ἠδὲ καὶ υἱόν,",
+          "translation": "when we kill these men, both father and son,"
+        },
+        {
+          "id": "l217",
+          "reference": "Line 217",
+          "line_start": 217,
+          "line_end": 217,
+          "greek": "ἐν δὲ σὺ τοῖσιν ἔπειτα πεφήσεαι, οἷα μενοινᾷς",
+          "translation": "then you will be slain among them, for the things which you intend"
+        },
+        {
+          "id": "l218",
+          "reference": "Line 218",
+          "line_start": 218,
+          "line_end": 218,
+          "greek": "ἔρδειν ἐν μεγάροις· σῷ δ᾽ αὐτοῦ κράατι τίσεις.",
+          "translation": "to do in the halls; you will pay the price with your own head."
+        },
+        {
+          "id": "l219",
+          "reference": "Line 219",
+          "line_start": 219,
+          "line_end": 219,
+          "greek": "αὐτὰρ ἐπὴν ὑμέων γε βίας ἀφελώμεθα χαλκῷ,",
+          "translation": "But when we have taken away your lives with bronze,"
+        },
+        {
+          "id": "l220",
+          "reference": "Line 220",
+          "line_start": 220,
+          "line_end": 220,
+          "greek": "κτήμαθ᾽ ὁπόσσα τοί ἐστι, τά τ᾽ ἔνδοθι καὶ τὰ θύρηφι,",
+          "translation": "all the possessions which are yours, both inside and outside,"
+        },
+        {
+          "id": "l221",
+          "reference": "Line 221",
+          "line_start": 221,
+          "line_end": 221,
+          "greek": "τοῖσιν Ὀδυσσῆος μεταμίξομεν· οὐδέ τοι υἷας",
+          "translation": "we will mix together with those of Odysseus; and we will not allow your sons"
+        },
+        {
+          "id": "l222",
+          "reference": "Line 222",
+          "line_start": 222,
+          "line_end": 222,
+          "greek": "ζώειν ἐν μεγάροισιν ἐάσομεν, οὐδέ θύγατρας",
+          "translation": "to live in the halls, nor your daughters,"
+        },
+        {
+          "id": "l223",
+          "reference": "Line 223",
+          "line_start": 223,
+          "line_end": 223,
+          "greek": "οὐδ᾽ ἄλοχον κεδνὴν Ἰθάκης κατὰ ἄστυ πολεύειν.\"",
+          "translation": "nor your faithful wife to go about through the city of Ithaca.”"
+        },
+        {
+          "id": "l224",
+          "reference": "Line 224",
+          "line_start": 224,
+          "line_end": 224,
+          "greek": "ὣς φάτ᾽, Ἀθηναίη δὲ χολώσατο κηρόθι μᾶλλον,",
+          "translation": "Thus he spoke, and Athene became more angry at heart,"
+        },
+        {
+          "id": "l225",
+          "reference": "Line 225",
+          "line_start": 225,
+          "line_end": 225,
+          "greek": "νείκεσσεν δ᾽ Ὀδυσῆα χολωτοῖσιν ἐπέεσσιν·",
+          "translation": "and she reviled Odysseus with angry words:"
+        },
+        {
+          "id": "l226",
+          "reference": "Line 226",
+          "line_start": 226,
+          "line_end": 226,
+          "greek": "\"οὐκέτι σοί γ᾽, Ὀδυσεῦ, μένος ἔμπεδον οὐδέ τις ἀλκή",
+          "translation": "“No longer, Odysseus, is your might steadfast, nor do you have any courage"
+        },
+        {
+          "id": "l227",
+          "reference": "Line 227",
+          "line_start": 227,
+          "line_end": 227,
+          "greek": "οἵη ὅτ᾽ ἀμφ᾽ Ἑλένῃ λευκωλένῳ εὐπατερείῃ,",
+          "translation": "such as when for white-armed Helen of a noble father,"
+        },
+        {
+          "id": "l228",
+          "reference": "Line 228",
+          "line_start": 228,
+          "line_end": 228,
+          "greek": "εἰνάετες Τρώεσσιν ἐμάρναο νωλεμὲς αἰεί,",
+          "translation": "for nine years you fought the Trojans unceasingly,"
+        },
+        {
+          "id": "l229",
+          "reference": "Line 229",
+          "line_start": 229,
+          "line_end": 229,
+          "greek": "πολλοὺς δ᾽ ἄνδρας ἔπεφνες ἐν αἰνῇ δηϊοτῆτι,",
+          "translation": "and slew many men in terrible battle,"
+        },
+        {
+          "id": "l230",
+          "reference": "Line 230",
+          "line_start": 230,
+          "line_end": 230,
+          "greek": "σῇ δ᾽ ἥλω βουλῇ Πριάμου πόλις εὐρυάγυια.",
+          "translation": "and by your plan the broad-streeted city of Priam was captured."
+        },
+        {
+          "id": "l231",
+          "reference": "Line 231",
+          "line_start": 231,
+          "line_end": 231,
+          "greek": "πῶς δὴ νῦν, ὅτε σόν τε δόμον καὶ κτήμαθ᾽ ἱκάνεις,",
+          "translation": "How then now, when you have come to your own home and possessions,"
+        },
+        {
+          "id": "l232",
+          "reference": "Line 232",
+          "line_start": 232,
+          "line_end": 232,
+          "greek": "ἄντα μνηστήρων ὀλοφύρεαι ἄλκιμος εἶναι;",
+          "translation": "do you complain about having to be courageous in the face of the suitors?"
+        },
+        {
+          "id": "l233",
+          "reference": "Line 233",
+          "line_start": 233,
+          "line_end": 233,
+          "greek": "ἀλλ᾽ ἄγε δεῦρο, πέπον, παρ᾽ ἔμ᾽ ἵστασο καὶ ἴδε ἔργον,",
+          "translation": "But come here, dear man, stand beside me and see the deed,"
+        },
+        {
+          "id": "l234",
+          "reference": "Line 234",
+          "line_start": 234,
+          "line_end": 234,
+          "greek": "ὄφρ᾽ εἰδῇς οἷός τοι ἐν ἀνδράσι δυσμενέεσσιν",
+          "translation": "so that you may know what sort of man to you, among hostile men,"
+        },
+        {
+          "id": "l235",
+          "reference": "Line 235",
+          "line_start": 235,
+          "line_end": 235,
+          "greek": "Μέντωρ Ἀλκιμίδης εὐεργεσίας ἀποτίνειν.\"",
+          "translation": "Mentor son of Alcimus is at repaying kindnesses.”"
+        },
+        {
+          "id": "l236",
+          "reference": "Line 236",
+          "line_start": 236,
+          "line_end": 236,
+          "greek": "ἦ ῥα, καὶ οὔ πω πάγχυ δίδου ἑτεραλκέα νίκην,",
+          "translation": "Thus she spoke, and did not yet grant decisive victory completely,"
+        },
+        {
+          "id": "l237",
+          "reference": "Line 237",
+          "line_start": 237,
+          "line_end": 237,
+          "greek": "ἀλλ᾽ ἔτ᾽ ἄρα σθένεός τε καὶ ἀλκῆς πειρήτιζεν",
+          "translation": "but still she was testing the strength and courage"
+        },
+        {
+          "id": "l238",
+          "reference": "Line 238",
+          "line_start": 238,
+          "line_end": 238,
+          "greek": "ἠμὲν Ὀδυσσῆος ἠδ᾽ υἱοῦ κυδαλίμοιο.",
+          "translation": "both of Odysseus and of his glorious son."
+        }
+      ]
     }
   ],
   "grammar": [

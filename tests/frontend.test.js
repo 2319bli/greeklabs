@@ -180,7 +180,7 @@ test("all supplied and empty views render without fabricated content", () => {
       (s) => typeof s === "string" && !s.includes("[object Object]"),
     ),
   );
-  assert.match(renderText(catalog, "odyssey-22"), /awaiting import/);
+  assert.match(renderText(catalog, "herodotus-8"), /awaiting import/);
   assert.match(
     renderExercise(ctx, "unseen", "demo-unseen-001"),
     /not verified educational material/,
@@ -190,6 +190,32 @@ test("all supplied and empty views render without fabricated content", () => {
     renderReader(ctx, "electra-1", "style"),
     /have not been supplied/,
   );
+});
+test("Odyssey pairs individual verses in Learn, bookmarks and whole-text recall", () => {
+  globalThis.localStorage = storage();
+  const ctx = context();
+  const section = catalog.sections.find(s => s.text_id === "odyssey-22" && s.number === 2);
+  const [first, second] = section.units;
+  const learn = () => renderReader(ctx, section.id, "learn");
+  const html = learn();
+  assert.match(html, /Literal English/);
+  assert.equal((html.match(/class="verse-pair"/g) || []).length, 34);
+  assert.match(html, /id="line-l34"/);
+  assert.ok(html.includes(esc(first.greek)) && html.includes(esc(first.translation)));
+  ctx.reader.hideEnglish = true;
+  assert.ok(learn().includes(esc(first.greek)) && !learn().includes(esc(first.translation)));
+  ctx.reader.hideGreek = true;
+  ctx.reader.hideEnglish = false;
+  assert.ok(!learn().includes(esc(first.greek)) && learn().includes(esc(first.translation)));
+  store.setEntry("units", section.id + ":l34", { bookmarked: true });
+  assert.ok(renderDashboard(ctx).includes(`#/read/${section.id}/learn?line=l34`));
+  ctx.reader.scope = "text";
+  assert.equal(recallPrompts(ctx, section).length, 238);
+  ctx.reader.cursor = 33;
+  const recall = () => renderReader(ctx, section.id, "revision");
+  assert.ok(recall().includes(esc(first.greek)) && !recall().includes(esc(first.translation)));
+  ctx.reader.revealed = true;
+  assert.ok(recall().includes(esc(first.translation)) && !recall().includes(esc(second.translation)));
 });
 test("imported annotation, question, grammar exercises and models render escaped", () => {
   const c = structuredClone(catalog);

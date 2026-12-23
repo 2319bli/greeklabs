@@ -1,6 +1,15 @@
 {
   "schema_version": 1,
-  "texts": [],
+  "texts": [
+    {
+      "id": "example-text",
+      "title": "[Work title]",
+      "author": "[Author]",
+      "genre": "[Genre]",
+      "scope": "[Prescribed range]",
+      "status": "draft"
+    }
+  ],
   "grammar": [
     {
       "id": "grammar-example",
@@ -29,8 +38,8 @@
   ],
   "sections": [
     {
-      "id": "odyssey-22-1",
-      "text_id": "odyssey-22",
+      "id": "example-section-1",
+      "text_id": "example-text",
       "number": 1,
       "title": "[Supplied section title]",
       "reference": "22.1–5",
@@ -139,10 +148,10 @@
   ],
   "annotations": [
     {
-      "id": "odyssey-22-annotation-1",
+      "id": "example-annotation-1",
       "status": "draft",
-      "text_id": "odyssey-22",
-      "section_id": "odyssey-22-1",
+      "text_id": "example-text",
+      "section_id": "example-section-1",
       "unit_id": "lines-1-5",
       "reference": "22.1–5",
       "quote": "[Exact verified Greek quotation]",
@@ -153,12 +162,12 @@
   ],
   "questions": [
     {
-      "id": "odyssey-22-question-1",
+      "id": "example-question-1",
       "title": "[Question bank label]",
       "status": "draft",
-      "text_id": "odyssey-22",
+      "text_id": "example-text",
       "section_ids": [
-        "odyssey-22-1"
+        "example-section-1"
       ],
       "reference": "22.1–5",
       "question": "[Supplied essay question]",

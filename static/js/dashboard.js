@@ -21,11 +21,14 @@ export function resolveEntry(c, e) {
       unit = section.units.find((u) => u.id === unitId),
       line = section.lines?.find((l) => l.id === unitId);
     if (!unit && !line) return null;
+    const verse = section.alignment === "line" && unit?.line_start &&
+      unit.line_start === unit.line_end;
+    const anchor = line?.id || (verse ? `l${unit.line_start}` : "");
     return {
       ...e,
       title: `${text.title} · ${line ? "Line " + line.number : unit.reference}`,
-      subtitle: e.kind === "lines" ? "Bookmarked verse" : "Reading unit",
-      route: `read/${section.id}/learn${line ? "?line=" + line.id : ""}`,
+      subtitle: line || verse ? section.title : "Reading unit",
+      route: `read/${section.id}/learn${anchor ? "?line=" + anchor : ""}`,
       status: section.status,
       icon: "book",
     };

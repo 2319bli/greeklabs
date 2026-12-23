@@ -42,6 +42,7 @@ Django was upgraded within the existing stack to 5.2 LTS (tested with 5.2.18). [
 ## New functionality
 
 - Literature collection pages for Electra, Herodotus 7, Odyssey 22 (1–238) and Herodotus 8 (6–26).
+- [Odyssey 22](https://2319bli.github.io/greeklabs/#/literature/odyssey-22) has eight sections with the supplied Greek and literal English paired by verse. Each line can be bookmarked and practised individually.
 - Greek/English visibility controls; adjustable polytonic Greek size; numbered Electra verses; section and reading-unit bookmarks; previous/next navigation; learned status; Easy/Medium/Difficult self-assessment.
 - Herodotus recall by matching numbered subsections, with current-section, whole-text and difficult-passage scopes.
 - Importable literary annotations and essay question banks, revealable analysis/guidance, saved plans and drafts, and copy-for-external-review controls.
@@ -65,7 +66,7 @@ Use `--replace-existing` only for intentional updates to existing IDs. Imports n
 
 ## Intentionally awaiting content
 
-- Odyssey 22 and Herodotus 8 have prepared collection pages with no invented Greek or translations.
+- Herodotus 8 has a prepared collection page awaiting import.
 - No verified style annotations or essay questions were supplied; those banks show clear empty states and are ready for import. Personal essay plans can still be written.
 - Language currently has two labelled demonstration topics and one demonstration vocabulary card.
 - Unseen and composition each contain two labelled interface demonstrations with empty source/model fields. No hundreds of fake passages were generated. Demo activity is excluded from study totals.
@@ -98,7 +99,7 @@ The original recovery archive is `backups/original-2026-10-27.tar.gz` in this ch
 | `texts/management/commands/export_pages.py` | Validated static export with relative asset and content URLs |
 | `.github/workflows/pages.yml` | Tests, static build and GitHub Pages deployment |
 
-The catalogue is approximately 210 KB over the API with the supplied content. The browser loads it once and filters locally; hundreds of exercises are supported and tested. Very large libraries would benefit from server-side pagination/search later.
+The browser loads the catalogue once and filters locally. Hundreds of exercises are supported and tested. Very large libraries would benefit from server-side pagination and search later.
 
 ## Tests and known limits
 
