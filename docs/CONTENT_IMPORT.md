@@ -74,6 +74,24 @@ Electra retains section alignment because the supplied English is not line-for-l
 
 Odyssey 22 uses the eight sections from the supplied Greek and Literal Translation TSV. The ranges are 1–33, 34–67, 68–98, 99–125, 126–159, 160–193, 194–210 and 211–238. Each verse is one reading unit with identical `line_start` and `line_end`, for example `gl-lit-ody22-034-067:l34`. The reader and recall mode share that bookmark. For future commentary, match by verse number and check quotations against the installed Greek. Earlier drafts use a different section plan. Keep the installed translation and identifiers when adding notes.
 
+### Verse commentary and question banks
+
+The basic records in the table above still work. The Odyssey 22 material uses these extensions. Set `status` to `draft` and `review_status` to `ai-reviewed` for provisional material like this. It remains visible with a review label. Structural checks do not establish academic accuracy.
+
+- A style point may include `operation`, `exam_relevance`, `confidence`, `qualification`, `themes` (strings) and an `evidence` array. Each evidence record has a `section_id`, `unit_id`, `reference` and exact Greek `quote`. The top-level quote and unit identify a primary fragment. Use `evidence_role` of `context` for a comparison from a different section.
+- A question may include `kind` (`passage`, `short` or `contextual`), `marks`, `assessment_note`, `scope` and `style_point_ids`. For passage and short questions, supply inclusive integer `line_start` and `line_end` and every overlapping section in `section_ids`. This requires individually numbered verses. Keep a single stable question ID so all sections share a plan, answer and completion record.
+- Contextual questions use `greek_evidence` with the same locations and quotes as style points, plus a unique `id` and `analysis`. Link only sections cited in that evidence. Record wider reading separately in `english_evidence` with `id`, `reference`, `event_summary`, `analysis` and optional `used_reference` and `scope_note`. Use `english_source` for attribution. Both sets may include confidence and qualification.
+- A `suggested_plan` holds `thesis`, `paragraphs`, `counter_reading` and `conclusion`. Each paragraph has a `focus` and `argument`, with optional arrays of `style_point_ids`, `greek_evidence_ids` and `english_evidence_ids`. The evidence IDs resolve within the same question. Short questions use `points` for their suggested answers.
+
+To rebuild the Odyssey-only patch from the original reviewed working JSON and TSV, run the following from the project root. The source files are supplied separately. The adapter compares all 238 pairs with the installed reader, maps by verse rather than the ten older section IDs and checks each quotation after matching the TSV's elision and dash punctuation. It writes only annotations and questions. The second command previews an update without applying it.
+
+```sh
+python scripts/prepare_odyssey_commentary.py path/to/greeklab-stage2-reviewed.json "path/to/Odyssey 22 - Greek and Literal Translation.tsv" > odyssey-notes.json
+python manage.py import_content odyssey-notes.json --replace-existing
+```
+
+Check the patch before adding `--apply`. Existing IDs preserve learners' drafts. A question covering 22.60–88, for example, links to both sections 2 and 3. The source includes a short question on 22.116–125 but no separate passage essay for that extract.
+
 ### Grammar and assistance fields
 
 - `examples`: objects with `greek` and `english` strings.

@@ -67,7 +67,7 @@ Use `--replace-existing` only for intentional updates to existing IDs. Imports n
 ## Intentionally awaiting content
 
 - Herodotus 8 has a prepared collection page awaiting import.
-- No verified style annotations or essay questions were supplied; those banks show clear empty states and are ready for import. Personal essay plans can still be written.
+- Odyssey 22 includes 86 style points, nine passage essays, four contextual essays and 20 short questions. These are AI-reviewed drafts awaiting human review. Other texts retain their personal essay workspaces.
 - Language currently has two labelled demonstration topics and one demonstration vocabulary card.
 - Unseen and composition each contain two labelled interface demonstrations with empty source/model fields. No hundreds of fake passages were generated. Demo activity is excluded from study totals.
 - Original English is retained as supplied, not certified as a literal or accurate translation. Electra's translation is aligned by section because its line breaks do not match Greek verses; verified finer alignment can be imported. Herodotus uses its existing numbered subsections.
@@ -89,7 +89,8 @@ The original recovery archive is `backups/original-2026-10-27.tar.gz` in this ch
 | `texts/management/commands/` | Validate and safely import content |
 | `data/content/catalog.json` | Runtime educational catalogue |
 | `static/js/main.js` | Navigation, event handling and application state |
-| `static/js/literature.js` | Literature collections, reader, recall, analysis and essay views |
+| `static/js/literature.js` | Literature collections, reader and recall |
+| `static/js/commentary.js` | Verse-linked style notes, question bank, essay plans and evidence |
 | `static/js/libraries.js` | Language, vocabulary, exercises and unified search |
 | `static/js/progressStore.js` | Persistent progress, migration, export and restore |
 | `static/js/dashboard.js` | Dashboard and activity resolution |

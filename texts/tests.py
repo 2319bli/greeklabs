@@ -70,6 +70,57 @@ class CatalogueTests(SimpleTestCase):
         self.assertTrue(verses[4]['greek'].startswith('"οὗτος'))
         self.assertEqual(verses[-1]['translation'], 'both of Odysseus and of his glorious son.')
 
+    def test_odyssey_commentary_matches_the_eight_reading_sections(self):
+        sections = sorted((s for s in self.catalog['sections'] if s['text_id'] == 'odyssey-22'),
+                          key=lambda s: s['number'])
+        notes = [a for a in self.catalog['annotations'] if a['text_id'] == 'odyssey-22']
+        questions = [q for q in self.catalog['questions'] if q['text_id'] == 'odyssey-22']
+        verses = {u['line_start']: (s['id'], u) for s in sections for u in s['units']}
+        self.assertEqual([sum(a['section_id'] == s['id'] for a in notes) for s in sections],
+                         [10, 12, 10, 8, 13, 12, 8, 13])
+        for a in notes:
+            for part in a['reference'].split(';'):
+                bounds = part.removeprefix('22.').split('–')
+                for line in range(int(bounds[0]), int(bounds[-1]) + 1):
+                    self.assertEqual(a['section_id'], verses[line][0])
+        quotes = [e for a in notes for e in a['evidence']]
+        self.assertEqual(len(quotes), 274)
+        quotes.extend(e for q in questions for e in q.get('greek_evidence', []))
+        self.assertEqual(len(quotes), 313)
+        for e in quotes:
+            section, unit = verses[int(e['reference'].removeprefix('22.'))]
+            self.assertEqual((e['section_id'], e['unit_id']), (section, unit['id']))
+            self.assertIn(e['quote'], unit['greek'])
+        self.assertEqual([sum(q['kind'] == kind for q in questions)
+                          for kind in ('passage', 'contextual', 'short')], [9, 4, 20])
+        for q in questions:
+            if q['kind'] == 'contextual':
+                self.assertEqual(q['marks'], 20)
+                self.assertEqual(set(q['section_ids']), {e['section_id'] for e in q['greek_evidence']})
+                continue
+            start, end = map(int, q['reference'].removeprefix('22.').split('–'))
+            self.assertIn(q['reference'], q['question'])
+            self.assertEqual((start, end), (q['line_start'], q['line_end']))
+            self.assertEqual(q['section_ids'], list(dict.fromkeys(verses[i][0] for i in range(start, end+1))))
+        self.assertEqual([q['reference'] for q in questions
+                          if q.get('marks') == 15 and len(q['section_ids']) > 1],
+                         ['22.60–88', '22.89–115', '22.178–204', '22.205–223'])
+
+    def test_invalid_evidence_and_plan_links_fail_import(self):
+        c = copy.deepcopy(self.catalog)
+        a = next(a for a in c['annotations'] if a['text_id'] == 'odyssey-22')
+        a['evidence'][0]['quote'] = 'unmatched'
+        q = next(q for q in c['questions'] if q['reference'] == '22.60–88')
+        q['section_ids'].pop()
+        q['suggested_plan']['paragraphs'][0]['style_point_ids'] = ['missing']
+        essay = next(q for q in c['questions'] if q.get('kind') == 'contextual')
+        essay['suggested_plan']['paragraphs'][0]['greek_evidence_ids'] = [{}]
+        essay['english_evidence'] = None
+        errors = '\n'.join(validate(c))
+        for message in ('quotation missing', 'question range', 'unknown reference in style_point_ids',
+                        'unknown reference in greek_evidence_ids', 'english_evidence must be an array'):
+            self.assertIn(message, errors)
+
     def test_missing_and_duplicate_identifiers(self):
         c=copy.deepcopy(self.catalog);c['unseen'].append(copy.deepcopy(c['unseen'][0]))
         self.assertIn('duplicate identifier','\n'.join(validate(c)))

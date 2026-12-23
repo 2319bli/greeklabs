@@ -19,7 +19,7 @@ export const routeFor = (kind, item) =>
     vocabulary: `vocabulary/${item.id}`,
     unseen: `unseen/${item.id}`,
     compositions: `composition/${item.id}`,
-    annotations: `read/${item.section_id}/style`,
+    annotations: `read/${item.section_id}/style?note=${item.id}`,
     questions: item.section_ids?.length
       ? `read/${item.section_ids[0]}/essay?question=${item.id}`
       : `literature/${item.text_id}`,
@@ -152,7 +152,7 @@ function filters(
     ["completed", "Completed"],
   ])}${sel("content", "Content states", [
     ["published", "Published"],
-    ["draft", "Incomplete"],
+    ["draft", "Drafts and incomplete content"],
     ["sample", "Demonstrations"],
   ])}<label class="check-filter"><input id="filter-bookmarked" type="checkbox" data-filter="bookmarked" ${params.get("bookmarked") ? "checked" : ""}> Bookmarks</label><button type="button" class="filter-reset" data-action="reset-filters">Reset</button></form>`;
 }
@@ -251,5 +251,5 @@ export function renderSearch(ctx) {
     ].flatMap((kind) => c[kind].map((i) => ({ ...i, _kind: kind }))),
     filtered = filterItems(c, items, ctx.params),
     page = pagination(filtered, ctx.params, 20);
-  return `<div class="page-heading"><div><h1>Search</h1><p>Search texts, Greek passages, grammar and exercises. Greek accents and final sigma are handled automatically.</p></div></div>${filters(c, items, ctx.params, { texts: true, authors: true, genres: true, searchLabel: "Search English or Greek, with or without accents…" })}<div class="results-heading"><span>${filtered.length} results</span></div>${filtered.length ? `<div class="library-list">${page.items.map((i) => `<div class="library-row"><span class="muted">${icon(i._kind === "texts" || i._kind === "sections" ? "book" : "search", 20)}</span><a href="#/${routeFor(i._kind, i)}"><h3>${esc(i.title || i.technique)}</h3><div class="row-meta">${badge(i.status)}<span>${esc(i._kind)}</span>${i.reference ? `<span>· ${esc(i.reference)}</span>` : ""}</div><p class="result-snippet">${esc((i.summary || i.description || i.greek || i.english || i.explanation || i.question || "").slice(0, 170))}${(i.greek || "").length > 170 ? "…" : ""}</p></a><span></span>${icon("chevron", 15)}</div>`).join("")}</div>${page.html}` : `<div class="panel">${empty("No matches yet", "Try fewer words, a Greek stem, or remove a filter.", "search")}</div>`}`;
+  return `<div class="page-heading"><div><h1>Search</h1><p>Search texts, Greek passages, grammar and exercises. Greek accents and final sigma are handled automatically.</p></div></div>${filters(c, items, ctx.params, { texts: true, authors: true, genres: true, searchLabel: "Search English or Greek, with or without accents…" })}<div class="results-heading"><span>${filtered.length} results</span></div>${filtered.length ? `<div class="library-list">${page.items.map((i) => `<div class="library-row"><span class="muted">${icon(i._kind === "texts" || i._kind === "sections" ? "book" : "search", 20)}</span><a href="#/${routeFor(i._kind, i)}"><h3>${esc(i.title || i.technique)}</h3><div class="row-meta">${i.review_status === "ai-reviewed" && i.status === "draft" ? '<span class="badge draft">AI-reviewed draft</span>' : badge(i.status)}<span>${esc(i._kind)}</span>${i.reference ? `<span>· ${esc(i.reference)}</span>` : ""}</div><p class="result-snippet">${esc((i.summary || i.description || i.greek || i.english || i.explanation || i.quote || i.question || "").slice(0, 170))}${(i.greek || "").length > 170 ? "…" : ""}</p></a><span></span>${icon("chevron", 15)}</div>`).join("")}</div>${page.html}` : `<div class="panel">${empty("No matches yet", "Try fewer words, a Greek stem, or remove a filter.", "search")}</div>`}`;
 }

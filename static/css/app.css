@@ -1091,18 +1091,145 @@ details p:last-child {
   gap: 12px;
   flex-wrap: wrap;
 }
+.study-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.study-card .section-item {
+  border: 0;
+}
+.study-card > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  margin: 0 15px;
+  border-top: 1px solid var(--line);
+}
+.study-card > div a, .study-link, .verse-link {
+  display: block;
+  padding-block: 10px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+}
+.study-card a:hover, .study-link:hover, .verse-link:hover, .question-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.study-heading {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.question-list a {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  line-height: 1.6;
+}
+.question-list a + a, .study-link + .study-link, .plan-point {
+  border-top: 1px solid var(--line);
+}
 .annotation {
+  scroll-margin-top: 85px;
   padding: 22px;
   border-bottom: 1px solid var(--line);
 }
 .annotation:last-child {
   border-bottom: 0;
 }
-.annotation .greek {
-  margin: 7px 0 13px;
+.note-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
 }
-.annotation h3 {
+.note-heading > span:first-child {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  flex-shrink: 0;
+}
+.annotation h3, .plan-point h3 {
   font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+.annotation > details, .study-prose > :last-child {
+  margin-bottom: 0;
+}
+.evidence-row {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+}
+.verse-link {
+  font-variant-numeric: tabular-nums;
+  padding-block: 5px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.evidence-row .greek {
+  line-height: 1.7;
+}
+.study-prose, .essay-prompt p, .study-link {
+  line-height: 1.75;
+}
+.study-prose p > strong {
+  display: block;
+  color: var(--green);
+}
+.study-prose li + li {
+  margin-top: 10px;
+}
+.study-prose .caveat {
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gold);
+  color: var(--muted);
+  font-size: 13px;
+}
+.plan-point {
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.plan-point details {
+  background: var(--bg);
+}
+#essay-question-select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.essay-prompt, .essay-workspace {
+  margin-top: 16px;
+}
+.essay-prompt h2 {
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.essay-workspace .reader-toolbar {
+  margin-bottom: 0;
+}
+@media (max-width: 600px) {
+  .annotation {
+    padding: 16px;
+  }
+  .note-heading {
+    display: grid;
+    gap: 5px;
+  }
+  .evidence-row {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+  }
+  .evidence-row .greek {
+    font-size: 19px;
+  }
+  .plan-point details > div {
+    padding-inline: 10px;
+  }
 }
 .filters {
   display: flex;

@@ -1,3 +1,4 @@
+import { renderStyle, renderEssay, renderQuestionIndex } from "./commentary.js";
 import { esc, icon, badge, empty, button, href, meter, options } from "./ui.js";
 import { getEntry } from "./progressStore.js";
 
@@ -68,7 +69,23 @@ export function renderText(c, id) {
   const sections = sectionsFor(c, id),
     count = done(sections);
   return `<div class="page-heading"><div><div class="eyebrow">${esc(t.author)} / ${esc(t.genre)}</div><h1>${esc(t.title)}</h1><p>${esc(t.scope)}${t.description ? ` · ${esc(t.description)}` : ""}</p></div>${badge(t.status)}</div>
- ${sections.length ? `<div class="panel"><div class="section-heading" style="margin-top:0"><h2>Your progress</h2><span class="muted">${count} / ${sections.length} learned</span></div>${meter(count, sections.length)}${progressGrid(sections)}${legend()}</div><div class="section-heading"><h2>Choose a section</h2><span class="muted">${sections.length} sections</span></div><div class="section-list">${sections.map((s) => `<a class="section-item" href="#/read/${s.id}/learn"><div><strong>${esc(s.title)}</strong><span>${esc(s.reference)}</span></div><span class="status-dot ${sectionState(s).completed ? "completed" : ""}" aria-label="${sectionState(s).completed ? "Learned" : "Not yet learned"}"></span>${icon("chevron", 15)}</a>`).join("")}</div>` : `<section class="panel">${empty("Content not yet available", `This collection covers ${t.scope.toLowerCase()}. Greek passages, literal translations, literary annotations and essay questions are awaiting import.`)}<div class="flashcard-actions">${href("Back to literature", "literature", "button")}</div></section>`}`;
+ ${sections.length ? `<div class="panel"><div class="section-heading" style="margin-top:0"><h2>Your progress</h2><span class="muted">${count} / ${sections.length} learned</span></div>${meter(count, sections.length)}${progressGrid(sections)}${legend()}</div><div class="section-heading"><h2>Choose a section</h2><span class="muted">${sections.length} sections</span></div><div class="section-list">${sections.map((s) => renderSectionCard(c, s)).join("")}</div>
+ ${renderQuestionIndex(c, t, sections[0])}` : `<section class="panel">${empty("Content not yet available", `This collection covers ${t.scope.toLowerCase()}. Greek passages, literal translations, literary annotations and essay questions are awaiting import.`)}<div class="flashcard-actions">${href("Back to literature", "literature", "button")}</div></section>`}`;
+}
+function renderSectionCard(c, s) {
+  const count = c.annotations.filter((a) => a.section_id === s.id).length;
+  const questions = c.questions.some((q) => q.text_id === s.text_id &&
+    (!q.section_ids?.length || q.section_ids.includes(s.id)));
+  const learned = sectionState(s).completed;
+  const card = `<a class="section-item" href="#/read/${s.id}/learn">
+    <div><strong>${esc(s.title)}</strong><span>${esc(s.reference)}</span></div>
+    <span class="status-dot ${learned ? "completed" : ""}" aria-label="${learned ? "Learned" : "Not yet learned"}"></span>
+    ${icon("chevron", 15)}</a>`;
+  if (!count && !questions) return card;
+  return `<div class="study-card">${card}<div>
+    ${count ? href(`${count} style ${count === 1 ? "point" : "points"}`, `read/${s.id}/style`) : ""}
+    ${questions ? href("Essay practice", `read/${s.id}/essay`) : ""}
+  </div></div>`;
 }
 function bookmark(kind, id, label = "Bookmark") {
   const on = getEntry(kind, id).bookmarked;
@@ -197,25 +214,4 @@ function renderRecall(ctx, s) {
     controls +
     `<div class="panel recall-card"><div class="recall-counter"><span>${esc(unit.reference)}</span><span>Chunk ${ui.cursor + 1} / ${prompts.length}</span></div>${section.alignment === "section" ? '<p class="save-note">Section-sized recall: the supplied translation is not aligned to individual verses.</p>' : ""}<div class="greek" lang="grc">${esc(unit.greek)}</div><label for="recall-draft" class="label">Your translation or notes</label><textarea id="recall-draft" data-draft-kind="units" data-draft-id="${key}" placeholder="Recall the meaning before revealing the English…">${esc(p.draft)}</textarea><p class="save-note">Saved in this browser as you type.</p><div class="recall-actions">${button(`${icon("eye", 15)} ${ui.revealed ? "Hide" : "Reveal"} translation`, "reveal-recall", "", "button primary")}${bookmark("units", key, "Bookmark recall chunk")}</div>${ui.revealed ? `<div class="english">${esc(unit.translation) || "Translation awaiting import."}</div><div style="margin-top:20px">${confidence("units", key)}</div>` : ""}</div><div class="recall-actions">${button(`${icon("back", 14)} Previous chunk`, "prev-chunk", ui.cursor === 0 ? "disabled" : "")}${button(`${icon("copy", 14)} Copy for external review`, "copy-recall")}${button(`Next chunk ${icon("arrow", 14)}`, "next-chunk", ui.cursor === prompts.length - 1 ? "disabled" : "")}</div>`
   );
-}
-function renderStyle(c, s) {
-  const notes = c.annotations.filter((a) => a.section_id === s.id);
-  if (!notes.length)
-    return `<div class="panel">${empty("No literary annotations", "Verified literary annotations have not been supplied for this section. Greek quotations, line references, techniques, effects and thematic links will appear here.", "pen")}</div>`;
-  return `<div class="notice">Try explaining each quotation before opening its effect and context.</div><div class="reading-card">${notes.map((a) => `<article class="annotation">${badge(a.status)}<p class="small muted" style="margin:10px 0">${esc(a.reference)}</p><blockquote class="greek" lang="grc">${esc(a.quote)}</blockquote><h3>${esc(a.technique)}</h3><details><summary>Reveal effect & context</summary><div><p class="prose">${esc(a.effect)}</p><p class="prose muted">${esc(a.context)}</p></div></details></article>`).join("")}</div>`;
-}
-function renderEssay(ctx, s) {
-  const questions = ctx.c.questions.filter(
-    (q) =>
-      q.text_id === s.text_id &&
-      (!q.section_ids?.length || q.section_ids.includes(s.id)),
-  );
-  const q =
-      questions.find((q) => q.id === ctx.reader.questionId) || questions[0],
-    kind = q ? "questions" : "sections",
-    id = q?.id || s.id,
-    p = getEntry(kind, id);
-  return `${questions.length ? `<label class="label" for="essay-question-select">Question bank</label><select id="essay-question-select">${questions.map((x) => `<option value="${x.id}" ${x.id === q.id ? "selected" : ""}>${esc(x.title)}</option>`).join("")}</select><div class="panel" style="margin-top:18px">${badge(q.status)}<p class="small muted" style="margin-top:12px">${esc(q.reference)}</p><h2>${esc(q.question)}</h2></div>` : `<div class="notice">No verified essay questions have been supplied for this section. You can still keep a personal plan and draft below.</div>`}
- <div class="panel"><div class="section-heading" style="margin-top:0"><h2>15-marker workspace</h2><span class="small muted">Plan · evidence · analysis</span></div><label class="label" for="essay-plan">Your plan</label><textarea id="essay-plan" rows="4" data-draft-kind="${kind}" data-draft-id="${id}" data-field="plan" placeholder="Question, main argument, key points and supporting quotations…">${esc(p.plan)}</textarea><label class="label" for="essay-draft">Your response</label><textarea id="essay-draft" rows="10" data-draft-kind="${kind}" data-draft-id="${id}" placeholder="Develop your argument here…">${esc(p.draft)}</textarea><p class="save-note">Plan and response are saved automatically in this browser.</p><div class="reader-toolbar">${button(`${icon("copy", 14)} Copy for external review`, "copy-essay", `data-kind="${kind}" data-id="${id}" data-question="${q?.id || ""}"`)}${q ? button(`${getEntry("questions", q.id).completed ? "✓ Completed" : "Mark practice complete"}`, "complete", `data-kind="questions" data-id="${q.id}"`) : ""}</div></div>
- ${q?.quotations?.length ? `<details><summary>Relevant quotations</summary><div>${q.quotations.map((v) => `<p class="greek" lang="grc">${esc(v)}</p>`).join("")}</div></details>` : ""}${q?.points?.length ? `<details><summary>Suggested analytical points</summary><div><ul>${q.points.map((v) => `<li>${esc(v)}</li>`).join("")}</ul></div></details>` : ""}${q?.guidance ? `<details><summary>Model plan or guidance</summary><div class="prose">${esc(q.guidance)}</div></details>` : ""}<p class="small muted">This workspace supports planning and self-review. Responses receive no automatic marks.</p>`;
 }

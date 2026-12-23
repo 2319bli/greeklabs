@@ -134,11 +134,20 @@ def validate(c):
                 validate_pairs(item,'vocabulary',('greek','english'),path,err)
             if group in ('annotations','questions'):
                 string(item,'text_id',path,True)
+                string(item,'review_status',path)
                 if group=='annotations':
                     for k in ('section_id','reference','quote','technique','effect','context'): string(item,k,path,True)
                     string(item,'unit_id',path)
+                    strings(item,'themes',path)
+                    for k in ('operation','exam_relevance','confidence','qualification'): string(item,k,path)
                 else:
                     string(item,'question',path,True);string(item,'reference',path,True)
+                    enum(item,'kind',('passage','short','contextual'),path)
+                    positive(item,'marks',path)
+                    string(item,'assessment_note',path)
+                    string(item,'english_source',path)
+                    if item.get('kind') in ('passage','short'):
+                        for k in ('line_start','line_end'): positive(item,k,path,True)
     # Reference checks run after every index has been built.
     for group in COLLECTIONS:
         numbers=set()
@@ -162,7 +171,93 @@ def validate(c):
                     if not isinstance(u,dict): continue
                     for note in u.get('grammar_notes',[]) if isinstance(u.get('grammar_notes',[]),list) else []:
                         if isinstance(note,dict) and (not isinstance(note.get('topic_id'),str) or note.get('topic_id') not in maps['grammar']): err(path,'grammar annotation references an unknown topic')
+    if not errors:
+        validate_commentary(maps, err)
     return errors
+
+
+def validate_commentary(maps, err):
+    """Check richer question/annotation links after basic types and IDs are valid."""
+    sections = maps['sections']
+    units = {(s['id'], u['id']): u for s in sections.values() for u in s.get('units', [])}
+
+    def records(item, field, path, required):
+        values = item.get(field, [])
+        if not isinstance(values, list):
+            err(path, f'{field} must be an array')
+            return
+        for record in values:
+            if not isinstance(record, dict) or not all(
+                isinstance(record.get(k), str) and record[k].strip() for k in required
+            ):
+                err(path, f'{field} requires ' + ', '.join(required))
+                continue
+            yield record
+
+    def check_links(row, field, targets, path):
+        ids = row.get(field, [])
+        if not isinstance(ids, list) or any(not isinstance(i, str) or i not in targets for i in ids):
+            err(path, f'unknown reference in {field}')
+
+    def check_quote(e, parent, path):
+        unit = units.get((e['section_id'], e['unit_id']))
+        if not unit or sections[e['section_id']]['text_id'] != parent['text_id']:
+            err(path, 'invalid Greek evidence location')
+        elif e['quote'] not in unit.get('greek', ''):
+            err(path, 'quotation missing from referenced Greek unit')
+
+    location = ('section_id', 'unit_id', 'quote', 'reference')
+    for ident, note in maps['annotations'].items():
+        path = 'annotations.' + ident
+        primary = []
+        for e in records(note, 'evidence', path, location):
+            check_quote(e, note, path)
+            if e.get('evidence_role') != 'context':
+                primary.append(e)
+                if e['section_id'] != note['section_id']:
+                    err(path, 'primary evidence outside annotation section')
+        if 'evidence' in note and not any(
+            e['quote'] == note['quote'] and e['unit_id'] == note.get('unit_id') for e in primary
+        ):
+            err(path, 'missing primary quotation')
+
+    for ident, q in maps['questions'].items():
+        path = 'questions.' + ident
+        linked = set(q.get('section_ids', []))
+        if q.get('kind') in ('passage', 'short'):
+            start, end = q['line_start'], q['line_end']
+            matches = [(s['id'], u['line_start']) for s in sections.values()
+                       if s['text_id'] == q['text_id'] for u in s.get('units', [])
+                       if u.get('line_start') == u.get('line_end') and start <= u.get('line_start', 0) <= end]
+            if (end < start or {s for s, n in matches} != linked or len(matches) != end-start+1
+                    or len({n for s, n in matches}) != len(matches)):
+                err(path, 'question range does not match its sections and verses')
+
+        notes = {i for i, a in maps['annotations'].items() if a['text_id'] == q['text_id']}
+        check_links(q, 'style_point_ids', notes, path)
+        targets = {'style_point_ids': notes}
+        cited = set()
+        for key, fields in [('greek', location), ('english', ('reference', 'event_summary'))]:
+            ids = set()
+            for e in records(q, key+'_evidence', path, ('id', 'analysis', *fields)):
+                if e['id'] in ids:
+                    err(path, 'duplicate evidence identifier')
+                ids.add(e['id'])
+                if key == 'greek':
+                    check_quote(e, q, path)
+                    cited.add(e['section_id'])
+            targets[key+'_evidence_ids'] = ids
+        if q.get('kind') == 'contextual' and (not cited or cited != linked):
+            err(path, 'section links must match contextual Greek evidence')
+
+        if 'suggested_plan' in q:
+            plan = q['suggested_plan']
+            if not isinstance(plan, dict) or not plan.get('paragraphs'):
+                err(path, 'suggested plan requires paragraphs')
+                continue
+            for p in records(plan, 'paragraphs', path, ('focus', 'argument')):
+                for field, ids in targets.items():
+                    check_links(p, field, ids, path)
 
 def validate_pairs(item,key,fields,path,err):
     values=item.get(key,[])

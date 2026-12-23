@@ -19,6 +19,7 @@ import {
   filterItems,
 } from "../static/js/libraries.js";
 import { renderDashboard } from "../static/js/dashboard.js";
+import { questionVerses, reviewSource } from "../static/js/commentary.js";
 const catalog = JSON.parse(
   readFileSync(new URL("../data/content/catalog.json", import.meta.url)),
 );
@@ -217,6 +218,76 @@ test("Odyssey pairs individual verses in Learn, bookmarks and whole-text recall"
   ctx.reader.revealed = true;
   assert.ok(recall().includes(esc(first.translation)) && !recall().includes(esc(second.translation)));
 });
+test("Odyssey style and question links resolve across all eight sections", () => {
+  globalThis.localStorage = storage();
+  const book = renderText(catalog, "odyssey-22");
+  const questions = catalog.questions.filter((q) => q.text_id === "odyssey-22");
+  for (const section of catalog.sections.filter((s) => s.text_id === "odyssey-22")) {
+    assert.ok(book.includes(`#/read/${section.id}/style`));
+    const style = renderReader(context(), section.id, "style");
+    for (const note of catalog.annotations.filter((a) => a.section_id === section.id)) {
+      assert.ok(style.includes(`id="note-${note.id}"`));
+      assert.ok(style.includes(esc(note.effect)));
+      for (const e of note.evidence) {
+        assert.ok(style.includes(`#/read/${e.section_id}/learn?line=${e.unit_id}`));
+        assert.ok(style.includes(esc(e.quote)));
+      }
+    }
+    const ctx = context();
+    const bank = renderReader(ctx, section.id, "essay");
+    for (const q of questions) {
+      assert.equal(bank.includes(`<option value="${q.id}"`), q.section_ids.includes(section.id));
+      if (!q.section_ids.includes(section.id)) continue;
+      assert.equal(book.split(`?question=${q.id}"`).length, 2);
+      ctx.reader.questionId = q.id;
+      const page = renderReader(ctx, section.id, "essay");
+      assert.ok(page.includes(esc(q.question)));
+      assert.ok(page.includes(`data-draft-kind="questions" data-draft-id="${q.id}"`));
+      assert.ok(!page.includes("[object Object]"));
+      if (q.kind === "short") {
+        assert.match(page, /<details><summary>Suggested answers/);
+        assert.ok(page.includes(esc(q.points[0])));
+      } else {
+        assert.match(page, /<details><summary>Suggested plan/);
+        assert.ok(page.includes(esc(q.suggested_plan.thesis)));
+      }
+      if (q.kind === "contextual") {
+        for (const e of q.greek_evidence) assert.ok(page.includes(esc(e.quote)));
+        for (const e of q.english_evidence) assert.ok(page.includes(esc(e.event_summary)));
+        assert.equal(reviewSource(catalog, q, section), q.scope);
+      } else {
+        const verses = questionVerses(catalog, q);
+        assert.equal(verses.length, q.line_end - q.line_start + 1);
+        const source = reviewSource(catalog, q, section);
+        for (const [i, u] of verses.entries()) {
+          assert.equal(u.line_start, q.line_start + i);
+          assert.ok(page.includes(esc(u.greek)) && source.includes(u.greek));
+        }
+      }
+    }
+  }
+});
+
+test("a cross-section essay shares one draft and leaves personal plans accessible", () => {
+  globalThis.localStorage = storage();
+  const q = catalog.questions.find((q) => q.reference === "22.60–88");
+  const [left, right] = q.section_ids;
+  const ctx = context();
+  store.setEntry("sections", left, {plan: "Old plan"});
+  store.setEntry("questions", q.id, {draft: "Shared answer"});
+  ctx.reader.questionId = q.id;
+  for (const id of [left, right]) {
+    const page = renderReader(ctx, id, "essay");
+    assert.ok(page.includes("Shared answer") && !page.includes("Old plan"));
+    assert.match(page, /Sections 2, 3/);
+    assert.ok(page.includes(`#/read/${left}/style?note=`));
+    assert.ok(page.includes(`#/read/${right}/style?note=`));
+  }
+  ctx.reader.questionId = "";
+  const personal = renderReader(ctx, left, "essay");
+  assert.ok(personal.includes("Old plan") && !personal.includes("Shared answer"));
+});
+
 test("imported annotation, question, grammar exercises and models render escaped", () => {
   const c = structuredClone(catalog);
   c.annotations.push({

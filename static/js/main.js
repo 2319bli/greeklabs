@@ -1,3 +1,4 @@
+import { reviewSource } from "./commentary.js";
 import { esc, icon, empty, button, href } from "./ui.js";
 import {
   getEntry,
@@ -146,12 +147,10 @@ function route() {
       hideGreek: false,
       hideEnglish: false,
       vocabReveal: false,
-      questionId: ctx.params.get("question"),
     };
     previousRoute = routeKey;
   }
-  if (ctx.params.get("question"))
-    ctx.reader.questionId = ctx.params.get("question");
+  ctx.reader.questionId = ctx.params.get("question");
   const [page, id] = ctx.path,
     kind = {
       read: "sections",
@@ -163,6 +162,12 @@ function route() {
   if (kind && id && ctx.c?.[kind]?.some((i) => i.id === id)) visit(kind, id);
   document.getElementById("sidebar").classList.remove("open");
   render({ shell: true, focus: true });
+  const note = document.getElementById("note-" + ctx.params.get("note"));
+  if (note && ctx.params.has("note")) {
+    note.querySelector("details").open = true;
+    note.focus({ preventScroll: true });
+    note.scrollIntoView({ block: "start" });
+  }
   const line = ctx.params.get("line");
   if (line && /^l\d+$/.test(line))
     document
@@ -183,7 +188,7 @@ function showStorageWarning() {
   el.textContent = message;
 }
 function setFilter(key, value) {
-  if (value) ctx.params.set(key, value);
+  if (value || key === "question") ctx.params.set(key, value);
   else ctx.params.delete(key);
   if (key !== "page") ctx.params.delete("page");
   const query = ctx.params.toString();
@@ -354,7 +359,7 @@ async function action(el) {
         p = getEntry(kind, id),
         s = currentSection();
       await copy(
-        `${q?.question || "Personal essay practice"}\n${s.reference}\n\nGreek:\n${s.greek}\n\nPlan:\n${p.plan || ""}\n\nResponse:\n${p.draft || ""}`,
+        `${q?.question || "Personal essay practice"}\n${reviewSource(ctx.c, q, s)}\n\nPlan:\n${p.plan || ""}\n\nResponse:\n${p.draft || ""}`,
       );
       return;
     }
@@ -383,7 +388,7 @@ document.addEventListener("input", (event) => {
     const patch = { [el.dataset.field || "draft"]: el.value };
     if (
       el.value.trim() &&
-      ["unseen", "compositions"].includes(el.dataset.draftKind)
+      ["unseen", "compositions", "questions"].includes(el.dataset.draftKind)
     )
       patch.attempted = true;
     setEntry(el.dataset.draftKind, el.dataset.draftId, patch);
@@ -418,7 +423,7 @@ document.addEventListener("change", async (event) => {
   }
   if (el.id === "essay-question-select") {
     ctx.reader.questionId = el.value;
-    render();
+    setFilter("question", el.value);
   }
   if (el.id === "progress-file" && el.files[0]) {
     try {
