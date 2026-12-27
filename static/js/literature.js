@@ -13,6 +13,10 @@ export const sectionsFor = (c, id) =>
   c.sections
     .filter((s) => s.text_id === id)
     .sort((a, b) => a.number - b.number);
+const textBadge = (text, sections) =>
+  text.status === "draft" && sections.length
+    ? '<span class="badge draft">Draft content</span>'
+    : badge(text.status);
 const done = (sections) =>
   sections.filter((s) => sectionState(s).completed).length;
 export function progressGrid(sections, active = "") {
@@ -60,7 +64,7 @@ function textCard(c, t, index) {
   const sections = sectionsFor(c, t.id),
     completed = done(sections),
     available = sections.length > 0;
-  return `<article class="text-card"><a href="#/literature/${t.id}" class="card-art ${["", "terracotta", "blue", "olive"][index % 4]}" aria-label="Explore ${esc(t.title)}"><span class="card-category">${esc(t.genre)}</span>${badge(t.status)}<span class="motif" lang="grc" aria-hidden="true">${["Ἠλ", "Ηρ", "Ω", "Ηρ"][index % 4]}</span></a><div class="card-body"><div class="card-author">${esc(t.author)}</div><h3>${href(esc(t.title), `literature/${t.id}`)}</h3><div class="card-meta">${icon("book", 13)} ${esc(t.scope)}</div>${t.description ? `<p>${esc(t.description)}</p>` : ""}<div class="card-progress"><div class="progress-label"><span>${available ? `${completed} / ${sections.length} sections learned` : "0 sections"}</span><span>${available ? Math.round((completed / sections.length) * 100) + "%" : "Awaiting content"}</span></div>${meter(completed, sections.length)}</div><div class="card-footer"><span>${available ? "Learn · Revise · Analyse" : ""}</span>${href(`${available ? "Open text" : "View text"} ${icon("arrow", 14)}`, `literature/${t.id}`, "text-link")}</div></div></article>`;
+  return `<article class="text-card"><a href="#/literature/${t.id}" class="card-art ${["", "terracotta", "blue", "olive"][index % 4]}" aria-label="Explore ${esc(t.title)}"><span class="card-category">${esc(t.genre)}</span>${textBadge(t, sections)}<span class="motif" lang="grc" aria-hidden="true">${["Ἠλ", "Ηρ", "Ω", "Ηρ"][index % 4]}</span></a><div class="card-body"><div class="card-author">${esc(t.author)}</div><h3>${href(esc(t.title), `literature/${t.id}`)}</h3><div class="card-meta">${icon("book", 13)} ${esc(t.scope)}</div>${t.description ? `<p>${esc(t.description)}</p>` : ""}<div class="card-progress"><div class="progress-label"><span>${available ? `${completed} / ${sections.length} sections learned` : "0 sections"}</span><span>${available ? Math.round((completed / sections.length) * 100) + "%" : "Awaiting content"}</span></div>${meter(completed, sections.length)}</div><div class="card-footer"><span>${available ? "Learn · Revise · Analyse" : ""}</span>${href(`${available ? "Open text" : "View text"} ${icon("arrow", 14)}`, `literature/${t.id}`, "text-link")}</div></div></article>`;
 }
 export function renderText(c, id) {
   const t = c.texts.find((t) => t.id === id);
@@ -68,7 +72,7 @@ export function renderText(c, id) {
     return empty("Text not found", "Choose a collection from Literature.");
   const sections = sectionsFor(c, id),
     count = done(sections);
-  return `<div class="page-heading"><div><div class="eyebrow">${esc(t.author)} / ${esc(t.genre)}</div><h1>${esc(t.title)}</h1><p>${esc(t.scope)}${t.description ? ` · ${esc(t.description)}` : ""}</p></div>${badge(t.status)}</div>
+  return `<div class="page-heading"><div><div class="eyebrow">${esc(t.author)} / ${esc(t.genre)}</div><h1>${esc(t.title)}</h1><p>${esc(t.scope)}${t.description ? ` · ${esc(t.description)}` : ""}</p></div>${textBadge(t, sections)}</div>
  ${sections.length ? `<div class="panel"><div class="section-heading" style="margin-top:0"><h2>Your progress</h2><span class="muted">${count} / ${sections.length} learned</span></div>${meter(count, sections.length)}${progressGrid(sections)}${legend()}</div><div class="section-heading"><h2>Choose a section</h2><span class="muted">${sections.length} sections</span></div><div class="section-list">${sections.map((s) => renderSectionCard(c, s)).join("")}</div>
  ${renderQuestionIndex(c, t, sections[0])}` : `<section class="panel">${empty("Content not yet available", `This collection covers ${t.scope.toLowerCase()}. Greek passages, literal translations, literary annotations and essay questions are awaiting import.`)}<div class="flashcard-actions">${href("Back to literature", "literature", "button")}</div></section>`}`;
 }
