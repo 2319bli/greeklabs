@@ -181,7 +181,28 @@ test("all supplied and empty views render without fabricated content", () => {
       (s) => typeof s === "string" && !s.includes("[object Object]"),
     ),
   );
-  assert.match(renderText(catalog, "herodotus-8"), /awaiting import/);
+  const hdt8 = catalog.sections.filter((s) => s.text_id === "herodotus-8" && s.number >= 6 && s.number <= 17);
+  assert.deepEqual(hdt8.map((s) => s.number).sort((a, b) => a - b),
+    Array.from({length: 12}, (_, i) => i + 6));
+  const hdt8Page = renderText(catalog, "herodotus-8");
+  assert.match(hdt8Page, /Draft content/);
+  assert.doesNotMatch(hdt8Page, /awaiting import/i);
+  for (const s of hdt8) {
+    assert.ok(hdt8Page.includes("#/read/" + s.id + "/learn"));
+    assert.ok(hdt8Page.includes("#/read/" + s.id + "/style"));
+    assert.ok(hdt8Page.includes("#/read/" + s.id + "/essay"));
+    const reader = renderReader(ctx, s.id, "learn");
+    for (const unit of s.units) {
+      assert.ok(reader.includes(esc(unit.greek)) && reader.includes(esc(unit.translation)));
+    }
+  }
+  // Explicit empty-text fixture: do not depend on a live text remaining empty.
+  const emptyHdt8 = {...catalog,
+    sections: catalog.sections.filter((s) => s.text_id !== "herodotus-8"),
+    annotations: catalog.annotations.filter((a) => a.text_id !== "herodotus-8"),
+    questions: catalog.questions.filter((q) => q.text_id !== "herodotus-8"),
+  };
+  assert.match(renderText(emptyHdt8, "herodotus-8"), /awaiting import/);
   assert.match(
     renderExercise(ctx, "unseen", "demo-unseen-001"),
     /not verified educational material/,
