@@ -231,14 +231,60 @@ class CatalogueTests(SimpleTestCase):
                 call_command('import_content',str(patch),stdout=io.StringIO())
                 self.assertEqual(target.read_bytes(),original)
                 call_command('import_content',str(patch),apply=True,stdout=io.StringIO())
-                self.assertEqual(len(load_catalog()['grammar']),3)
+                self.assertEqual(load_catalog()['grammar'], self.catalog['grammar'] + [dict(self.catalog['grammar'][0], id='new-topic')])
                 backups=list((root/'backups/content').glob('*.json'));self.assertEqual(len(backups),1)
                 self.assertEqual(backups[0].read_bytes(),original)
                 after=target.read_bytes()
                 with self.assertRaises(CommandError):call_command('import_content',str(patch),apply=True,stdout=io.StringIO())
                 self.assertEqual(target.read_bytes(),after)
                 call_command('import_content',str(patch),apply=True,replace_existing=True,stdout=io.StringIO())
-                self.assertEqual(len(load_catalog()['grammar']),3)
+                self.assertEqual(load_catalog()['grammar'], self.catalog['grammar'] + [dict(self.catalog['grammar'][0], id='new-topic')])
+
+    def test_herodotus_8_mock_content_is_aligned_and_linked(self):
+        book = self.client.get('/api/texts/herodotus-8/').json()
+        sections = sorted((s for s in book['sections'] if 6 <= s['number'] <= 17),
+                          key=lambda s: s['number'])
+        self.assertEqual([s['number'] for s in sections], list(range(6, 18)))
+        counts = [2, 2, 3, 1, 3, 3, 2, 1, 2, 2, 3, 1]
+        units = {}
+        for section, count in zip(sections, counts):
+            n = section['number']
+            self.assertEqual(section['id'], f'herodotus-8-{n}')
+            self.assertEqual(section['alignment'], 'subsection')
+            self.assertEqual(section['translation_type'], 'literal')
+            self.assertEqual([u['id'] for u in section['units']], [f'p{i}' for i in range(1, count + 1)])
+            self.assertEqual([u['reference'] for u in section['units']],
+                             [f'8.{n}.{i}' for i in range(1, count + 1)])
+            self.assertEqual(section['greek'], '\n\n'.join(u['greek'] for u in section['units']))
+            self.assertEqual(section['translation'], '\n\n'.join(u['translation'] for u in section['units']))
+            for unit in section['units']:
+                self.assertTrue(unit['greek'] and unit['translation'] and unit['grammar_notes'] and unit['glosses'])
+                units[(section['id'], unit['id'])] = unit
+
+        annotated = set()
+        for note in self.catalog['annotations']:
+            key = (note['section_id'], note.get('unit_id'))
+            if note['text_id'] == 'herodotus-8' and key in units:
+                self.assertIn(note['quote'], units[key]['greek'])
+                annotated.add(key)
+        self.assertEqual(annotated, set(units))
+
+        short_units, essay_units = set(), set()
+        for question in self.catalog['questions']:
+            if question['text_id'] != 'herodotus-8':
+                continue
+            excerpt = {(ref['section_id'], ref['unit_id']) for ref in question.get('excerpt_units', [])}
+            excerpt &= units.keys()
+            if not excerpt:
+                continue
+            if question['kind'] == 'short':
+                self.assertTrue(question['points'])
+                short_units.update(excerpt)
+            elif question['kind'] == 'passage' and question.get('marks') == 15:
+                self.assertGreaterEqual(len(question['suggested_plan']['paragraphs']), 3)
+                essay_units.update(excerpt)
+        self.assertEqual(short_units, set(units))
+        self.assertEqual(essay_units, set(units))
 
     def test_duplicate_json_properties_are_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -250,7 +296,10 @@ class CatalogueTests(SimpleTestCase):
         self.assertContains(self.client.get('/revision/'),'GreekLabs')
         self.assertEqual(self.client.get('/api/catalog/').status_code,200)
         self.assertEqual(len(self.client.get('/api/texts/').json()),4)
-        self.assertEqual(self.client.get('/api/texts/herodotus-8/').json()['sections'],[])
+        book = self.client.get('/api/texts/herodotus-8/').json()
+        self.assertEqual(book['id'], 'herodotus-8')
+        self.assertEqual(book['sections'], [s for s in self.catalog['sections']
+                                            if s['text_id'] == 'herodotus-8'])
         self.assertEqual(self.client.get('/api/texts/missing/').status_code,404)
         for path in ['/api/mark-translation','/api/mark-essay']:
             self.assertEqual(self.client.post(path,data='{}',content_type='application/json').status_code,404)
