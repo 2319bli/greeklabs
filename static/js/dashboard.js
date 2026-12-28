@@ -89,18 +89,18 @@ export function renderDashboard(ctx) {
   const legacy = all.filter((e) => e.legacy).length;
   return `<div class="page-heading"><div><h1>Dashboard</h1></div><span class="tag">${icon("check", 14)} Saved on this device</span></div>
  <div class="stat-grid">${[
-   [literature, "Literature sections learned"],
-   [attempted("unseen"), "Unseen passages attempted"],
-   [attempted("compositions"), "Compositions attempted"],
-   [grammar, "Grammar topics studied"],
+   [literature, "Sections learned", "literature"],
+   [attempted("unseen"), "Unseen passages attempted", "unseen"],
+   [attempted("compositions"), "Compositions attempted", "composition"],
+   [grammar, "Grammar topics studied", "language"],
  ]
    .map(
-     ([v, l]) =>
-       `<div class="stat"><span class="value">${v}</span><span class="label">${l}</span></div>`,
+     ([v, l, path]) =>
+       `<a class="stat" href="#/${path}"><span class="value">${v}</span><span class="label">${l}</span></a>`,
    )
    .join(
      "",
-   )}</div><p class="small muted">Demonstration activity is saved, but excluded from language and practice totals.</p>
+   )}</div><p class="small muted">Totals exclude demo exercises and topics.</p>
  <div class="dashboard-columns"><div><section class="panel"><div class="section-heading" style="margin-top:0"><h2>Literature progress</h2>${href("Explore all", "literature", "text-link")}</div>${c.texts
    .map((t) => {
      const secs = sectionsFor(c, t.id),
@@ -111,7 +111,7 @@ export function renderDashboard(ctx) {
    })
    .join(
      "",
-   )}${legend()}</section><section class="panel"><div class="section-heading" style="margin-top:0"><h2>Marked difficult</h2><span class="small muted">${difficult.length} marked difficult</span></div>${difficult.length ? difficult.map((e) => activity(e, true)).join("") : empty("Nothing marked difficult yet", "Use Easy, Medium or Difficult after a reading or exercise.", "eye")}</section></div>
+   )}${legend()}</section><section class="panel"><div class="section-heading" style="margin-top:0"><h2>Marked difficult</h2><span class="small muted">${difficult.length}</span></div>${difficult.length ? difficult.map((e) => activity(e, true)).join("") : empty("Nothing marked difficult yet", "Use Easy, Medium or Difficult after a reading or exercise.", "eye")}</section></div>
  <div><section class="panel"><h2>Recently visited</h2>${recent.length ? recent.map((e) => activity(e)).join("") : empty("No recent activity", "Open a literature section or a language topic to begin.", "clock")}</section><section class="panel"><div class="section-heading" style="margin-top:0"><h2>Bookmarks</h2><span class="small muted">${bookmarks.length} saved</span></div>${bookmarks.length ? bookmarks.map((e) => activity(e)).join("") : empty("No bookmarks", "Bookmark a section, a tricky line or an exercise to find it here.", "bookmark")}</section></div></div>
- <section class="panel"><div class="section-heading" style="margin-top:0"><h2>Progress backups</h2><span class="small muted">Browser storage · version 2</span></div><p class="muted small">Progress and drafts persist on this browser and address. Export a backup before switching devices, changing the local port or clearing browser data. Imports merge records by their saved time and keep unrelated progress.</p><div class="backup-actions">${button(`${icon("download", 15)} Export progress`, "export-progress", "", "button primary")}${button("Import progress backup", "import-progress")}</div>${legacy ? `<p class="small muted" style="margin:16px 0 0">${legacy} original section records retained. Historical scores and weak sentences remain in your backup; new progress uses your own assessment.</p>` : ""}</section>`;
+ <section class="panel"><div class="section-heading" style="margin-top:0"><h2>Progress backups</h2><span class="small muted">Saved locally</span></div><p class="muted small">Export your progress and drafts before changing devices or clearing browser data. Importing keeps the latest version of each record.</p><div class="backup-actions">${button(`${icon("download", 15)} Export progress`, "export-progress", "", "button primary")}${button("Import progress backup", "import-progress")}</div>${legacy ? `<p class="small muted" style="margin:16px 0 0">${legacy} original section records retained. Your backup includes historical scores and weak sentences.</p>` : ""}</section>`;
 }

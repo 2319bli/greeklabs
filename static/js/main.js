@@ -55,16 +55,40 @@ function activeArea() {
       : root;
 }
 function updateShell() {
-  const area = activeArea(),
-    name = nav.find((n) => n[0] === area)?.[1] || "Search";
-  document.getElementById("sidebar").innerHTML =
-    `<a class="brand" href="#/literature" aria-label="GreekLabs home"><span class="brand-mark" aria-hidden="true">γ</span><span>GreekLabs<span style="color:var(--gold)">.</span></span></a><nav class="primary-nav">${nav.map(([path, label, i]) => `<a class="nav-link ${path === area ? "active" : ""}" href="#/${path}" ${path === area ? 'aria-current="page"' : ""}>${icon(i, 18)} ${label}${path === area ? '<span class="nav-dot"></span>' : ""}</a>`).join("")}</nav>`;
-  document.getElementById("topbar").innerHTML =
-    `${button(icon("menu", 20), "menu", 'aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"', "icon-btn menu-toggle")}<div class="breadcrumbs"><strong>${esc(name)}</strong></div><div class="top-actions"><form class="global-search" id="global-search" role="search">${icon("search", 15)}<input type="search" name="q" aria-label="Search all content" placeholder="Search all content" value="${ctx.path[0] === "search" ? esc(ctx.params.get("q")) : ""}"><kbd aria-hidden="true">/</kbd></form>${button(icon(document.documentElement.dataset.theme === "dark" ? "sun" : "moon", 17), "theme", `aria-label="Switch to ${document.documentElement.dataset.theme === "dark" ? "light" : "dark"} theme"`, "icon-btn")}<a href="#/dashboard" class="avatar" aria-label="Your dashboard">GL</a></div>`;
+  const area = activeArea();
+  const name = nav.find(([path]) => path === area)?.[1] || "Search";
+  const dark = document.documentElement.dataset.theme === "dark";
+  const links = nav.map(([path, label, symbol]) =>
+    `<a href="#/${path}" ${path === area ? 'aria-current="page"' : ""}>${icon(symbol, 18)}${label}</a>`
+  ).join("");
+  document.getElementById("topbar").innerHTML = `<div class="header-inner">
+    <a class="brand" href="#/literature" aria-label="GreekLabs home">${icon("temple", 32)}GreekLabs</a>
+    <div class="top-actions">
+      <a class="global-search" href="#/search" aria-label="Search all content" aria-keyshortcuts="/" title="Search all content (/)">
+        ${icon("search", 18)}<span>Search</span><kbd>/</kbd>
+      </a>
+      ${button(icon(dark ? "sun" : "moon", 20), "theme", `aria-label="Switch to ${dark ? "light" : "dark"} theme"`, "icon-btn")}
+      ${button(icon("menu", 21), "menu", 'aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"', "icon-btn menu-toggle")}
+    </div>
+    <nav id="primary-nav" aria-label="Primary">${links}</nav>
+  </div>`;
   document.title = `${name} · GreekLabs`;
+}
+function toggleMenu(open) {
+  const menu = document.querySelector(".menu-toggle");
+  if (!menu) return;
+  document.getElementById("primary-nav").classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  menu.innerHTML = icon(open ? "close" : "menu", 21);
+}
+function focusSearch() {
+  if (ctx.path[0] !== "search") location.hash = "/search";
+  else document.getElementById("library-search")?.select();
 }
 function render({ shell = false, focus = false } = {}) {
   if (!ctx.c) return;
+  const keepFilters = !focus && document.querySelector('[data-action="filters"][aria-expanded="true"]');
   const active = document.activeElement,
     token = active?.id,
     action = active?.dataset?.action,
@@ -110,6 +134,7 @@ function render({ shell = false, focus = false } = {}) {
     console.error("Rendering failed", error);
     main.innerHTML = `<div class="panel">${empty("This view could not be opened", "Your progress has not been reset. Return to Literature or reload the page.")}${href("Open Literature", "literature", "button")}</div>`;
   }
+  if (keepFilters) showFilters(true);
   if (focus) {
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -160,8 +185,8 @@ function route() {
       vocabulary: "vocabulary",
     }[page];
   if (kind && id && ctx.c?.[kind]?.some((i) => i.id === id)) visit(kind, id);
-  document.getElementById("sidebar").classList.remove("open");
   render({ shell: true, focus: true });
+  if (page === "search") focusSearch();
   const note = document.getElementById("note-" + ctx.params.get("note"));
   if (note && ctx.params.has("note")) {
     note.querySelector("details").open = true;
@@ -190,6 +215,12 @@ function showStorageWarning() {
   el.hidden = !message;
   el.textContent = message;
 }
+function showFilters(open) {
+  const fields = document.getElementById("filter-fields");
+  if (!fields) return;
+  fields.hidden = !open;
+  document.querySelector('[data-action="filters"]').setAttribute("aria-expanded", String(open));
+}
 function setFilter(key, value) {
   if (value || key === "question") ctx.params.set(key, value);
   else ctx.params.delete(key);
@@ -208,7 +239,7 @@ function currentSection() {
 async function copy(text) {
   try {
     await navigator.clipboard.writeText(text);
-    toast("Copied. Ready to paste into your preferred review tool.");
+    toast("Copied to clipboard.");
   } catch {
     const dialog = document.createElement("dialog");
     dialog.className = "panel";
@@ -243,15 +274,13 @@ function download(data) {
 async function action(el) {
   const { action: a, kind, id } = el.dataset;
   switch (a) {
-    case "menu": {
-      const open = document.getElementById("sidebar").classList.toggle("open");
-      el.setAttribute("aria-expanded", open);
-      el.setAttribute(
-        "aria-label",
-        open ? "Close navigation" : "Open navigation",
-      );
+    case "menu":
+      toggleMenu(el.getAttribute("aria-expanded") !== "true");
       return;
-    }
+    case "text-view":
+      setPreference("textView", el.dataset.value);
+      render();
+      return;
     case "theme": {
       const value =
         document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -324,6 +353,15 @@ async function action(el) {
       ctx.reader.vocabReveal = !ctx.reader.vocabReveal;
       render();
       return;
+    case "question-bank": {
+      const bank = document.getElementById("question-bank");
+      bank.focus({ preventScroll: true });
+      bank.scrollIntoView({ block: "start" });
+      return;
+    }
+    case "filters":
+      showFilters(el.getAttribute("aria-expanded") !== "true");
+      return;
     case "reset-filters":
       clearTimeout(searchTimer);
       ctx.params = new URLSearchParams();
@@ -375,7 +413,20 @@ async function action(el) {
     }
   }
 }
+function closeMenuOutside(event) {
+  if (document.querySelector("#primary-nav.open") && !event.target.closest("#primary-nav, .menu-toggle")) {
+    toggleMenu(false);
+  }
+}
+document.addEventListener("focusin", closeMenuOutside);
 document.addEventListener("click", (event) => {
+  closeMenuOutside(event);
+  if (event.target.closest("#primary-nav a")) toggleMenu(false);
+  if (event.target.closest(".global-search") && ctx.path[0] === "search") {
+    event.preventDefault();
+    focusSearch();
+    return;
+  }
   if (event.target.closest(".skip-link")) {
     event.preventDefault();
     main.focus();
@@ -443,11 +494,6 @@ document.addEventListener("change", async (event) => {
   }
 });
 document.addEventListener("submit", (event) => {
-  if (event.target.id === "global-search") {
-    event.preventDefault();
-    const q = new FormData(event.target).get("q");
-    location.hash = "/search?q=" + encodeURIComponent(q);
-  }
   if (event.target.id === "filters") {
     event.preventDefault();
     clearTimeout(searchTimer);
@@ -462,12 +508,11 @@ document.addEventListener("keydown", (event) => {
     !event.metaKey
   ) {
     event.preventDefault();
-    document.querySelector("#global-search input")?.focus();
+    focusSearch();
   }
-  if (event.key === "Escape") {
-    document.getElementById("sidebar").classList.remove("open");
-    const menu = document.querySelector('[data-action="menu"]');
-    menu?.setAttribute("aria-expanded", "false");
+  if (event.key === "Escape" && document.querySelector("#primary-nav.open")) {
+    toggleMenu(false);
+    document.querySelector(".menu-toggle").focus();
   }
 });
 window.addEventListener("hashchange", route);
