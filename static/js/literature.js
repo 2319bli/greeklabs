@@ -13,6 +13,10 @@ export const sectionsFor = (c, id) =>
   c.sections
     .filter((s) => s.text_id === id)
     .sort((a, b) => a.number - b.number);
+const textBadge = (text, sections) =>
+  text.status === "draft"
+    ? `<span class="badge draft">${sections.length ? "Draft content" : "Awaiting content"}</span>`
+    : badge(text.status);
 const done = (sections) =>
   sections.filter((s) => sectionState(s).completed).length;
 function sectionStatus(s) {
@@ -77,10 +81,9 @@ function textCard(c, t) {
     <div class="card-copy">
       <span class="card-author">${esc(t.author)} <span>·</span> ${esc(t.genre)}</span>
       <h2>${esc(t.title)}</h2>
-      <span class="card-meta">${esc(t.scope)}</span>
+      <span class="card-meta">${esc(t.scope)}</span> ${t.status !== "published" ? textBadge(t, sections) : ""}
     </div>
     <div class="card-progress">
-      ${t.status !== "published" ? badge(t.status) : ""}
       ${sections.length ? `<span>${completed} / ${sections.length} sections learned</span>${meter(completed, sections.length)}` : ""}
     </div>
     <span class="card-open">${icon("arrow", 19)}</span>
@@ -97,7 +100,7 @@ export function renderText(c, id) {
       ${illustration(t)}
       <span class="card-author">${esc(t.author)} · ${esc(t.genre)}</span>
       <h1>${esc(t.title)}</h1>
-      <span>${esc(t.scope)}</span> ${t.status !== "published" ? badge(t.status) : ""}
+      <span>${esc(t.scope)}</span> ${t.status !== "published" ? textBadge(t, sections) : ""}
     </div>
     ${t.description ? `<p>${esc(t.description)}</p>` : ""}
     ${sections.length ? `<div class="section-heading">
@@ -184,15 +187,17 @@ export function renderReader(ctx, id, mode = "learn") {
   return `<div class="reader-workspace">
     ${href(`${icon("back", 16)} ${esc(t.author)} · ${esc(t.title)}`, `literature/${t.id}`, "back-link")}
     <div class="page-heading reader-heading">
-      <h1 class="screen-reader">${esc(s.title)} · ${esc(s.reference)}</h1>
-      <div class="section-jump">${jump}${icon("down", 19)}</div>
+      <div class="section-jump" title="Jump to section">
+        <h1>${esc(s.title)} · ${esc(s.reference)} ${icon("down", 19)}</h1>
+        ${jump}
+      </div>
       <div class="control-group">
         ${bookmark("sections", s.id, "Bookmark section")}
         ${button(`${icon("check", 16)} ${p.completed ? "Learned" : "Mark as learned"}`, "complete", `data-kind="sections" data-id="${s.id}" aria-pressed="${Boolean(p.completed)}"`, "button " + (p.completed ? "primary" : ""))}
       </div>
     </div>
     <nav class="mode-tabs" aria-label="Revision modes">${tabs}</nav>
- ${s.status !== "published" ? `<div class="notice sample">${s.status === "sample" ? "Demonstration content · not verified educational material." : "This section is incomplete and awaiting supplied content."}</div>` : ""}
+ ${s.status !== "published" ? `<div class="notice sample">${s.status === "sample" ? "Demonstration content · not verified educational material." : "Draft content · Awaiting human review."}</div>` : ""}
  ${mode === "learn" ? renderLearn(ctx, s) : mode === "revision" ? renderRecall(ctx, s) : mode === "style" ? renderStyle(c, s) : renderEssay(ctx, s)}
  <div class="reader-footer">${index ? href(`${icon("back", 14)} Previous`, `read/${sections[index - 1].id}/${mode}`, "button") : button(`${icon("back", 14)} Previous`, "noop", "disabled")}<span class="muted small">${index + 1} of ${sections.length}</span>${index < sections.length - 1 ? href(`Next section ${icon("arrow", 14)}`, `read/${sections[index + 1].id}/${mode}`, "button") : button(`Next section ${icon("arrow", 14)}`, "noop", "disabled")}</div></div>`;
 }
@@ -244,7 +249,9 @@ function renderLearn(ctx, s) {
   const verses = s.alignment === "line" && s.units.length &&
     s.units.every((u) => u.line_start && u.line_start === u.line_end);
   return `<div class="reader-toolbar"><div class="control-group">${button(`${icon("eye", 14)} ${ui.hideGreek ? "Show" : "Hide"} Greek`, "hide-greek", `aria-pressed="${Boolean(ui.hideGreek)}"`)}${button(`${icon("eye", 14)} ${ui.hideEnglish ? "Show" : "Hide"} English`, "hide-english", `aria-pressed="${Boolean(ui.hideEnglish)}"`)}</div><div class="control-group"><label for="greek-size">Greek size <input type="range" id="greek-size" min="18" max="34" step="1" value="${ctx.greekSize}" aria-label="Greek text size"></label></div></div>
- ${s.alignment_note ? `<div class="notice">${esc(s.alignment_note)}</div>` : ""}${s.source_note ? `<div class="notice">${esc(s.source_note)}</div>` : ""}
+ ${s.alignment_note || s.source_note ? `<details class="source-notes"><summary>Source and translation notes</summary>
+   <div>${[s.alignment_note, s.source_note].filter(Boolean).map(note => `<p>${esc(note)}</p>`).join("")}</div>
+ </details>` : ""}
  ${verses ? parallelVerses(s, ui, englishLabel) : parallelUnits(s, ui, englishLabel)}
  ${glosses(s.units)}<div class="reader-toolbar">${confidence("sections", s.id)}${button(`${icon("copy", 14)} Copy section`, "copy-section", `data-id="${s.id}"`)}</div>`;
 }

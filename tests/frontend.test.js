@@ -181,7 +181,28 @@ test("all supplied and empty views render without fabricated content", () => {
       (s) => typeof s === "string" && !s.includes("[object Object]"),
     ),
   );
-  assert.match(renderText(catalog, "herodotus-8"), /awaiting import/);
+  const hdt8 = catalog.sections.filter((s) => s.text_id === "herodotus-8" && s.number >= 6 && s.number <= 17);
+  assert.deepEqual(hdt8.map((s) => s.number).sort((a, b) => a - b),
+    Array.from({length: 12}, (_, i) => i + 6));
+  const hdt8Page = renderText(catalog, "herodotus-8");
+  assert.match(hdt8Page, /Draft content/);
+  assert.doesNotMatch(hdt8Page, /awaiting import/i);
+  for (const s of hdt8) {
+    assert.ok(hdt8Page.includes("#/read/" + s.id + "/learn"));
+    assert.ok(hdt8Page.includes("#/read/" + s.id + "/style"));
+    assert.ok(hdt8Page.includes("#/read/" + s.id + "/essay"));
+    const reader = renderReader(ctx, s.id, "learn");
+    for (const unit of s.units) {
+      assert.ok(reader.includes(esc(unit.greek)) && reader.includes(esc(unit.translation)));
+    }
+  }
+  // Explicit empty-text fixture: do not depend on a live text remaining empty.
+  const emptyHdt8 = {...catalog,
+    sections: catalog.sections.filter((s) => s.text_id !== "herodotus-8"),
+    annotations: catalog.annotations.filter((a) => a.text_id !== "herodotus-8"),
+    questions: catalog.questions.filter((q) => q.text_id !== "herodotus-8"),
+  };
+  assert.match(renderText(emptyHdt8, "herodotus-8"), /awaiting import/);
   assert.match(
     renderExercise(ctx, "unseen", "demo-unseen-001"),
     /not verified educational material/,
@@ -458,4 +479,59 @@ test('line bookmarks make their parent section searchable, and legacy starts are
   assert.equal(filterItems(catalog, catalog.sections, new URLSearchParams('bookmarked=1'), 'sections')[0].id, 'electra-1');
   store.setEntry('sections', 'herodotus-207', {started:true});
   assert.ok(!filterItems(catalog, catalog.sections, new URLSearchParams('status=new'), 'sections').some(s=>s.id==='herodotus-207'));
+});
+
+test("literature grid and list preserve text links, statuses and saved progress", () => {
+  globalThis.localStorage = storage();
+  store.setPreference("theme", "dark");
+  store.visit("sections", "electra-1");
+  store.setEntry("sections", "electra-1", {completed: true});
+  for (const view of ["grid", "list"]) {
+    store.setPreference("textView", view);
+    const html = renderLiterature(catalog);
+    assert.match(html, new RegExp(`data-value="${view}" aria-pressed="true"`));
+    assert.equal(html.includes("list-view"), view === "list");
+    for (const t of catalog.texts) {
+      assert.equal(html.split(`href="#/literature/${t.id}"`).length, 2);
+    }
+    assert.ok(html.includes(`1 of ${catalog.sections.length} sections learned`));
+    assert.ok(html.includes('#/read/electra-1/learn'));
+    assert.match(html, /Draft content/);
+    assert.equal(store.preference("theme"), "dark");
+  }
+});
+
+test("reader hides either column and keeps navigation and source notes accessible", () => {
+  globalThis.localStorage = storage();
+  for (const id of ["electra-1", "herodotus-207", "herodotus-8-6"]) {
+    const ctx = context();
+    const s = catalog.sections.find(item => item.id === id);
+    const learn = () => renderReader(ctx, id, "learn");
+    ctx.reader.hideGreek = true;
+    const english = learn();
+    assert.match(english, /class="parallel single"/);
+    assert.ok(english.includes(esc(s.units[0].translation)));
+    assert.doesNotMatch(english, /class="greek"/);
+    ctx.reader.hideGreek = false;
+    ctx.reader.hideEnglish = true;
+    const greek = learn();
+    assert.match(greek, /class="greek"/);
+    assert.doesNotMatch(greek, /class="english"/);
+    ctx.reader.hideGreek = true;
+    assert.match(learn(), /Greek and English are hidden/);
+    if (s.source_note) assert.ok(learn().includes(esc(s.source_note)));
+    const style = renderReader(ctx, id, "style");
+    assert.match(style, /id="section-jump" data-mode="style"/);
+    assert.equal(style.match(/aria-current="page"/g).length, 1);
+  }
+});
+
+test("practice filters disclose active counts, excluding page and search terms", () => {
+  const ctx = context(catalog, "q=a&difficulty=advanced&status=new&page=1");
+  for (const html of [renderSearch(ctx), renderLibrary(ctx, "unseen"), renderLibrary(ctx, "compositions")]) {
+    assert.ok(html.includes('aria-controls="filter-fields"'));
+    assert.ok(html.includes('id="filter-fields" hidden'));
+    assert.ok(html.includes('Filters (2)'));
+    assert.ok(html.includes('value="advanced" selected'));
+  }
 });

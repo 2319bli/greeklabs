@@ -48,7 +48,7 @@ export const icon = (name, size = 20) => {
     .join("")}</svg>`;
 };
 export const badge = (status) =>
-  `<span class="badge ${esc(status)}">${esc({ published: "Available", draft: "Awaiting content", sample: "Demo · unverified" }[status] || status)}</span>`;
+  `<span class="badge ${esc(status)}">${esc({ published: "Available", draft: "Draft", sample: "Demo · unverified" }[status] || status)}</span>`;
 export const empty = (title, message, symbol = "book") =>
   `<div class="empty-state"><span class="empty-icon">${icon(symbol, 28)}</span><h3>${esc(title)}</h3><p>${esc(message)}</p></div>`;
 export const button = (label, action, attrs = "", cls = "button") =>

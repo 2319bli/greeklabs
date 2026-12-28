@@ -421,8 +421,8 @@ function closeMenuOutside(event) {
 document.addEventListener("focusin", closeMenuOutside);
 document.addEventListener("click", (event) => {
   closeMenuOutside(event);
-  if (event.target.closest("#primary-nav a")) toggleMenu(false);
-  if (event.target.closest(".global-search") && ctx.path[0] === "search") {
+  if (event.target.closest("#primary-nav.open a")) toggleMenu(false);
+  if (event.target.closest(".global-search") && ctx.path[0] === "search" && !event.metaKey && !event.ctrlKey) {
     event.preventDefault();
     focusSearch();
     return;
@@ -513,6 +513,9 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && document.querySelector("#primary-nav.open")) {
     toggleMenu(false);
     document.querySelector(".menu-toggle").focus();
+  } else if (event.key === "Escape" && event.target.closest("#filter-fields")) {
+    showFilters(false);
+    document.querySelector('[data-action="filters"]').focus();
   }
 });
 window.addEventListener("hashchange", route);

@@ -100,7 +100,7 @@ export function renderDashboard(ctx) {
    )
    .join(
      "",
-   )}</div><p class="small muted">Totals exclude demo exercises and topics.</p>
+   )}</div><p class="small muted">Practice and grammar totals include published entries only.</p>
  <div class="dashboard-columns"><div><section class="panel"><div class="section-heading" style="margin-top:0"><h2>Literature progress</h2>${href("Explore all", "literature", "text-link")}</div>${c.texts
    .map((t) => {
      const secs = sectionsFor(c, t.id),
