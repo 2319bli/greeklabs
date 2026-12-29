@@ -14,6 +14,7 @@ import {
   renderLanguage,
   renderGrammar,
   renderVocabulary,
+  vocabularyDeck,
   renderExercise,
   renderSearch,
   filterItems,
@@ -533,5 +534,122 @@ test("practice filters disclose active counts, excluding page and search terms",
     assert.ok(html.includes('id="filter-fields" hidden'));
     assert.ok(html.includes('Filters (2)'));
     assert.ok(html.includes('value="advanced" selected'));
+  }
+});
+
+test("language defaults to course material and keeps old demo links available", () => {
+  globalThis.localStorage = storage();
+  const ctx = context();
+  const home = renderLanguage(ctx);
+  const lessons = catalog.grammar.filter(g => g.status !== "sample");
+  assert.equal((home.match(/class="lesson-row"/g) || []).length, lessons.length);
+  assert.doesNotMatch(home, /grammar\/demo-/);
+  assert.match(renderLanguage(context(catalog, "content=sample")), /grammar\/demo-participles/);
+  for (const g of lessons) {
+    const page = renderGrammar(ctx,g.id);
+    assert.ok(page.includes(esc(g.title)));
+    if (g.table) assert.ok(page.includes(`<caption>${esc(g.table.caption)}</caption>`));
+    for (const e of g.exercises) assert.ok(page.includes(`data-field="exercise_${e.id}"`));
+  }
+  const g = lessons.find(t => t.lesson === 2);
+  store.visit("grammar", g.id);
+  assert.match(renderLanguage(ctx), /Continue · 02/);
+  store.setEntry("grammar",g.id,{["exercise_"+g.exercises[0].id]:"</textarea> ὁ φίλος",completed:true});
+  const revised = {...g, exercises:g.exercises.slice().reverse(),table:{...g.table,caption:"<tag>"}};
+  const page = renderGrammar(context({...catalog,grammar:[revised]}),g.id);
+  assert.ok(page.includes(`data-field="exercise_${g.exercises[0].id}" rows="2" placeholder="Your answer">&lt;/textarea&gt; ὁ φίλος`));
+  assert.match(page, /<caption>&lt;tag&gt;<\/caption>/);
+  assert.match(renderLanguage(ctx), /1 \/ \d+ studied/);
+});
+
+test("flashcards hide the answer in either direction and link to real reading anchors", () => {
+  globalThis.localStorage = storage();
+  const ctx = context(catalog,"deck=Core+Greek");
+  const cards = vocabularyDeck(catalog,ctx.params);
+  assert.equal(cards.length,120);
+  assert.equal((renderVocabulary(ctx).match(/class="word-row"/g)||[]).length,20);
+  const first = cards[0];
+  assert.doesNotMatch(renderVocabulary(ctx,first.id), /word-answer/);
+  assert.ok(!renderVocabulary(ctx,first.id).includes(esc(first.english)));
+  ctx.params.set("reverse","1");
+  assert.ok(!renderVocabulary(ctx,first.id).includes(esc(first.greek)));
+  ctx.reader.vocabReveal = true;
+  assert.ok(renderVocabulary(ctx,first.id).includes(esc(first.greek)));
+  ctx.params.set("q","ανηρ");
+  assert.ok(vocabularyDeck(catalog,ctx.params).includes(first));
+  const readings = new Map();
+  for (const v of catalog.vocabulary.filter(w=>w.section_id)) {
+    if (!readings.has(v.section_id)) readings.set(v.section_id,renderReader(context(),v.section_id,"learn"));
+    const html = readings.get(v.section_id);
+    assert.ok(html.includes(`id="line-${v.unit_id}"`),v.id);
+    assert.ok(html.includes("vocabulary?section="+v.section_id));
+  }
+  const v = catalog.vocabulary.find(w=>w.section_id);
+  ctx.params = new URLSearchParams("section="+v.section_id);
+  assert.ok(renderVocabulary(ctx,v.id).includes(`read/${v.section_id}/learn?line=${v.unit_id}`));
+});
+
+test("shuffle order survives progress changes and filtered practice keeps next available", () => {
+  globalThis.localStorage = storage();
+  const ctx = context(catalog,"status=new&shuffle=267&deck=Core+Greek");
+  const order = vocabularyDeck(catalog,ctx.params);
+  assert.notEqual(order[0].id, catalog.vocabulary.find(v=>v.deck==="Core Greek").id);
+  store.visit("vocabulary",order[0].id);
+  store.setEntry("vocabulary",order[0].id,{confidence:"difficult",completed:true});
+  assert.deepEqual(vocabularyDeck(catalog,ctx.params,order[0].id),order);
+  assert.deepEqual(vocabularyDeck(catalog,ctx.params),order.slice(1));
+  assert.deepEqual(vocabularyDeck(catalog,new URLSearchParams("confidence=difficult")),[order[0]]);
+  for (const kind of ["unseen","compositions"]) {
+    const items = catalog[kind].filter(i=>i.status!=="sample");
+    assert.doesNotMatch(renderLibrary(context(),kind),/Demo · unverified/);
+    for (const item of items) {
+      const html = renderExercise(context(),kind,item.id);
+      assert.ok(html.includes(esc(item.translation || item.model_greek)));
+      assert.ok(html.includes("Awaiting human review"));
+    }
+    store.visit(kind,items[0].id);
+    assert.ok(renderExercise(context(catalog,"status=new"),kind,items[0].id).includes(items[1].id+"?status=new"));
+  }
+  assert.match(renderLibrary(context(catalog,"format=continuous"),"compositions"),/4 exercises/);
+});
+
+test("dashboard totals include coursework but exclude demos", () => {
+  globalThis.localStorage = storage();
+  for (const kind of ["grammar","vocabulary","unseen","compositions"]) {
+    for (const demo of [true,false]) {
+      const item = catalog[kind].find(i=>(i.status==="sample")===demo);
+      store.setEntry(kind,item.id,{completed:true});
+    }
+  }
+  const dashboard = renderDashboard(context());
+  assert.equal((dashboard.match(/<span class="value">1<\/span>/g)||[]).length,4);
+  assert.match(dashboard,/Vocabulary cards learned/);
+});
+
+test("polytonic input composes Greek, edits selections and preserves unrelated text", async () => {
+  const {greekEdit} = await import("../static/js/greekKeyboard.js");
+  const append = (text,code) => {
+    const edit = greekEdit(text,text.length,text.length,code);
+    return text.slice(0,edit.start) + edit.value;
+  };
+  assert.equal(["α","\u0345","\u0342","\u0313"].reduce(append,""),"ᾆ");
+  assert.equal(append("ᾆ","\u0314"),"ᾇ");
+  assert.equal(append("ἄ","\u0301"),"ἀ");
+  assert.equal(append("λόγος","erase"),"λόγο");
+  assert.equal(append("ὁ α\u0313\u0301","erase"),"ὁ ");
+  assert.equal(append("ι","\u0308"),"ϊ");
+  assert.equal(greekEdit("ο",1,1,"\u0345"),null);
+  assert.equal(greekEdit("English",7,7,"\u0313"),null);
+  assert.deepEqual(greekEdit("λ...ω",1,4,"υ",true),{start:1,end:4,value:"Υ"});
+  assert.match(renderExercise(context(),"compositions","gl-compositions-001"),/Greek keyboard/);
+  assert.doesNotMatch(renderExercise(context(),"unseen","gl-unseen-001"),/Greek keyboard/);
+});
+
+test("padded lesson and library numbers match a single entry", () => {
+  globalThis.localStorage = storage();
+  for (const kind of ["unseen","compositions","grammar"]) {
+    const matches = filterItems(catalog,catalog[kind],new URLSearchParams("q=02"),kind);
+    assert.equal(matches.length,1);
+    assert.equal(matches[0].lesson ?? matches[0].number,2);
   }
 });

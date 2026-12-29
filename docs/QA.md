@@ -1,4 +1,13 @@
-# Quality assurance — 27 October 2026
+# Quality assurance
+
+## Language course · 29 December 2026
+
+- 25 Django tests and 26 frontend tests passed. The import suite adds 200 exercises per library to a copy of the catalogue. It checks vocabulary references, duplicate lesson numbers, table shape and collisions with existing IDs.
+- Compared the installed catalogue with the previous release. The four set texts, 55 sections, 360 style annotations, 155 questions and existing grammar records were unchanged. All set-text flashcard links were checked against rendered reading anchors.
+- Tested the exported site in the in-app browser at 1280, 375 and 360 CSS pixels. Checks included light and dark layouts, lesson practice, keyboard and pointer flashcard controls, direction switching, shuffle, progress persistence across reload, filtering continuous prose, opening the Odyssey verse from a card and using the on-screen Greek keyboard.
+- The new material is draft content for self-assessment. Automated checks verify structure and behaviour. An academic review remains outstanding.
+
+## Original refurbishment · 27 October 2026
 
 ## Environment and results
 

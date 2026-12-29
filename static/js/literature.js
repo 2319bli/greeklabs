@@ -253,6 +253,7 @@ function renderLearn(ctx, s) {
    <div>${[s.alignment_note, s.source_note].filter(Boolean).map(note => `<p>${esc(note)}</p>`).join("")}</div>
  </details>` : ""}
  ${verses ? parallelVerses(s, ui, englishLabel) : parallelUnits(s, ui, englishLabel)}
+ ${ctx.c.vocabulary.some(v=>v.section_id===s.id) ? href(`${icon("book",15)} Study vocabulary for this section`, `vocabulary?section=${s.id}`,"button section-vocab") : ""}
  ${glosses(s.units)}<div class="reader-toolbar">${confidence("sections", s.id)}${button(`${icon("copy", 14)} Copy section`, "copy-section", `data-id="${s.id}"`)}</div>`;
 }
 export function recallPrompts(ctx, s) {

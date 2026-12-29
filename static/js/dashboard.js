@@ -80,11 +80,11 @@ export function renderDashboard(ctx) {
   const attempted = (kind) =>
     c[kind].filter(
       (i) =>
-        i.status === "published" &&
+        i.status !== "sample" &&
         (getEntry(kind, i.id).attempted || getEntry(kind, i.id).completed),
     ).length;
   const grammar = c.grammar.filter(
-    (i) => i.status === "published" && getEntry("grammar", i.id).completed,
+    (i) => i.status !== "sample" && getEntry("grammar", i.id).completed,
   ).length;
   const legacy = all.filter((e) => e.legacy).length;
   return `<div class="page-heading"><div><h1>Dashboard</h1></div><span class="tag">${icon("check", 14)} Saved on this device</span></div>
@@ -93,6 +93,8 @@ export function renderDashboard(ctx) {
    [attempted("unseen"), "Unseen passages attempted", "unseen"],
    [attempted("compositions"), "Compositions attempted", "composition"],
    [grammar, "Grammar topics studied", "language"],
+   [c.vocabulary.filter(i => i.status !== "sample" && getEntry("vocabulary",i.id).completed).length,
+     "Vocabulary cards learned", "vocabulary"],
  ]
    .map(
      ([v, l, path]) =>
@@ -100,7 +102,7 @@ export function renderDashboard(ctx) {
    )
    .join(
      "",
-   )}</div><p class="small muted">Practice and grammar totals include published entries only.</p>
+   )}</div><p class="small muted">Totals include drafts and exclude demonstrations.</p>
  <div class="dashboard-columns"><div><section class="panel"><div class="section-heading" style="margin-top:0"><h2>Literature progress</h2>${href("Explore all", "literature", "text-link")}</div>${c.texts
    .map((t) => {
      const secs = sectionsFor(c, t.id),

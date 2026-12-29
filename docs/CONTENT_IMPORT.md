@@ -2,7 +2,7 @@
 
 GreekLabs reads `data/content/catalog.json`. All learning material is plain UTF-8 JSON, independent of templates and frontend code. No HTML, executable JavaScript, Markdown rendering or AI service is used for content. Paragraph breaks are newline characters in strings. Polytonic Greek is preserved as supplied; accent-insensitive search normalises a search copy only.
 
-Use `docs/examples/content-bundle.json` as a structural template. It contains **bracketed placeholders, not teaching material** and is not installed in the app. It intentionally uses `draft` status. Replace placeholders and validate all educational content separately before publishing. Example exercise numbers 101 avoid the installed demo numbers 1 and 2; assign real numbers deliberately.
+Use `docs/examples/content-bundle.json` as a structural template. It contains **bracketed placeholders, not teaching material** and is not installed in the app. It intentionally uses `draft` status. Replace placeholders and validate all educational content separately before publishing. The example uses number 101. Choose an unused number in each exercise library before import.
 
 ## Safe workflow
 
@@ -29,7 +29,7 @@ Reload the browser after an import. There is no frontend rebuild. To restore a c
 
 - `id`: required, immutable, lowercase letters/digits/hyphens/underscores; starts with a letter or digit. Unique **within its collection**. Do not reuse an ID for unrelated material, because progress belongs to that ID.
 - `title`: required for all records except annotations.
-- `status`: required: `published`, `draft`, or `sample`. Published means content supplied for normal use; the application does not verify scholarship. Drafts are visible with an incomplete label. Samples have an unverified demo label and are excluded from language/practice study totals.
+- `status`: required: `published`, `draft`, or `sample`. Published means content supplied for normal use; the application does not verify scholarship. Drafts are visibly labelled and count towards study totals. Samples are marked as unverified demonstrations, excluded from totals and hidden by default when other material exists. Select Demonstrations in the content filter to view them.
 - `difficulty`: `foundation`, `developing`, `advanced`. Required on unseen and composition exercises, optional elsewhere.
 - `topic_ids`: optional list of IDs from the `grammar` collection.
 - All prose fields are strings. Lists must be arrays. References must resolve in the merged catalogue, so related records can arrive in the same bundle.
@@ -42,8 +42,8 @@ Reload the browser after an import. There is no frontend rebuild. To restore a c
 | --- | --- | --- |
 | `texts` | `author`, `genre`, `scope` | `description`; existing IDs are `electra`, `herodotus` (Book 7), `odyssey-22`, `herodotus-8`. Set a new text's status to published when its material is ready. |
 | `sections` | `text_id`, positive integer `number`, `reference`, `alignment`, `units` | `greek`, `translation`, `translation_type` (`literal`, `supplied`, `literary`), `source`, `topic_ids`, `alignment_note`, `source_note`, paired `line_start` and `line_end`, optional `lines`. Number unique within a text. |
-| `grammar` | `category` | `summary`, `explanation`, `examples`, `exercises`, `related_ids`, `topic_ids`, `difficulty`. Related IDs refer to other grammar topics. |
-| `vocabulary` | `greek`, `english` | `notes`, `topic_ids`. Used by the searchable reveal-and-review flashcards. |
+| `grammar` | `category` | `lesson`, `summary`, `explanation`, `table`, `pitfall`, `examples`, `exercises`, `related_ids`, `topic_ids`, `difficulty`. Related IDs refer to other grammar topics. |
+| `vocabulary` | `greek`, `english` | `deck`, `category`, `notes`, `topic_ids`, `reference`, `text_id`, `section_id`, `unit_id`. Each entry represents one flashcard. |
 | `unseen` | positive integer `number`, `author`, `genre`, `difficulty`, `origin`, `source` | `greek`, `translation`, `topic_ids`, `glosses`, `hints`. Number unique within unseen. Origin is `original` (ancient source), `adapted`, or `composed` (new Greek). |
 | `compositions` | positive integer `number`, `format`, `difficulty` | `english`, `model_greek`, `topic_ids`, `vocabulary`, `hints`, `alternatives`, `notes`. Format is `sentences` or `continuous`. Number unique within compositions. |
 | `annotations` | `text_id`, `section_id`, `reference`, `quote`, `technique`, `effect`, `context` | Optional `unit_id` must belong to that section; `title` optional. Context holds thematic/character/dramatic relevance. |
@@ -112,6 +112,33 @@ The second command checks the patch. Review it before adding `--apply`. The adap
 - `exercises`: objects with stable `id`, `prompt`, and `answer` strings. Exercise IDs must be unique within the topic. Draft answers use these IDs, so reordering does not move a user's answer to a different question.
 - `glosses` (unseen/units) and `vocabulary` (composition): objects with `greek` and `english` strings.
 - `hints`, `alternatives`, `points`, `quotations`, `section_ids`, `related_ids`, `topic_ids`: arrays of strings.
+
+### Language course and vocabulary
+
+Start new records at `draft` while they await review. To revise the existing material, export the relevant full objects from `data/content/catalog.json`, edit them and use the replacement workflow above. A replacement supplies the whole record. Keep the original lesson, card, exercise and task IDs when correcting the same material. Give unrelated work fresh IDs to avoid attaching old answers to new questions.
+
+- Grammar uses an optional unique positive integer `lesson` for course order. Unnumbered topics follow the course. The `category` field groups the index. Use `related_ids` to link lessons. `pitfall` adds a short highlighted note.
+- An optional `table` holds a caption, at least two headings, and one or more rows. Every cell is a non-empty plain string. The first cell is the row heading. Every row must have the same number of cells as the header.
+- Use `deck` for a card collection and `category` for a theme. `greek` and `english` supply the card faces. `notes` can include a lemma, parsing or a usage note. Use `reference` for a readable label. For a link to the reader, supply `text_id`, `section_id` and `unit_id` together. The unit must belong to that section and the section to that text. Use the installed IDs even if your source file divides a work differently.
+- Set `topic_ids` on cards, unseens and compositions to make them appear under related practice. For example, `["gl-grammar-participles"]` targets lesson 11. Use `origin: "composed"` for new Greek. Use the original author only when there is an actual ancient source. Existing exercises occupy numbers 1–12 per library and demos use 9001–9002. Check the current catalogue before allocating new numbers.
+
+This optional field can be added to a grammar record.
+
+```json
+{
+  "table": {
+    "caption": "Present active of λύω",
+    "headings": ["Person", "Indicative", "Subjunctive"],
+    "rows": [["First plural", "λύομεν", "λύωμεν"]]
+  }
+}
+```
+
+#### Origin and review
+
+The 28 numbered lessons follow the supplied syllabus. The new explanations, practice, 120 core cards and model answers are drafts. The six existing Herodotus topics retain their original records. Spot checks used [Goodell on participles](https://dcc.dickinson.edu/grammar/goodell/participles), [Goodell on the infinitive](https://dcc.dickinson.edu/grammar/goodell/infinitive) and the [LSJ entry for ῥιγόω](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n92403/). No human academic review is implied.
+
+The Odyssey cards retain supplied vocabulary IDs, forms, contextual meanings and morphology. Matching used the verse number and a whole-word comparison ignoring case, accents and breathings. 475 of 532 entries matched. The other 57 remain in the authoring source for review. The 89 Herodotus cards use glosses in the installed Book 8 reading units. Counts represent cards, so a form may appear in more than one context.
 
 ## Prompt to give the separate content workflow
 

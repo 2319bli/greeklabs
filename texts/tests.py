@@ -204,23 +204,57 @@ class CatalogueTests(SimpleTestCase):
         errors='\n'.join(validate(c));self.assertIn('greek',errors);self.assertIn('translation',errors)
 
     def test_merge_does_not_overwrite_unrelated_content(self):
-        patch={'schema_version':1,'unseen':[dict(self.catalog['unseen'][0],id='new-unseen',number=3)]}
+        count=len(self.catalog['unseen'])
+        next_number=max(i['number'] for i in self.catalog['unseen'])+1
+        patch={'schema_version':1,'unseen':[dict(self.catalog['unseen'][0],id='new-unseen',number=next_number)]}
         merged=merge_catalog(self.catalog,patch)
         self.assertEqual(merged['sections'],self.catalog['sections'])
-        self.assertEqual(merged['unseen'][:2],self.catalog['unseen'])
-        self.assertEqual(len(merged['unseen']),3)
-        self.assertEqual(len(self.catalog['unseen']),2)
+        self.assertEqual(merged['unseen'][:-1],self.catalog['unseen'])
+        self.assertEqual(len(merged['unseen']),count+1)
+        self.assertEqual(len(self.catalog['unseen']),count)
         with self.assertRaises(ContentError):merge_catalog(self.catalog,{'schema_version':1,'unseen':[self.catalog['unseen'][0]]})
         with self.assertRaises(ContentError):merge_catalog(self.catalog,{'schema_version':1,'unseen':[patch['unseen'][0]]*2})
 
     def test_400_exercises_validate_without_frontend_changes(self):
         patch={'schema_version':1,'unseen':[],'compositions':[]}
         for group in ('unseen','compositions'):
-            for n in range(3,203):patch[group].append(dict(self.catalog[group][0],id=f'fixture-{group}-{n}',number=n))
+            start=max(i['number'] for i in self.catalog[group])+1
+            for n in range(start,start+200):patch[group].append(dict(self.catalog[group][0],id=f'fixture-{group}-{n}',number=n))
         merged=merge_catalog(self.catalog,patch)
         self.assertEqual(validate(merged),[])
-        self.assertEqual(len(merged['unseen']),202)
-        self.assertEqual(len(merged['compositions']),202)
+        for group in patch.keys()-{'schema_version'}:
+            self.assertEqual(len(merged[group]),len(self.catalog[group])+200)
+
+    def test_language_import_checks_lessons_tables_and_card_links(self):
+        first,second=[g for g in self.catalog['grammar'] if 'table' in g][:2]
+        word=next(v for v in self.catalog['vocabulary'] if 'unit_id' in v)
+        for group,record,message in [
+            ('grammar',dict(second,lesson=first['lesson']),'duplicate lesson'),
+            ('grammar',dict(first,table=None),'must be an object'),
+            ('grammar',dict(first,table=dict(first['table'],rows=[['missing cells']])),'per column'),
+            ('grammar',dict(first,table=dict(first['table'],headings=['',[]])),'column headings'),
+            ('vocabulary',dict(word,unit_id='missing'),'unknown reading unit'),
+            ('vocabulary',dict(word,text_id='missing'),'wrong text'),
+        ]:
+            with self.subTest(message=message), self.assertRaisesRegex(ContentError,message):
+                merge_catalog(self.catalog,{'schema_version':1,group:[record]},replace=True)
+
+    def test_draft_course_coverage(self):
+        lessons=[g for g in self.catalog['grammar'] if 'lesson' in g]
+        self.assertTrue(set(range(1,29)).issubset({g['lesson'] for g in lessons}))
+        for g in lessons:
+            self.assertTrue(g['explanation'] and g['examples'] and g['exercises'],g['id'])
+        for group in ('unseen','compositions'):
+            entries=[i for i in self.catalog[group] if i['id'].startswith('gl-')]
+            self.assertGreaterEqual(len(entries),12)
+            for item in entries:
+                self.assertTrue(item['topic_ids'] and item['hints'] and item['notes'])
+                if group=='unseen':
+                    self.assertEqual(item['origin'],'composed')
+                    self.assertTrue(item['greek'] and item['translation'])
+                else:
+                    self.assertTrue(item['english'] and item['model_greek'] and item['alternatives'])
+        self.assertEqual({i['format'] for i in entries},{'sentences','continuous'})
 
     def test_import_is_dry_run_and_apply_is_backed_up(self):
         with tempfile.TemporaryDirectory() as temp:

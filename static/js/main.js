@@ -1,3 +1,4 @@
+import { typeGreek } from "./greekKeyboard.js";
 import { reviewSource } from "./commentary.js";
 import { esc, icon, empty, button, href } from "./ui.js";
 import {
@@ -24,6 +25,7 @@ import {
   renderLanguage,
   renderGrammar,
   renderVocabulary,
+  vocabularyDeck,
   renderSearch,
 } from "./libraries.js";
 import { renderDashboard } from "./dashboard.js";
@@ -56,7 +58,8 @@ function activeArea() {
 }
 function updateShell() {
   const area = activeArea();
-  const name = nav.find(([path]) => path === area)?.[1] || "Search";
+  const name = ctx.path[0] === "vocabulary" ? "Vocabulary"
+    : nav.find(([path]) => path === area)?.[1] || "Search";
   const dark = document.documentElement.dataset.theme === "dark";
   const links = nav.map(([path, label, symbol]) =>
     `<a href="#/${path}" ${path === area ? 'aria-current="page"' : ""}>${icon(symbol, 18)}${label}</a>`
@@ -88,6 +91,8 @@ function focusSearch() {
 }
 function render({ shell = false, focus = false } = {}) {
   if (!ctx.c) return;
+  const retainDetails = !focus && ["grammar", "unseen", "composition"].includes(ctx.path[0]);
+  const expanded = retainDetails ? [...main.querySelectorAll("details")].map(d => d.open) : [];
   const keepFilters = !focus && document.querySelector('[data-action="filters"][aria-expanded="true"]');
   const active = document.activeElement,
     token = active?.id,
@@ -134,6 +139,7 @@ function render({ shell = false, focus = false } = {}) {
     console.error("Rendering failed", error);
     main.innerHTML = `<div class="panel">${empty("This view could not be opened", "Your progress has not been reset. Return to Literature or reload the page.")}${href("Open Literature", "literature", "button")}</div>`;
   }
+  if (expanded.length) main.querySelectorAll("details").forEach((d, i) => { d.open = !!expanded[i]; });
   if (keepFilters) showFilters(true);
   if (focus) {
     main.focus({ preventScroll: true });
@@ -164,7 +170,7 @@ function route() {
   ctx.path = path.split("/").filter(Boolean);
   if (!ctx.path.length) ctx.path = ["literature"];
   const routeKey = ctx.path.join("/");
-  if (routeKey !== previousRoute) {
+  if (routeKey !== previousRoute || ctx.path[0] === "vocabulary") {
     ctx.reader = {
       scope: "section",
       cursor: 0,
@@ -274,6 +280,9 @@ function download(data) {
 async function action(el) {
   const { action: a, kind, id } = el.dataset;
   switch (a) {
+    case "type-greek":
+      typeGreek(el);
+      return;
     case "menu":
       toggleMenu(el.getAttribute("aria-expanded") !== "true");
       return;
@@ -309,8 +318,10 @@ async function action(el) {
             ? "Section marked as learned."
             : kind === "grammar"
               ? "Topic marked as studied."
-              : "Practice marked complete."
-          : "Completion removed; your notes are retained.",
+              : kind === "vocabulary"
+                ? "Card marked as learned."
+                : "Practice marked complete."
+          : "Completion removed. Your notes are saved.",
       );
       render();
       return;
@@ -349,6 +360,15 @@ async function action(el) {
       ctx.reader.revealed = false;
       render();
       return;
+    case "shuffle-cards": {
+      const params = new URLSearchParams(ctx.params);
+      if (params.has("shuffle")) params.delete("shuffle");
+      else params.set("shuffle", String(Math.floor(Math.random() * 4294967295) + 1));
+      const [first] = vocabularyDeck(ctx.c, params);
+      if (!first) params.delete("shuffle");
+      location.hash = "/vocabulary" + (first ? "/" + first.id : "") + (params.size ? "?" + params : "");
+      return;
+    }
     case "reveal-vocabulary":
       ctx.reader.vocabReveal = !ctx.reader.vocabReveal;
       render();
@@ -407,7 +427,7 @@ async function action(el) {
     case "copy-exercise": {
       const item = ctx.c[kind].find((i) => i.id === id);
       await copy(
-        `${item.title}\n${item.status === "sample" ? "DEMONSTRATION — NOT VERIFIED\n" : ""}${item.source || ""}\n\nPrompt:\n${item.greek || item.english || "[Awaiting import]"}\n\nMy answer:\n${getEntry(kind, id).draft || ""}\n\nModel:\n${item.translation || item.model_greek || "[Awaiting import]"}`,
+        `${item.title}\n${item.status === "sample" ? "DEMONSTRATION — NOT VERIFIED\n" : item.status === "draft" ? "Draft awaiting human review\n" : ""}${item.source || ""}\n\nPrompt:\n${item.greek || item.english || "[Awaiting import]"}\n\nMy answer:\n${getEntry(kind, id).draft || ""}\n\nModel:\n${item.translation || item.model_greek || "[Awaiting import]"}`,
       );
       return;
     }
@@ -445,7 +465,13 @@ document.addEventListener("input", (event) => {
       ["unseen", "compositions", "questions"].includes(el.dataset.draftKind)
     )
       patch.attempted = true;
+    if (el.dataset.draftKind === "grammar" && el.value.trim()) patch.started = true;
     setEntry(el.dataset.draftKind, el.dataset.draftId, patch);
+    if (patch.attempted && main.querySelector("[data-attempt-status]")) {
+      const item = getEntry(el.dataset.draftKind,el.dataset.draftId);
+      main.querySelector("[data-attempt-status]").textContent = item.completed ? "Completed" : "Attempt recorded";
+      main.querySelector('[data-action="attempt"]').textContent = "Attempt recorded ✓";
+    }
   }
   if (el.id === "greek-size") {
     ctx.greekSize = Number(el.value);
@@ -501,6 +527,19 @@ document.addEventListener("submit", (event) => {
   }
 });
 document.addEventListener("keydown", (event) => {
+  if (ctx.path[0] === "vocabulary" && ctx.path[1] && !event.repeat &&
+      !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey &&
+      !event.target.closest("input, textarea, select, [contenteditable]")) {
+    const key = event.key;
+    const flip = key === " " && !event.target.closest('a, button:not([data-action="reveal-vocabulary"])');
+    const selector = flip ? '[data-action="reveal-vocabulary"]'
+      : key === "ArrowRight" ? ".card-next" : key === "ArrowLeft" ? ".card-prev" : null;
+    if (selector) {
+      event.preventDefault();
+      main.querySelector(selector)?.click();
+      return;
+    }
+  }
   if (
     event.key === "/" &&
     !["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName) &&

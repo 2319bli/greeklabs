@@ -113,6 +113,27 @@ def validate(c):
                 if lines and type(item.get('line_start')) is int and isinstance(lines[0],dict) and isinstance(lines[-1],dict):
                     if lines[0].get('number')!=item['line_start'] or lines[-1].get('number')!=item['line_end']: err(path+'.lines','numbers must match the section range')
             if group=='grammar':
+                positive(item,'lesson',path)
+                string(item,'pitfall',path)
+                if 'table' in item:
+                    table=item['table']
+                    tp=path+'.table'
+                    if not isinstance(table,dict):
+                        err(tp,'must be an object')
+                    else:
+                        string(table,'caption',tp,True)
+                        headings=table.get('headings')
+                        rows=table.get('rows')
+                        def filled(cells):
+                            return isinstance(cells,list) and all(isinstance(v,str) and v.strip() for v in cells)
+                        if not filled(headings) or len(headings)<2:
+                            err(tp+'.headings','provide at least two non-empty column headings')
+                        elif not isinstance(rows,list) or not rows:
+                            err(tp+'.rows','provide at least one row')
+                        else:
+                            for n,row in enumerate(rows):
+                                if not filled(row) or len(row)!=len(headings):
+                                    err(f'{tp}.rows[{n}]','provide one non-empty string per column')
                 string(item,'category',path,True);string(item,'explanation',path,item.get('status')=='published')
                 validate_pairs(item,'examples',('greek','english'),path,err)
                 validate_pairs(item,'exercises',('id','prompt','answer'),path,err)
@@ -122,6 +143,9 @@ def validate(c):
                     if not isinstance(eid,str) or not IDENTIFIER.fullmatch(eid) or eid in exercise_ids: err(path+'.exercises','invalid or duplicate exercise id')
                     else: exercise_ids.add(eid)
             if group=='vocabulary':
+                for k in ('category','deck','unit_id','section_id','text_id'): string(item,k,path)
+                if any(k in item for k in ('section_id','unit_id','text_id')):
+                    for k in ('section_id','text_id','unit_id'): string(item,k,path,True)
                 for k in ('greek','english'): string(item,k,path,True)
             if group=='unseen':
                 for k in ('author','genre','source'): string(item,k,path,True)
@@ -154,6 +178,18 @@ def validate(c):
         for ident,item in maps[group].items():
             path=f'{group}.{ident}'
             if group in ('sections','annotations','questions') and (not isinstance(item.get('text_id'),str) or item.get('text_id') not in maps['texts']): err(path+'.text_id','unknown set text')
+            if group=='vocabulary' and 'section_id' in item:
+                section_id = item.get('section_id')
+                sec = maps['sections'].get(section_id) if isinstance(section_id,str) else None
+                if not sec or item.get('text_id') != sec.get('text_id'):
+                    err(path, 'vocabulary points to an invalid section or wrong text')
+                elif not isinstance(sec.get('units'), list) or not any(
+                    isinstance(u,dict) and u.get('id') == item.get('unit_id') for u in sec['units']
+                ):
+                    err(path, 'vocabulary references an unknown reading unit')
+            if group=='grammar' and type(item.get('lesson')) is int:
+                if item['lesson'] in numbers: err(path+'.lesson','duplicate lesson number')
+                numbers.add(item['lesson'])
             if group in ('sections','unseen','compositions'):
                 key=(str(item.get('text_id','')),str(item.get('number')))
                 if key in numbers: err(path+'.number','duplicate number in collection/text')

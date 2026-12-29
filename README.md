@@ -66,13 +66,15 @@ Use `--replace-existing` only for intentional updates to existing IDs. Imports n
 
 ## Content coverage
 
-- Herodotus 8 has a prepared collection page awaiting import.
+- [Herodotus 8](https://2319bli.github.io/greeklabs/#/literature/herodotus-8) currently includes chapters 6–17 in the installed catalogue.
 - [Electra](https://2319bli.github.io/greeklabs/#/literature/electra) includes 103 style points, nine passage essays and 30 short questions across 15 sections.
 - [Herodotus 7](https://2319bli.github.io/greeklabs/#/literature/herodotus) includes 97 style points, nine passage essays and 40 short questions across chapters 207–226.
 - Odyssey 22 includes 86 style points, nine passage essays, four contextual essays and 20 short questions.
 - Analysis and practice questions are AI-reviewed drafts awaiting human review. Essays spanning multiple sections share a single saved draft. Choose “Personal plan and draft” to reopen earlier section notes.
-- Language currently has two labelled demonstration topics and one demonstration vocabulary card.
-- Unseen and composition each contain two labelled interface demonstrations with empty source/model fields. No hundreds of fake passages were generated. Demo activity is excluded from study totals.
+- [Language](https://2319bli.github.io/greeklabs/#/language) includes 28 draft lessons, six existing Herodotus topics, 152 examples, 13 reference tables and 62 practice questions with saved answers.
+- [Vocabulary](https://2319bli.github.io/greeklabs/#/vocabulary) has 120 core cards and 564 passage cards. Choose a deck, topic or passage. Use Space to reveal the answer and the arrow keys to move through a deck. Reverse and shuffle are optional.
+- [Unseen translation](https://2319bli.github.io/greeklabs/#/unseen) has 12 newly composed draft passages. [Composition](https://2319bli.github.io/greeklabs/#/composition) has eight sentence exercises and four continuous prose pieces. Answers are for self-review. An optional Greek keyboard supports breathings, accents, diaeresis and iota subscript.
+- New language content awaits human review. Draft work counts towards progress. Older demos are available via the content filter and excluded from totals. See the [language import guide](docs/CONTENT_IMPORT.md#language-course-and-vocabulary).
 - Original English is retained as supplied, not certified as a literal or accurate translation. Electra's translation is aligned by section because its line breaks do not match Greek verses; verified finer alignment can be imported. Herodotus uses its existing numbered subsections.
 
 ## Progress and privacy
